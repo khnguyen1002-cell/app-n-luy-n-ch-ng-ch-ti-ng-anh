@@ -1322,14 +1322,76 @@ const TTS = {
       const u = new SpeechSynthesisUtterance(text);
       const v = this.voiceFor(sp); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "en-GB";
       u.rate = this.rate; u.pitch = sp === "G" || sp === "B" ? 1.35 : sp === "M" ? 0.9 : 1.05;
-      if (i === lines.length - 1 && onend) u.onend = onend;
+      if (i === 0) u.onstart = () => AUDIO.duck(true);
+      if (i === lines.length - 1) u.onend = u.onerror = () => { AUDIO.duck(false); onend && onend(); };
       speechSynthesis.speak(u);
     });
   },
   say(w) { this.play([["W", w]]); },
-  stop() { if (this.ok) speechSynthesis.cancel(); }
+  stop() { if (this.ok) speechSynthesis.cancel(); AUDIO.duck(false); }
 };
 if (TTS.ok) speechSynthesis.onvoiceschanged = () => {};
+
+
+/* ---------- nhạc nền và hiệu ứng âm thanh (tự tạo bằng Web Audio, không dùng tệp nhạc) ---------- */
+const TUNES = {
+  // giai điệu tự soạn: [nốt MIDI hoặc 0 = nghỉ], mỗi nốt dài `step` phách; bass: nốt gốc mỗi ô nhịp
+  calm: { bpm: 104, step: 1, mel: [72,76,79,76, 77,76,74,0, 74,77,81,77, 76,74,72,0, 72,76,79,84, 81,79,77,76, 74,76,77,74, 72,0,72,0], bass: [48,53,50,55,48,53,50,48] },
+  fast: { bpm: 138, step: 0.5, mel: [76,79,81,79,76,74,72,74, 76,79,84,81,79,76,74,76, 77,81,84,81,77,76,74,72, 74,77,79,77,74,72,71,72], bass: [48,48,53,55] }
+};
+const AUDIO = {
+  ctx: null, music: store.get("music", true), sfx: store.get("sfx", true), tune: null, timer: null, next: 0, i: 0, ducked: false,
+  init() {
+    if (this.ctx) return this.ctx;
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+    try { this.ctx = new AC(); } catch { return null; }
+    this.master = this.ctx.createGain(); this.master.gain.value = 0.9; this.master.connect(this.ctx.destination);
+    this.mg = this.ctx.createGain(); this.mg.gain.value = 0.12; this.mg.connect(this.master);
+    this.sg = this.ctx.createGain(); this.sg.gain.value = 0.35; this.sg.connect(this.master);
+    return this.ctx;
+  },
+  tone(freq, t, dur, type, gain, out, slide) {
+    const c = this.ctx, o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t); if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + 0.05);
+  },
+  hz: m => 440 * 2 ** ((m - 69) / 12),
+  start(name) {
+    if (!this.music || !this.init()) return;
+    if (this.tune === name && this.timer) return;
+    this.stop(); this.tune = name; this.ctx.resume?.();
+    const T = TUNES[name], beat = 60 / T.bpm; this.i = 0; this.next = this.ctx.currentTime + 0.1;
+    const notesPerBar = 4 / T.step;
+    this.timer = setInterval(() => {
+      while (this.next < this.ctx.currentTime + 0.3) {
+        const n = T.mel[this.i % T.mel.length], d = beat * T.step;
+        if (n) this.tone(this.hz(n), this.next, d * 0.9, "triangle", 0.5, this.mg);
+        if (this.i % notesPerBar === 0) { const b = T.bass[Math.floor(this.i / notesPerBar) % T.bass.length]; this.tone(this.hz(b), this.next, beat * 1.8, "sine", 0.7, this.mg); this.tone(this.hz(b), this.next + beat * 2, beat * 1.8, "sine", 0.6, this.mg); }
+        if (this.i % (1 / T.step) === 0) this.tone(2000, this.next, 0.03, "square", 0.05, this.mg);
+        this.next += d; this.i++;
+      }
+    }, 100);
+  },
+  stop() { clearInterval(this.timer); this.timer = null; this.tune = null; },
+  duck(on) { if (!this.ctx) return; this.ducked = on; this.mg.gain.setTargetAtTime(on ? 0.02 : 0.12, this.ctx.currentTime, 0.08); },
+  fx(kind) {
+    if (!this.sfx || !this.init()) return; this.ctx.resume?.();
+    const t = this.ctx.currentTime + 0.01, o = this.sg;
+    if (kind === "ok") { this.tone(660, t, 0.12, "triangle", 0.6, o); this.tone(990, t + 0.1, 0.2, "triangle", 0.6, o); }
+    else if (kind === "bad") { this.tone(260, t, 0.25, "square", 0.25, o, 160); }
+    else if (kind === "win") [523, 659, 784, 1047, 784, 1047].forEach((f, i) => this.tone(f, t + i * 0.11, 0.18, "triangle", 0.6, o));
+    else if (kind === "tap") this.tone(880, t, 0.06, "sine", 0.4, o);
+    else if (kind === "pop") { this.tone(400, t, 0.12, "square", 0.3, o, 90); }
+  }
+};
+const soundBtns = () => `<button class="btn sm alt" id="tgm" aria-pressed="${AUDIO.music}">${AUDIO.music ? "Nhạc: bật" : "Nhạc: tắt"}</button><button class="btn sm alt" id="tgs" aria-pressed="${AUDIO.sfx}">${AUDIO.sfx ? "Âm thanh: bật" : "Âm thanh: tắt"}</button>`;
+function bindSound(tune) {
+  const m = $("#tgm"), x = $("#tgs");
+  if (m) m.onclick = () => { AUDIO.music = !AUDIO.music; store.set("music", AUDIO.music); AUDIO.music ? AUDIO.start(tune) : AUDIO.stop(); m.textContent = AUDIO.music ? "Nhạc: bật" : "Nhạc: tắt"; m.setAttribute("aria-pressed", AUDIO.music); };
+  if (x) x.onclick = () => { AUDIO.sfx = !AUDIO.sfx; store.set("sfx", AUDIO.sfx); x.textContent = AUDIO.sfx ? "Âm thanh: bật" : "Âm thanh: tắt"; x.setAttribute("aria-pressed", AUDIO.sfx); AUDIO.fx("tap"); };
+  AUDIO.start(tune);
+}
 
 /* ---------- thang điểm ---------- */
 const SCALE = {
@@ -1362,6 +1424,7 @@ function route() {
   TTS.stop();
   if (RUN && v !== "tests") RUN = null;
   if (GAME && v !== "games") { clearInterval(GAME.timer); GAME = null; }
+  if (v !== "games") AUDIO.stop();
   current = v;
   document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + v));
   document.documentElement.style.setProperty("--lv", LEVELS[S.level].color);
@@ -1701,6 +1764,7 @@ function viewGames() {
   const c = content();
   if (c.vocab.length < 8) { main().innerHTML = `<div class="wrap"><p>Chưa đủ từ vựng để chơi.</p></div>`; return; }
   if (!GAME) {
+    AUDIO.stop();
     main().innerHTML = `<div class="wrap"><h1>Trò chơi từ vựng ${LEVELS[S.level].name}</h1><p class="mute">Mỗi câu đúng được 5 XP. App ghi nhớ từ bạn hay sai để đưa vào phần "Từ cần ôn" trong báo cáo.</p>
       <div class="grid">${GAMES.map(([k, n, d]) => `<div class="card"><h3>${n}</h3><p class="mute">${d}</p><button class="btn sun" data-g="${k}">Chơi</button></div>`).join("")}</div>
       <div class="card" style="margin-top:14px"><label class="row"><input type="checkbox" id="weak" ${store.get("weakOnly", false) ? "checked" : ""} style="width:22px;height:22px"> <span>Ưu tiên các từ hay sai</span></label></div></div>`;
@@ -1715,8 +1779,8 @@ function viewGames() {
     }
     return shuffle(c.vocab);
   };
-  const head = (title, extra = "") => `<div class="row" style="justify-content:space-between"><h1>${title}</h1><div class="row">${extra}<button class="btn alt" id="gback">Đổi trò chơi</button></div></div>`;
-  const bindBack = () => $("#gback").onclick = () => { clearInterval(GAME.timer); TTS.stop(); GAME = null; viewGames(); };
+  const head = (title, extra = "") => `<div class="row" style="justify-content:space-between"><h1>${title}</h1><div class="row">${extra}${soundBtns()}<button class="btn alt" id="gback">Đổi trò chơi</button></div></div>`;
+  const bindBack = () => { bindSound(GAME.kind === "speed" ? "fast" : "calm"); $("#gback").onclick = () => { clearInterval(GAME.timer); TTS.stop(); GAME = null; viewGames(); }; };
   const G = GAME;
   cleanup = () => clearInterval(G.timer);
 
@@ -1727,11 +1791,11 @@ function viewGames() {
     bindBack();
     main().querySelectorAll("[data-i]").forEach(b => b.onclick = () => {
       const i = +b.dataset.i; if (G.up.length === 2 || G.up.includes(i)) return;
-      G.up.push(i); if (G.cards[i].en) TTS.say(G.cards[i].t);
+      G.up.push(i); AUDIO.fx("tap"); if (G.cards[i].en) TTS.say(G.cards[i].t);
       if (G.up.length === 2) {
         G.moves++; const [a, b2] = G.up.map(x => G.cards[x]);
-        if (a.id === b2.id) { G.done.add(a.id); G.up = []; markWord(a.w, true); addXP(5); viewGames(); }
-        else { viewGames(); setTimeout(() => { G.up = []; if (GAME === G) viewGames(); }, 900); return; }
+        if (a.id === b2.id) { G.done.add(a.id); G.up = []; markWord(a.w, true); addXP(5); AUDIO.fx(G.done.size === 6 ? "win" : "ok"); viewGames(); }
+        else { AUDIO.fx("bad"); viewGames(); setTimeout(() => { G.up = []; if (GAME === G) viewGames(); }, 900); return; }
       } else viewGames();
     });
     if ($("#again")) $("#again").onclick = () => { GAME = { kind: "memory" }; viewGames(); };
@@ -1742,7 +1806,7 @@ function viewGames() {
   const v = G.q[G.i];
   const endBox = () => `<div class="gamebox"><h2>Kết thúc!</h2><p style="font-size:20px">Bạn đúng <b>${G.score}/${G.q.length}</b> từ.</p><button class="btn sun" id="again">Chơi lại</button></div>`;
   const again = () => { if ($("#again")) $("#again").onclick = () => { GAME = { kind: G.kind }; viewGames(); }; };
-  const nextQ = ok => { markWord(v[0], ok); if (ok) { G.score++; addXP(5); } G.i++; G.cur = null; setTimeout(() => GAME === G && viewGames(), ok ? 700 : 1600); };
+  const nextQ = ok => { AUDIO.fx(ok ? "ok" : "bad"); if (G.i + 1 >= G.q.length) setTimeout(() => AUDIO.fx("win"), 500); markWord(v[0], ok); if (ok) { G.score++; addXP(5); } G.i++; G.cur = null; setTimeout(() => GAME === G && viewGames(), ok ? 700 : 1600); };
 
   if (G.kind === "spell") {
     if (G.i >= G.q.length) { main().innerHTML = `<div class="wrap">${head("Nghe và đánh vần")}${endBox()}</div>`; bindBack(); again(); return; }
@@ -1769,7 +1833,7 @@ function viewGames() {
       <div class="row"><button class="btn alt" id="undo">Xoá chữ cuối</button><button class="btn alt" id="skip">Bỏ qua</button></div><p id="fbk"></p></div></div>`;
     bindBack();
     main().querySelectorAll(".tile").forEach(b => b.onclick = () => {
-      cur.used.push(+b.dataset.i); const w = cur.used.map(i => cur.letters[i]).join("");
+      AUDIO.fx("tap"); cur.used.push(+b.dataset.i); const w = cur.used.map(i => cur.letters[i]).join("");
       if (w.length === v[0].length) { const ok = w.toLowerCase() === v[0].toLowerCase(); viewGames(); $("#fbk").innerHTML = ok ? `<span class="ok">Chính xác! ${esc(v[0])}</span>` : `<span class="bad">Chưa đúng.</span> Đáp án: <b>${esc(v[0])}</b>`; if (ok) TTS.say(v[0]); main().querySelectorAll(".tile,#undo,#skip").forEach(x => x.disabled = true); nextQ(ok); }
       else viewGames();
     });
@@ -1782,7 +1846,7 @@ function viewGames() {
     if (!G.t0) { G.t0 = Date.now(); G.q = pool(); G.combo = 0; G.best = 0; }
     const left = 60 - Math.floor((Date.now() - G.t0) / 1000);
     if (left <= 0 || G.i >= G.q.length) {
-      clearInterval(G.timer); const best = store.get("speedBest_" + S.level, 0); if (G.score > best) store.set("speedBest_" + S.level, G.score);
+      clearInterval(G.timer); if (!G.ended) { G.ended = true; AUDIO.fx("win"); } const best = store.get("speedBest_" + S.level, 0); if (G.score > best) store.set("speedBest_" + S.level, G.score);
       main().innerHTML = `<div class="wrap">${head("Đua 60 giây")}<div class="gamebox"><h2>Hết giờ!</h2><p style="font-size:20px">Bạn trả lời đúng <b>${G.score}</b> từ. Chuỗi đúng dài nhất: <b>${G.best}</b>.</p><p class="mute">Kỷ lục ${LEVELS[S.level].name}: ${Math.max(best, G.score)}</p><button class="btn sun" id="again">Chơi lại</button></div></div>`;
       bindBack(); again(); return;
     }
@@ -1796,7 +1860,7 @@ function viewGames() {
       const ok = G.cur.o[+b.dataset.i] === v[1]; b.classList.add(ok ? "right" : "wrong");
       if (!ok) main().querySelectorAll(".choices button").forEach(x => { if (G.cur.o[+x.dataset.i] === v[1]) x.classList.add("right"); });
       main().querySelectorAll(".choices button").forEach(x => x.disabled = true);
-      markWord(v[0], ok); if (ok) { G.score++; G.combo++; G.best = Math.max(G.best, G.combo); addXP(5); } else G.combo = 0;
+      AUDIO.fx(ok ? "ok" : "bad"); markWord(v[0], ok); if (ok) { G.score++; G.combo++; G.best = Math.max(G.best, G.combo); addXP(5); } else G.combo = 0;
       G.i++; G.cur = null; setTimeout(() => GAME === G && viewGames(), ok ? 250 : 900);
     });
     return;
@@ -1817,7 +1881,7 @@ function viewGames() {
     bindBack();
     main().querySelectorAll("[data-ch]").forEach(b => b.onclick = () => {
       const ch = b.dataset.ch; cur.tried = cur.tried || new Set(); cur.tried.add(ch);
-      if (w.includes(ch)) cur.got.add(ch); else cur.miss++;
+      if (w.includes(ch)) { cur.got.add(ch); AUDIO.fx("tap"); } else { cur.miss++; AUDIO.fx("pop"); }
       const s2 = w.split("").every(x => cur.got.has(x)), l2 = 6 - cur.miss <= 0;
       viewGames(); if (s2 || l2) { if (s2) TTS.say(v[0]); nextQ(s2); }
     });
