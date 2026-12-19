@@ -107,60 +107,94 @@ if (TTS.ok) speechSynthesis.onvoiceschanged = () => {};
 
 /* ---------- nhạc nền và hiệu ứng âm thanh (tự tạo bằng Web Audio, không dùng tệp nhạc) ---------- */
 const TUNES = {
-  // giai điệu tự soạn: [nốt MIDI hoặc 0 = nghỉ], mỗi nốt dài `step` phách; bass: nốt gốc mỗi ô nhịp
-  calm: { bpm: 104, step: 1, mel: [72,76,79,76, 77,76,74,0, 74,77,81,77, 76,74,72,0, 72,76,79,84, 81,79,77,76, 74,76,77,74, 72,0,72,0], bass: [48,53,50,55,48,53,50,48] },
-  fast: { bpm: 138, step: 0.5, mel: [76,79,81,79,76,74,72,74, 76,79,84,81,79,76,74,76, 77,81,84,81,77,76,74,72, 74,77,79,77,74,72,71,72], bass: [48,48,53,55] }
+  // Nhạc tự soạn. Mỗi bài 4 ô nhịp: mel = 32 nốt móc đơn (MIDI, 0 = nghỉ), chords = 4 hợp âm, bass = nốt gốc mỗi ô nhịp,
+  // trống: chuỗi 16 bước (x = đánh). Tất cả do app tự tạo, không lấy từ bài hát có bản quyền.
+  "nhay-vui": { name: "Nhảy vui", bpm: 124,
+    mel: [72,0,76,79,76,0,74,72, 69,72,76,0,74,72,69,0, 65,69,72,74,72,69,65,0, 67,71,74,79,77,74,71,67],
+    chords: [[60,64,67],[57,60,64],[53,57,60],[55,59,62]], bass: [36,45,41,43],
+    kick: "x...x...x...x...", snare: "....x.......x...", hat: "x.x.x.x.x.x.x.x." },
+  "sieu-toc": { name: "Siêu tốc", bpm: 150,
+    mel: [81,79,76,79,81,84,81,79, 77,76,72,76,77,81,77,76, 76,72,79,76,84,79,76,72, 74,79,83,79,86,83,79,74],
+    chords: [[57,60,64],[53,57,60],[60,64,67],[55,59,62]], bass: [45,41,48,43],
+    kick: "x...x...x...x.x.", snare: "....x.......x..x", hat: "xxxxxxxxxxxxxxxx" },
+  "keo-ngot": { name: "Kẹo ngọt", bpm: 132,
+    mel: [77,0,77,81,84,81,77,0, 74,77,81,0,77,74,72,0, 70,74,77,82,81,77,74,70, 72,76,79,84,82,79,76,72],
+    chords: [[53,57,60],[50,53,57],[58,62,65],[48,52,55]], bass: [41,38,46,36],
+    kick: "x..x..x.x..x..x.", snare: "....x.......x...", hat: "..x...x...x...x." },
+  "phieu-luu": { name: "Phiêu lưu", bpm: 116,
+    mel: [74,77,81,0,79,77,76,74, 70,74,77,0,76,74,72,70, 72,76,79,0,77,76,74,72, 73,76,81,0,79,76,73,69],
+    chords: [[50,53,57],[46,50,53],[48,52,55],[45,49,52]], bass: [38,34,36,33],
+    kick: "x.....x.x.......", snare: "....x.......x...", hat: "x.xxx.xxx.xxx.xx" }
 };
+const GAME_TUNE = { memory: "keo-ngot", spell: "nhay-vui", scramble: "nhay-vui", speed: "sieu-toc", balloon: "phieu-luu" };
 const AUDIO = {
-  ctx: null, music: store.get("music", true), sfx: store.get("sfx", true), tune: null, timer: null, next: 0, i: 0, ducked: false,
+  ctx: null, music: store.get("music", true), sfx: store.get("sfx", true), choice: store.get("tune", "auto"), tune: null, timer: null, next: 0, i: 0,
   init() {
     if (this.ctx) return this.ctx;
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
     try { this.ctx = new AC(); } catch { return null; }
-    this.master = this.ctx.createGain(); this.master.gain.value = 0.9; this.master.connect(this.ctx.destination);
-    this.mg = this.ctx.createGain(); this.mg.gain.value = 0.12; this.mg.connect(this.master);
-    this.sg = this.ctx.createGain(); this.sg.gain.value = 0.35; this.sg.connect(this.master);
-    return this.ctx;
+    const c = this.ctx;
+    this.master = c.createGain(); this.master.gain.value = 0.9; this.master.connect(c.destination);
+    this.mg = c.createGain(); this.mg.gain.value = 0.16; this.mg.connect(this.master);
+    this.sg = c.createGain(); this.sg.gain.value = 0.35; this.sg.connect(this.master);
+    const len = c.sampleRate * 0.3; this.noise = c.createBuffer(1, len, c.sampleRate);
+    const d = this.noise.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return c;
   },
   tone(freq, t, dur, type, gain, out, slide) {
     const c = this.ctx, o = c.createOscillator(), g = c.createGain();
     o.type = type; o.frequency.setValueAtTime(freq, t); if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + dur);
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + 0.05);
   },
+  hit(t, dur, freq, gain) {
+    const c = this.ctx, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = this.noise; f.type = "highpass"; f.frequency.value = freq;
+    g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f); f.connect(g); g.connect(this.mg); s.start(t); s.stop(t + dur + 0.02);
+  },
   hz: m => 440 * 2 ** ((m - 69) / 12),
+  pick(game) { return this.choice !== "auto" && TUNES[this.choice] ? this.choice : GAME_TUNE[game] || "nhay-vui"; },
   start(name) {
     if (!this.music || !this.init()) return;
     if (this.tune === name && this.timer) return;
     this.stop(); this.tune = name; this.ctx.resume?.();
-    const T = TUNES[name], beat = 60 / T.bpm; this.i = 0; this.next = this.ctx.currentTime + 0.1;
-    const notesPerBar = 4 / T.step;
+    const T = TUNES[name], s16 = 60 / T.bpm / 4; this.i = 0; this.next = this.ctx.currentTime + 0.1;
     this.timer = setInterval(() => {
-      while (this.next < this.ctx.currentTime + 0.3) {
-        const n = T.mel[this.i % T.mel.length], d = beat * T.step;
-        if (n) this.tone(this.hz(n), this.next, d * 0.9, "triangle", 0.5, this.mg);
-        if (this.i % notesPerBar === 0) { const b = T.bass[Math.floor(this.i / notesPerBar) % T.bass.length]; this.tone(this.hz(b), this.next, beat * 1.8, "sine", 0.7, this.mg); this.tone(this.hz(b), this.next + beat * 2, beat * 1.8, "sine", 0.6, this.mg); }
-        if (this.i % (1 / T.step) === 0) this.tone(2000, this.next, 0.03, "square", 0.05, this.mg);
-        this.next += d; this.i++;
+      while (this.next < this.ctx.currentTime + 0.25) {
+        const t = this.next, st = this.i % 16, bar = Math.floor(this.i / 16) % 4;
+        if (T.kick[st] === "x") this.tone(150, t, 0.16, "sine", 1, this.mg, 45);
+        if (T.snare[st] === "x") { this.hit(t, 0.13, 1500, 0.5); this.tone(200, t, 0.06, "triangle", 0.3, this.mg); }
+        if (T.hat[st] === "x") this.hit(t, 0.03, 7000, 0.18);
+        if (st % 2 === 0) {
+          const n = T.mel[bar * 8 + st / 2];
+          if (n) { this.tone(this.hz(n), t, s16 * 1.8, "square", 0.22, this.mg); this.tone(this.hz(n + 12), t, s16 * 1.2, "triangle", 0.12, this.mg); }
+          const b = T.bass[bar] + (st % 4 === 2 ? 12 : 0);
+          this.tone(this.hz(b), t, s16 * 1.7, "sawtooth", 0.28, this.mg);
+        }
+        if (st === 4 || st === 12 || st === 10) T.chords[bar].forEach(m => this.tone(this.hz(m), t, s16 * 1.5, "triangle", 0.16, this.mg));
+        this.next += s16; this.i++;
       }
-    }, 100);
+    }, 60);
   },
   stop() { clearInterval(this.timer); this.timer = null; this.tune = null; },
-  duck(on) { if (!this.ctx) return; this.ducked = on; this.mg.gain.setTargetAtTime(on ? 0.02 : 0.12, this.ctx.currentTime, 0.08); },
+  duck(on) { if (!this.ctx) return; this.mg.gain.setTargetAtTime(on ? 0.025 : 0.16, this.ctx.currentTime, 0.08); },
   fx(kind) {
     if (!this.sfx || !this.init()) return; this.ctx.resume?.();
     const t = this.ctx.currentTime + 0.01, o = this.sg;
-    if (kind === "ok") { this.tone(660, t, 0.12, "triangle", 0.6, o); this.tone(990, t + 0.1, 0.2, "triangle", 0.6, o); }
+    if (kind === "ok") { this.tone(784, t, 0.1, "square", 0.35, o); this.tone(1175, t + 0.08, 0.22, "triangle", 0.6, o); }
     else if (kind === "bad") { this.tone(260, t, 0.25, "square", 0.25, o, 160); }
-    else if (kind === "win") [523, 659, 784, 1047, 784, 1047].forEach((f, i) => this.tone(f, t + i * 0.11, 0.18, "triangle", 0.6, o));
-    else if (kind === "tap") this.tone(880, t, 0.06, "sine", 0.4, o);
+    else if (kind === "win") [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => this.tone(f, t + i * 0.1, 0.18, "square", 0.3, o));
+    else if (kind === "tap") this.tone(988, t, 0.05, "sine", 0.4, o);
     else if (kind === "pop") { this.tone(400, t, 0.12, "square", 0.3, o, 90); }
   }
 };
-const soundBtns = () => `<button class="btn sm alt" id="tgm" aria-pressed="${AUDIO.music}">${AUDIO.music ? "Nhạc: bật" : "Nhạc: tắt"}</button><button class="btn sm alt" id="tgs" aria-pressed="${AUDIO.sfx}">${AUDIO.sfx ? "Âm thanh: bật" : "Âm thanh: tắt"}</button>`;
-function bindSound(tune) {
+const soundBtns = () => `<select id="tsel" aria-label="Chọn bản nhạc" style="width:auto;min-height:36px;padding:4px 8px;font-size:14px"><option value="auto">Nhạc: tự động</option>${Object.entries(TUNES).map(([k, t]) => `<option value="${k}" ${AUDIO.choice === k ? "selected" : ""}>${t.name}</option>`).join("")}</select><button class="btn sm alt" id="tgm" aria-pressed="${AUDIO.music}">${AUDIO.music ? "Nhạc: bật" : "Nhạc: tắt"}</button><button class="btn sm alt" id="tgs" aria-pressed="${AUDIO.sfx}">${AUDIO.sfx ? "Âm thanh: bật" : "Âm thanh: tắt"}</button>`;
+function bindSound(game) {
+  let tune = AUDIO.pick(game);
+  const sel = $("#tsel"); if (sel) sel.onchange = () => { AUDIO.choice = sel.value; store.set("tune", sel.value); tune = AUDIO.pick(game); if (AUDIO.music) AUDIO.start(tune); };
   const m = $("#tgm"), x = $("#tgs");
-  if (m) m.onclick = () => { AUDIO.music = !AUDIO.music; store.set("music", AUDIO.music); AUDIO.music ? AUDIO.start(tune) : AUDIO.stop(); m.textContent = AUDIO.music ? "Nhạc: bật" : "Nhạc: tắt"; m.setAttribute("aria-pressed", AUDIO.music); };
+  if (m) m.onclick = () => { AUDIO.music = !AUDIO.music; store.set("music", AUDIO.music); tune = AUDIO.pick(game); AUDIO.music ? AUDIO.start(tune) : AUDIO.stop(); m.textContent = AUDIO.music ? "Nhạc: bật" : "Nhạc: tắt"; m.setAttribute("aria-pressed", AUDIO.music); };
   if (x) x.onclick = () => { AUDIO.sfx = !AUDIO.sfx; store.set("sfx", AUDIO.sfx); x.textContent = AUDIO.sfx ? "Âm thanh: bật" : "Âm thanh: tắt"; x.setAttribute("aria-pressed", AUDIO.sfx); AUDIO.fx("tap"); };
   AUDIO.start(tune);
 }
@@ -552,7 +586,7 @@ function viewGames() {
     return shuffle(c.vocab);
   };
   const head = (title, extra = "") => `<div class="row" style="justify-content:space-between"><h1>${title}</h1><div class="row">${extra}${soundBtns()}<button class="btn alt" id="gback">Đổi trò chơi</button></div></div>`;
-  const bindBack = () => { bindSound(GAME.kind === "speed" ? "fast" : "calm"); $("#gback").onclick = () => { clearInterval(GAME.timer); TTS.stop(); GAME = null; viewGames(); }; };
+  const bindBack = () => { bindSound(GAME.kind); $("#gback").onclick = () => { clearInterval(GAME.timer); TTS.stop(); GAME = null; viewGames(); }; };
   const G = GAME;
   cleanup = () => clearInterval(G.timer);
 
