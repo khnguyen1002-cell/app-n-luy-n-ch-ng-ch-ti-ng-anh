@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luyện thi Movers, Flyers, KET, PET</title>
-<meta name="claude:search" content="App luyện thi chứng chỉ tiếng Anh Cambridge A1 Movers, A2 Flyers, A2 Key (KET) và B1 Preliminary (PET) cho học sinh. Người học làm đề thi thử có bấm giờ, nghe bài Listening bằng giọng đọc máy, chơi game từ vựng và xem báo cáo điểm quy đổi thang Cambridge. Giao diện tiếng Việt, màu xanh dương, vàng và đỏ san hô, giống một ứng dụng học tập kiểu Duolingo.">
+<meta name="claude:search" content="App luyện thi chứng chỉ tiếng Anh Cambridge A1 Movers, A2 Flyers, A2 Key (KET) và B1 Preliminary (PET) cho học sinh. Người học làm đề thi thử có bấm giờ, nghe bài Listening bằng giọng đọc máy, chơi game từ vựng, học tiếng Anh qua các bài hát nổi tiếng và xem báo cáo điểm quy đổi thang Cambridge. Giao diện tiếng Việt, màu xanh dương, vàng và đỏ san hô, giống một ứng dụng học tập kiểu Duolingo.">
 <meta name="theme-color" content="#2a3fd6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap&subset=vietnamese">
@@ -142,6 +142,7 @@ th{font-size:14px;color:var(--mute)}
 footer{border-top:1px solid var(--line);padding:18px 0;color:var(--mute);font-size:14px}
 @media(max-width:600px){header{position:static}.runner-top{top:0}table{font-size:14px}nav a{padding:8px 9px}.brand span{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:1300px){.brand span{display:none}}
 
 </style>
 </head>
@@ -150,7 +151,7 @@ footer{border-top:1px solid var(--line);padding:18px 0;color:var(--mute);font-si
   <a class="brand" href="#home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#ffc93c"/><path d="M9 23V11h5.5a4 4 0 0 1 0 8H12M18 11h7M21.5 11v12" stroke="#1b1530" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span>Luyện thi Cambridge</span></a>
   <div class="lvpick" role="group" aria-label="Chọn cấp độ"><button data-lv="movers">Movers</button><button data-lv="flyers">Flyers</button><button data-lv="ket">KET</button><button data-lv="pet">PET</button></div>
   <nav>
-    <a href="#home">Trang chủ</a><a href="#learn">Kiến thức</a><a href="#tests">Luyện đề</a><a href="#games">Trò chơi</a><a href="#report">Báo cáo</a><a href="#update">Cập nhật</a>
+    <a href="#home">Trang chủ</a><a href="#learn">Kiến thức</a><a href="#tests">Luyện đề</a><a href="#games">Trò chơi</a><a href="#music">Âm nhạc</a><a href="#report">Báo cáo</a><a href="#update">Cập nhật</a>
   </nav>
 </div></header>
 <main id="main"><div class="wrap"><p>Đang tải...</p></div></main>
@@ -1226,6 +1227,61 @@ footer{border-top:1px solid var(--line);padding:18px 0;color:var(--mute);font-si
 
 </script>
 <script>
+/* Danh sách bài hát tiếng Anh nổi tiếng qua các thời kỳ, chọn bài phù hợp với trẻ em và người học.
+   App chỉ lưu thông tin bài hát, từ vựng và gợi ý học; không lưu nhạc hay lời bài hát (thuộc bản quyền của nghệ sĩ).
+   Mỗi mục: t = tên bài, a = ca sĩ, y = năm, lv = độ khó, f = điểm học, v = [từ, nghĩa]. */
+window.SONGS = [
+  { t: "Can't Help Falling in Love", a: "Elvis Presley", y: 1961, lv: "Vừa", f: "Động từ can't help + V-ing (không thể không...).", v: [["fall in love", "phải lòng"], ["wise", "khôn ngoan"], ["river", "dòng sông"]] },
+  { t: "Yellow Submarine", a: "The Beatles", y: 1966, lv: "Dễ", f: "Quá khứ đơn khi kể chuyện (lived, sailed) và màu sắc.", v: [["submarine", "tàu ngầm"], ["sea", "biển"], ["town", "thị trấn"]] },
+  { t: "What a Wonderful World", a: "Louis Armstrong", y: 1967, lv: "Dễ", f: "I see / I hear + danh từ; màu sắc và thiên nhiên.", v: [["wonderful", "tuyệt vời"], ["rainbow", "cầu vồng"], ["sky", "bầu trời"], ["bloom", "nở hoa"]] },
+  { t: "Here Comes the Sun", a: "The Beatles", y: 1969, lv: "Dễ", f: "Đảo ngữ Here comes...; thời tiết và mùa.", v: [["sun", "mặt trời"], ["winter", "mùa đông"], ["smile", "nụ cười"]] },
+  { t: "Take Me Home, Country Roads", a: "John Denver", y: 1971, lv: "Vừa", f: "Câu mệnh lệnh (Take me...) và từ về quê hương.", v: [["country road", "đường quê"], ["mountain", "ngọn núi"], ["belong", "thuộc về"]] },
+  { t: "Top of the World", a: "Carpenters", y: 1972, lv: "Dễ", f: "Cụm on top of the world (vui sướng tột cùng).", v: [["top", "đỉnh"], ["creation", "tạo vật"], ["breeze", "làn gió nhẹ"]] },
+  { t: "Yesterday Once More", a: "Carpenters", y: 1973, lv: "Vừa", f: "Quá khứ đơn và used to (đã từng).", v: [["radio", "đài radio"], ["favourite", "yêu thích"], ["memory", "kỷ niệm"]] },
+  { t: "Dancing Queen", a: "ABBA", y: 1976, lv: "Vừa", f: "Thì hiện tại tiếp diễn và tính từ chỉ tuổi (young and sweet).", v: [["queen", "nữ hoàng"], ["dance", "nhảy múa"], ["seventeen", "mười bảy"]] },
+  { t: "Isn't She Lovely", a: "Stevie Wonder", y: 1976, lv: "Dễ", f: "Câu hỏi phủ định để khen (Isn't she...?).", v: [["lovely", "đáng yêu"], ["wonderful", "tuyệt vời"], ["precious", "quý giá"]] },
+  { t: "Thank You for the Music", a: "ABBA", y: 1977, lv: "Vừa", f: "Thank you for + danh từ / V-ing.", v: [["song", "bài hát"], ["sing", "hát"], ["joy", "niềm vui"]] },
+  { t: "We Will Rock You", a: "Queen", y: 1977, lv: "Dễ", f: "Tương lai với will; nhịp vỗ tay để luyện phát âm.", v: [["rock", "làm rung chuyển"], ["boy", "cậu bé"], ["shout", "la hét"]] },
+  { t: "Africa", a: "Toto", y: 1982, lv: "Khó", f: "Từ vựng địa lý và du lịch.", v: [["rain", "mưa"], ["Africa", "châu Phi"], ["wild", "hoang dã"]] },
+  { t: "Last Christmas", a: "Wham!", y: 1984, lv: "Vừa", f: "So sánh quá khứ và năm nay (last ... / this year).", v: [["Christmas", "Giáng sinh"], ["heart", "trái tim"], ["special", "đặc biệt"]] },
+  { t: "We Are the World", a: "USA for Africa", y: 1985, lv: "Vừa", f: "Đại từ we, us và chủ đề giúp đỡ cộng đồng.", v: [["world", "thế giới"], ["children", "trẻ em"], ["brighter", "tươi sáng hơn"]] },
+  { t: "Greatest Love of All", a: "Whitney Houston", y: 1985, lv: "Khó", f: "So sánh nhất (the greatest) và chủ đề tự tin.", v: [["children", "trẻ em"], ["future", "tương lai"], ["pride", "niềm tự hào"]] },
+  { t: "Don't Worry, Be Happy", a: "Bobby McFerrin", y: 1988, lv: "Dễ", f: "Câu mệnh lệnh khẳng định và phủ định (Don't...).", v: [["worry", "lo lắng"], ["happy", "vui vẻ"], ["trouble", "rắc rối"]] },
+  { t: "Heal the World", a: "Michael Jackson", y: 1991, lv: "Vừa", f: "Make + tính từ so sánh hơn (make it a better place).", v: [["heal", "chữa lành"], ["place", "nơi chốn"], ["human race", "loài người"]] },
+  { t: "Hero", a: "Mariah Carey", y: 1993, lv: "Vừa", f: "Câu điều kiện If + hiện tại; chủ đề sức mạnh bản thân.", v: [["hero", "người hùng"], ["strength", "sức mạnh"], ["inside", "bên trong"]] },
+  { t: "My Heart Will Go On", a: "Celine Dion", y: 1997, lv: "Khó", f: "Tương lai với will và cụm động từ go on (tiếp tục).", v: [["heart", "trái tim"], ["dream", "giấc mơ"], ["near", "gần"]] },
+  { t: "Seasons in the Sun", a: "Westlife", y: 1999, lv: "Vừa", f: "Quá khứ đơn: we had joy, we had fun.", v: [["season", "mùa"], ["joy", "niềm vui"], ["goodbye", "tạm biệt"]] },
+  { t: "I Want It That Way", a: "Backstreet Boys", y: 1999, lv: "Vừa", f: "Cấu trúc want + tân ngữ; câu hỏi Tell me why.", v: [["fire", "ngọn lửa"], ["heartache", "nỗi đau lòng"], ["mistake", "sai lầm"]] },
+  { t: "My Love", a: "Westlife", y: 2000, lv: "Vừa", f: "Câu hỏi Where... ? và từ về đi xa.", v: [["empty", "trống rỗng"], ["street", "con đường"], ["over the sea", "bên kia biển"]] },
+  { t: "Complicated", a: "Avril Lavigne", y: 2002, lv: "Khó", f: "Câu hỏi Why do you have to...? và tính từ chỉ tính cách.", v: [["complicated", "phức tạp"], ["pretend", "giả vờ"], ["laugh", "cười"]] },
+  { t: "Where Is the Love?", a: "The Black Eyed Peas", y: 2003, lv: "Khó", f: "Câu hỏi Where is...? và chủ đề hòa bình.", v: [["love", "tình yêu thương"], ["world", "thế giới"], ["people", "con người"]] },
+  { t: "I'm Yours", a: "Jason Mraz", y: 2008, lv: "Vừa", f: "Đại từ sở hữu (yours, mine) và nói nhanh, nối âm.", v: [["wait", "chờ đợi"], ["sky", "bầu trời"], ["free", "tự do"]] },
+  { t: "Love Story", a: "Taylor Swift", y: 2008, lv: "Vừa", f: "Kể chuyện bằng quá khứ và từ trong truyện cổ tích.", v: [["prince", "hoàng tử"], ["princess", "công chúa"], ["balcony", "ban công"]] },
+  { t: "Viva la Vida", a: "Coldplay", y: 2008, lv: "Khó", f: "Quá khứ đơn: I used to rule the world.", v: [["rule", "cai trị"], ["king", "vua"], ["castle", "lâu đài"]] },
+  { t: "Count on Me", a: "Bruno Mars", y: 2010, lv: "Dễ", f: "Câu điều kiện loại 1: If you..., I'll... ; cụm count on (tin cậy).", v: [["count on", "tin cậy vào"], ["friend", "bạn bè"], ["ocean", "đại dương"], ["find", "tìm thấy"]] },
+  { t: "Just the Way You Are", a: "Bruno Mars", y: 2010, lv: "Vừa", f: "Tính từ miêu tả ngoại hình (amazing, beautiful).", v: [["amazing", "tuyệt vời"], ["eyes", "đôi mắt"], ["hair", "mái tóc"]] },
+  { t: "Firework", a: "Katy Perry", y: 2010, lv: "Vừa", f: "Câu hỏi Do you ever feel...? và tính từ cảm xúc.", v: [["firework", "pháo hoa"], ["feel", "cảm thấy"], ["ignite", "thắp sáng"]] },
+  { t: "Happy", a: "Pharrell Williams", y: 2013, lv: "Dễ", f: "Because + mệnh đề; tính từ cảm xúc.", v: [["happy", "vui vẻ"], ["clap", "vỗ tay"], ["room", "căn phòng"], ["truth", "sự thật"]] },
+  { t: "Let It Go", a: "Idina Menzel (Frozen)", y: 2013, lv: "Vừa", f: "Câu mệnh lệnh Let it go và từ về tuyết, băng.", v: [["snow", "tuyết"], ["cold", "lạnh"], ["kingdom", "vương quốc"], ["storm", "cơn bão"]] },
+  { t: "Roar", a: "Katy Perry", y: 2013, lv: "Vừa", f: "Từ chỉ âm thanh động vật và sự tự tin.", v: [["roar", "gầm"], ["lion", "sư tử"], ["champion", "nhà vô địch"]] },
+  { t: "Shake It Off", a: "Taylor Swift", y: 2014, lv: "Vừa", f: "Cụm động từ shake off và thì hiện tại đơn (they say...).", v: [["shake", "lắc"], ["player", "người chơi"], ["hater", "người ghét"]] },
+  { t: "Photograph", a: "Ed Sheeran", y: 2014, lv: "Vừa", f: "Bị động và từ về kỷ niệm (keep, remember).", v: [["photograph", "bức ảnh"], ["memory", "kỷ niệm"], ["pocket", "túi áo"]] },
+  { t: "See You Again", a: "Wiz Khalifa ft. Charlie Puth", y: 2015, lv: "Khó", f: "Hiện tại hoàn thành: It's been a long day.", v: [["friend", "bạn bè"], ["journey", "hành trình"], ["again", "lần nữa"]] },
+  { t: "7 Years", a: "Lukas Graham", y: 2015, lv: "Vừa", f: "Số đếm và tuổi (Once I was seven years old); tương lai với will.", v: [["years old", "tuổi"], ["mother", "mẹ"], ["older", "lớn tuổi hơn"]] },
+  { t: "You're Welcome", a: "Dwayne Johnson (Moana)", y: 2016, lv: "Khó", f: "Đáp lại lời cảm ơn và quá khứ đơn kể chiến công.", v: [["welcome", "không có gì"], ["island", "hòn đảo"], ["sky", "bầu trời"]] },
+  { t: "Can't Stop the Feeling!", a: "Justin Timberlake", y: 2016, lv: "Dễ", f: "can't + V và từ về cơ thể, nhảy múa.", v: [["feeling", "cảm giác"], ["sunshine", "ánh nắng"], ["dance", "nhảy múa"]] },
+  { t: "Perfect", a: "Ed Sheeran", y: 2017, lv: "Vừa", f: "Quá khứ tiếp diễn và tính từ perfect.", v: [["perfect", "hoàn hảo"], ["barefoot", "chân trần"], ["grass", "bãi cỏ"]] },
+  { t: "Memories", a: "Maroon 5", y: 2019, lv: "Vừa", f: "Danh từ số nhiều và cụm make memories.", v: [["memories", "kỷ niệm"], ["toast", "nâng ly chúc"], ["here's to", "xin chúc cho"]] },
+  { t: "Dynamite", a: "BTS", y: 2020, lv: "Vừa", f: "Tiếng Anh do nghệ sĩ châu Á hát: luyện phát âm rõ, từ về ánh sáng, âm nhạc.", v: [["dynamite", "thuốc nổ (rất sôi động)"], ["shining", "tỏa sáng"], ["light", "ánh sáng"]] },
+  { t: "Levitating", a: "Dua Lipa", y: 2020, lv: "Khó", f: "Từ về vũ trụ (moon, stars, galaxy).", v: [["moonlight", "ánh trăng"], ["galaxy", "dải ngân hà"], ["starlight", "ánh sao"]] },
+  { t: "We Don't Talk About Bruno", a: "Encanto cast", y: 2021, lv: "Khó", f: "Phủ định với don't và nói nhanh theo nhịp.", v: [["talk about", "nói về"], ["wedding", "đám cưới"], ["rain", "mưa"]] },
+  { t: "As It Was", a: "Harry Styles", y: 2022, lv: "Vừa", f: "So sánh as ... as và quá khứ của be.", v: [["alone", "một mình"], ["different", "khác"], ["was", "đã là (quá khứ của is)"]] },
+  { t: "Flowers", a: "Miley Cyrus", y: 2023, lv: "Vừa", f: "can + V: I can buy myself flowers (đại từ phản thân myself).", v: [["flowers", "những bông hoa"], ["myself", "chính mình"], ["hold", "nắm, giữ"]] },
+  { t: "APT.", a: "ROSÉ & Bruno Mars", y: 2024, lv: "Dễ", f: "Bài hát vui nhộn, nhịp nhanh: luyện nghe theo nhịp và phát âm.", v: [["apartment", "căn hộ"], ["game", "trò chơi"], ["fun", "vui"]] },
+];
+
+</script>
+<script>
 /* Luyện thi Cambridge: Flyers, KET, PET. App tĩnh, chạy offline, không cần server.
    Dữ liệu lưu trong trình duyệt (localStorage). Nội dung lấy từ window.PACKS và các gói người dùng nhập. */
 {
@@ -1449,7 +1505,7 @@ function levelResult(level, pct) {
 }
 
 /* ---------- router ---------- */
-const VIEWS = { home: viewHome, learn: viewLearn, tests: viewTests, games: viewGames, report: viewReport, update: viewUpdate };
+const VIEWS = { home: viewHome, learn: viewLearn, tests: viewTests, games: viewGames, music: viewMusic, report: viewReport, update: viewUpdate };
 let current = null, cleanup = null;
 function route() {
   const h = location.hash.slice(1) || "home";
@@ -1503,6 +1559,7 @@ function viewHome() {
       <div class="card"><h3>Làm đề thi thử</h3><p class="mute">${c.tests.length} đề ${lv.name} theo đúng cấu trúc Cambridge, có giờ làm bài và chấm điểm tự động.</p><a class="btn" href="#tests">Vào phòng thi</a></div>
       <div class="card"><h3>Chơi game từ vựng</h3><p class="mute">5 trò chơi với ${c.vocab.length} từ vựng ${lv.name}: lật thẻ, đánh vần, xếp chữ, đua 60 giây, giải cứu bóng bay.</p><a class="btn sun" href="#games">Chơi ngay</a></div>
       <div class="card"><h3>Ôn kiến thức</h3><p class="mute">Cấu trúc đề, ${c.grammar.length} chủ điểm ngữ pháp, mẹo làm bài và lộ trình 8 tuần.</p><a class="btn alt" href="#learn">Xem kiến thức</a></div>
+      <div class="card"><h3>Học qua bài hát</h3><p class="mute">Bài hát tiếng Anh nổi tiếng từ thập niên 1960 đến nay, kèm từ vựng và bài tập nhỏ.</p><a class="btn alt" href="#music">Nghe và học</a></div>
       <div class="card"><h3>Báo cáo kết quả</h3><p class="mute">Điểm từng kỹ năng, quy đổi thang điểm Cambridge, biểu đồ tiến bộ và các từ cần ôn.</p><a class="btn alt" href="#report">Xem báo cáo</a></div>
     </div>
   </div>`;
@@ -1921,6 +1978,58 @@ function viewGames() {
     });
     return;
   }
+}
+
+
+/* ---------- Âm nhạc: học tiếng Anh qua bài hát ---------- */
+let musicEra = "", musicQ = "", musicOpen = null, musicQuiz = null;
+function allSongs() {
+  const list = (window.SONGS || []).slice();
+  for (const p of allPacks()) for (const x of (p.songs || [])) if (!list.some(y => y.t === x.t && y.a === x.a)) list.push(x);
+  return list.sort((a, b) => a.y - b.y);
+}
+const era = y => Math.floor(y / 10) * 10;
+const ytLink = s => "https://www.youtube.com/results?search_query=" + encodeURIComponent(s.a + " " + s.t + " official");
+function viewMusic() {
+  const songs = allSongs(); const heard = store.get("heard", {});
+  const eras = [...new Set(songs.map(s => era(s.y)))];
+  const list = songs.filter(s => (!musicEra || era(s.y) === +musicEra) && (!musicQ || (s.t + " " + s.a).toLowerCase().includes(musicQ.toLowerCase())));
+  const key = s => s.a + "|" + s.t;
+  const quizHtml = s => {
+    if (!musicQuiz || musicQuiz.key !== key(s)) {
+      const pool = songs.flatMap(x => x.v).filter(v => !s.v.some(w => w[1] === v[1]));
+      musicQuiz = { key: key(s), qs: s.v.map(v => { const o = shuffle([v[1], ...pick(pool, 3).map(x => x[1])]); return { w: v[0], o, a: o.indexOf(v[1]), pick: null }; }) };
+    }
+    return musicQuiz.qs.map((q, qi) => `<div class="q"><div class="qt"><span class="qn">${qi + 1}</span>"${esc(q.w)}" nghĩa là gì?</div><div class="choices">${q.o.map((o, oi) => `<button data-mq="${qi}-${oi}" class="${q.pick == null ? "" : oi === q.a ? "right" : oi === q.pick ? "wrong" : ""}" ${q.pick != null ? "disabled" : ""}>${esc(o)}</button>`).join("")}</div></div>`).join("");
+  };
+  main().innerHTML = `<div class="wrap"><h1>Vừa nghe nhạc vừa học tiếng Anh</h1>
+    <p class="mute">Những bài hát tiếng Anh nổi tiếng qua các thời kỳ, chọn bài phù hợp với học sinh. Mỗi bài có từ vựng, điểm ngữ pháp, thử thách khi nghe và bài tập nhỏ.</p>
+    <div class="card"><b>Cách học với một bài hát:</b>
+      <ol style="margin:.4em 0 0"><li>Nghe lần 1 thật thoải mái, đoán xem bài hát nói về điều gì.</li><li>Học 3 đến 4 từ vựng bên dưới, bấm Nghe để nghe phát âm.</li><li>Nghe lần 2 và làm thử thách: tìm từ, đếm số lần nghe thấy tên bài.</li><li>Làm bài tập nhỏ, rồi hát theo phần điệp khúc.</li></ol>
+      <p class="small mute" style="margin:.6em 0 0">App chỉ lưu thông tin bài hát và gợi ý học, không lưu nhạc hay lời bài hát (thuộc bản quyền của nghệ sĩ). Nút "Nghe trên YouTube" mở trang tìm kiếm trên YouTube; hãy chọn video từ kênh chính thức của nghệ sĩ. Phụ huynh nên xem trước video cùng con.</p></div>
+    <div class="row" style="margin-top:14px"><input type="search" id="mq" placeholder="Tìm bài hát hoặc ca sĩ" value="${esc(musicQ)}" style="max-width:320px"><span class="mute small">${list.length} bài · đã nghe ${Object.keys(heard).length}</span></div>
+    <div class="chips"><button data-era="" class="${!musicEra ? "on" : ""}">Tất cả</button>${eras.map(e => `<button data-era="${e}" class="${+musicEra === e ? "on" : ""}">Thập niên ${e}</button>`).join("")}</div>
+    <div class="vocab" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))">${list.map(s => { const k = key(s), open = musicOpen === k; return `
+      <div class="vc" style="${open ? "grid-column:1/-1" : ""}">
+        <div class="row" style="justify-content:space-between;align-items:flex-start"><div><b>${esc(s.t)}</b><div class="mute small">${esc(s.a)} · ${esc(s.y)}</div></div><span class="pill">${esc(s.lv)}</span></div>
+        <p class="small" style="margin:.5em 0">${esc(s.f)}</p>
+        <div class="chips" style="margin:4px 0">${s.v.map(v => `<button data-say="${esc(v[0])}" title="Nghe phát âm">${esc(v[0])}: <span style="font-weight:400">${esc(v[1])}</span></button>`).join("")}</div>
+        <div class="row"><a class="btn sm" href="${esc(ytLink(s))}" target="_blank" rel="noopener">Nghe trên YouTube</a><button class="btn sm sun" data-open="${esc(k)}">${open ? "Đóng bài học" : "Học bài này"}</button><button class="btn sm ${heard[k] ? "" : "alt"}" data-heard="${esc(k)}">${heard[k] ? "Đã nghe" : "Đánh dấu đã nghe"}</button></div>
+        ${open ? `<div style="margin-top:12px"><div class="audio" style="display:block"><b>Thử thách khi nghe:</b> đếm xem bạn nghe thấy cụm "${esc(s.t.replace(/[!?.]$/, ""))}" bao nhiêu lần, và giơ tay mỗi khi nghe thấy một từ vựng ở trên.</div>
+          <h3 style="margin-top:12px">Bài tập nhỏ</h3>${quizHtml(s)}<p id="mres"></p></div>` : ""}
+      </div>`; }).join("")}</div></div>`;
+  const m = main();
+  m.querySelectorAll("[data-era]").forEach(b => b.onclick = () => { musicEra = b.dataset.era; viewMusic(); });
+  m.querySelectorAll("[data-say]").forEach(b => b.onclick = () => TTS.say(b.dataset.say));
+  m.querySelectorAll("[data-open]").forEach(b => b.onclick = () => { musicOpen = musicOpen === b.dataset.open ? null : b.dataset.open; musicQuiz = null; viewMusic(); });
+  m.querySelectorAll("[data-heard]").forEach(b => b.onclick = () => { const h = store.get("heard", {}); h[b.dataset.heard] ? delete h[b.dataset.heard] : (h[b.dataset.heard] = Date.now(), addXP(5)); store.set("heard", h); viewMusic(); });
+  m.querySelectorAll("[data-mq]").forEach(b => b.onclick = () => {
+    const [qi, oi] = b.dataset.mq.split("-").map(Number); const q = musicQuiz.qs[qi]; q.pick = oi; const ok = oi === q.a;
+    AUDIO.fx(ok ? "ok" : "bad"); if (ok) addXP(5);
+    if (musicQuiz.qs.every(x => x.pick != null)) { const n = musicQuiz.qs.filter(x => x.pick === x.a).length; setTimeout(() => AUDIO.fx("win"), 400); toast(`Bạn đúng ${n}/${musicQuiz.qs.length} câu!`); }
+    viewMusic();
+  });
+  const mq = $("#mq"); if (mq) mq.oninput = () => { musicQ = mq.value; const pos = mq.selectionStart; viewMusic(); const n = $("#mq"); n.focus(); n.setSelectionRange(pos, pos); };
 }
 
 /* ---------- Báo cáo ---------- */

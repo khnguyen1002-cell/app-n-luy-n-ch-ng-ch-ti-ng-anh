@@ -221,7 +221,7 @@ function levelResult(level, pct) {
 }
 
 /* ---------- router ---------- */
-const VIEWS = { home: viewHome, learn: viewLearn, tests: viewTests, games: viewGames, report: viewReport, update: viewUpdate };
+const VIEWS = { home: viewHome, learn: viewLearn, tests: viewTests, games: viewGames, music: viewMusic, report: viewReport, update: viewUpdate };
 let current = null, cleanup = null;
 function route() {
   const h = location.hash.slice(1) || "home";
@@ -275,6 +275,7 @@ function viewHome() {
       <div class="card"><h3>Làm đề thi thử</h3><p class="mute">${c.tests.length} đề ${lv.name} theo đúng cấu trúc Cambridge, có giờ làm bài và chấm điểm tự động.</p><a class="btn" href="#tests">Vào phòng thi</a></div>
       <div class="card"><h3>Chơi game từ vựng</h3><p class="mute">5 trò chơi với ${c.vocab.length} từ vựng ${lv.name}: lật thẻ, đánh vần, xếp chữ, đua 60 giây, giải cứu bóng bay.</p><a class="btn sun" href="#games">Chơi ngay</a></div>
       <div class="card"><h3>Ôn kiến thức</h3><p class="mute">Cấu trúc đề, ${c.grammar.length} chủ điểm ngữ pháp, mẹo làm bài và lộ trình 8 tuần.</p><a class="btn alt" href="#learn">Xem kiến thức</a></div>
+      <div class="card"><h3>Học qua bài hát</h3><p class="mute">Bài hát tiếng Anh nổi tiếng từ thập niên 1960 đến nay, kèm từ vựng và bài tập nhỏ.</p><a class="btn alt" href="#music">Nghe và học</a></div>
       <div class="card"><h3>Báo cáo kết quả</h3><p class="mute">Điểm từng kỹ năng, quy đổi thang điểm Cambridge, biểu đồ tiến bộ và các từ cần ôn.</p><a class="btn alt" href="#report">Xem báo cáo</a></div>
     </div>
   </div>`;
@@ -693,6 +694,58 @@ function viewGames() {
     });
     return;
   }
+}
+
+
+/* ---------- Âm nhạc: học tiếng Anh qua bài hát ---------- */
+let musicEra = "", musicQ = "", musicOpen = null, musicQuiz = null;
+function allSongs() {
+  const list = (window.SONGS || []).slice();
+  for (const p of allPacks()) for (const x of (p.songs || [])) if (!list.some(y => y.t === x.t && y.a === x.a)) list.push(x);
+  return list.sort((a, b) => a.y - b.y);
+}
+const era = y => Math.floor(y / 10) * 10;
+const ytLink = s => "https://www.youtube.com/results?search_query=" + encodeURIComponent(s.a + " " + s.t + " official");
+function viewMusic() {
+  const songs = allSongs(); const heard = store.get("heard", {});
+  const eras = [...new Set(songs.map(s => era(s.y)))];
+  const list = songs.filter(s => (!musicEra || era(s.y) === +musicEra) && (!musicQ || (s.t + " " + s.a).toLowerCase().includes(musicQ.toLowerCase())));
+  const key = s => s.a + "|" + s.t;
+  const quizHtml = s => {
+    if (!musicQuiz || musicQuiz.key !== key(s)) {
+      const pool = songs.flatMap(x => x.v).filter(v => !s.v.some(w => w[1] === v[1]));
+      musicQuiz = { key: key(s), qs: s.v.map(v => { const o = shuffle([v[1], ...pick(pool, 3).map(x => x[1])]); return { w: v[0], o, a: o.indexOf(v[1]), pick: null }; }) };
+    }
+    return musicQuiz.qs.map((q, qi) => `<div class="q"><div class="qt"><span class="qn">${qi + 1}</span>"${esc(q.w)}" nghĩa là gì?</div><div class="choices">${q.o.map((o, oi) => `<button data-mq="${qi}-${oi}" class="${q.pick == null ? "" : oi === q.a ? "right" : oi === q.pick ? "wrong" : ""}" ${q.pick != null ? "disabled" : ""}>${esc(o)}</button>`).join("")}</div></div>`).join("");
+  };
+  main().innerHTML = `<div class="wrap"><h1>Vừa nghe nhạc vừa học tiếng Anh</h1>
+    <p class="mute">Những bài hát tiếng Anh nổi tiếng qua các thời kỳ, chọn bài phù hợp với học sinh. Mỗi bài có từ vựng, điểm ngữ pháp, thử thách khi nghe và bài tập nhỏ.</p>
+    <div class="card"><b>Cách học với một bài hát:</b>
+      <ol style="margin:.4em 0 0"><li>Nghe lần 1 thật thoải mái, đoán xem bài hát nói về điều gì.</li><li>Học 3 đến 4 từ vựng bên dưới, bấm Nghe để nghe phát âm.</li><li>Nghe lần 2 và làm thử thách: tìm từ, đếm số lần nghe thấy tên bài.</li><li>Làm bài tập nhỏ, rồi hát theo phần điệp khúc.</li></ol>
+      <p class="small mute" style="margin:.6em 0 0">App chỉ lưu thông tin bài hát và gợi ý học, không lưu nhạc hay lời bài hát (thuộc bản quyền của nghệ sĩ). Nút "Nghe trên YouTube" mở trang tìm kiếm trên YouTube; hãy chọn video từ kênh chính thức của nghệ sĩ. Phụ huynh nên xem trước video cùng con.</p></div>
+    <div class="row" style="margin-top:14px"><input type="search" id="mq" placeholder="Tìm bài hát hoặc ca sĩ" value="${esc(musicQ)}" style="max-width:320px"><span class="mute small">${list.length} bài · đã nghe ${Object.keys(heard).length}</span></div>
+    <div class="chips"><button data-era="" class="${!musicEra ? "on" : ""}">Tất cả</button>${eras.map(e => `<button data-era="${e}" class="${+musicEra === e ? "on" : ""}">Thập niên ${e}</button>`).join("")}</div>
+    <div class="vocab" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))">${list.map(s => { const k = key(s), open = musicOpen === k; return `
+      <div class="vc" style="${open ? "grid-column:1/-1" : ""}">
+        <div class="row" style="justify-content:space-between;align-items:flex-start"><div><b>${esc(s.t)}</b><div class="mute small">${esc(s.a)} · ${esc(s.y)}</div></div><span class="pill">${esc(s.lv)}</span></div>
+        <p class="small" style="margin:.5em 0">${esc(s.f)}</p>
+        <div class="chips" style="margin:4px 0">${s.v.map(v => `<button data-say="${esc(v[0])}" title="Nghe phát âm">${esc(v[0])}: <span style="font-weight:400">${esc(v[1])}</span></button>`).join("")}</div>
+        <div class="row"><a class="btn sm" href="${esc(ytLink(s))}" target="_blank" rel="noopener">Nghe trên YouTube</a><button class="btn sm sun" data-open="${esc(k)}">${open ? "Đóng bài học" : "Học bài này"}</button><button class="btn sm ${heard[k] ? "" : "alt"}" data-heard="${esc(k)}">${heard[k] ? "Đã nghe" : "Đánh dấu đã nghe"}</button></div>
+        ${open ? `<div style="margin-top:12px"><div class="audio" style="display:block"><b>Thử thách khi nghe:</b> đếm xem bạn nghe thấy cụm "${esc(s.t.replace(/[!?.]$/, ""))}" bao nhiêu lần, và giơ tay mỗi khi nghe thấy một từ vựng ở trên.</div>
+          <h3 style="margin-top:12px">Bài tập nhỏ</h3>${quizHtml(s)}<p id="mres"></p></div>` : ""}
+      </div>`; }).join("")}</div></div>`;
+  const m = main();
+  m.querySelectorAll("[data-era]").forEach(b => b.onclick = () => { musicEra = b.dataset.era; viewMusic(); });
+  m.querySelectorAll("[data-say]").forEach(b => b.onclick = () => TTS.say(b.dataset.say));
+  m.querySelectorAll("[data-open]").forEach(b => b.onclick = () => { musicOpen = musicOpen === b.dataset.open ? null : b.dataset.open; musicQuiz = null; viewMusic(); });
+  m.querySelectorAll("[data-heard]").forEach(b => b.onclick = () => { const h = store.get("heard", {}); h[b.dataset.heard] ? delete h[b.dataset.heard] : (h[b.dataset.heard] = Date.now(), addXP(5)); store.set("heard", h); viewMusic(); });
+  m.querySelectorAll("[data-mq]").forEach(b => b.onclick = () => {
+    const [qi, oi] = b.dataset.mq.split("-").map(Number); const q = musicQuiz.qs[qi]; q.pick = oi; const ok = oi === q.a;
+    AUDIO.fx(ok ? "ok" : "bad"); if (ok) addXP(5);
+    if (musicQuiz.qs.every(x => x.pick != null)) { const n = musicQuiz.qs.filter(x => x.pick === x.a).length; setTimeout(() => AUDIO.fx("win"), 400); toast(`Bạn đúng ${n}/${musicQuiz.qs.length} câu!`); }
+    viewMusic();
+  });
+  const mq = $("#mq"); if (mq) mq.oninput = () => { musicQ = mq.value; const pos = mq.selectionStart; viewMusic(); const n = $("#mq"); n.focus(); n.setSelectionRange(pos, pos); };
 }
 
 /* ---------- Báo cáo ---------- */
