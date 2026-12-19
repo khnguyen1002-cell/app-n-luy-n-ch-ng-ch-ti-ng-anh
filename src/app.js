@@ -126,7 +126,7 @@ const TUNES = {
     chords: [[50,53,57],[46,50,53],[48,52,55],[45,49,52]], bass: [38,34,36,33],
     kick: "x.....x.x.......", snare: "....x.......x...", hat: "x.xxx.xxx.xxx.xx" }
 };
-const GAME_TUNE = { memory: "keo-ngot", spell: "nhay-vui", scramble: "nhay-vui", speed: "sieu-toc", balloon: "phieu-luu" };
+const GAME_TUNE = { shop: "keo-ngot", memory: "keo-ngot", spell: "nhay-vui", scramble: "nhay-vui", speed: "sieu-toc", balloon: "phieu-luu" };
 const AUDIO = {
   ctx: null, music: store.get("music", true), sfx: store.get("sfx", true), choice: store.get("tune", "auto"), tune: null, timer: null, next: 0, i: 0,
   init() {
@@ -565,8 +565,48 @@ const GAMES = [
   ["spell", "Nghe và đánh vần", "Nghe máy đọc từ, gõ lại cho đúng chính tả."],
   ["scramble", "Xếp chữ", "Sắp xếp các chữ cái bị xáo trộn thành từ đúng."],
   ["speed", "Đua 60 giây", "Chọn nghĩa đúng nhanh nhất có thể trong 60 giây."],
-  ["balloon", "Giải cứu bóng bay", "Đoán từng chữ cái trước khi bóng bay vỡ hết."]
+  ["balloon", "Giải cứu bóng bay", "Đoán từng chữ cái trước khi bóng bay vỡ hết."],
+  ["shop", "Đi mua sắm", "Nghe khách đặt hàng bằng tiếng Anh, chọn đúng váy áo, phụ kiện và tính tiền."]
 ];
+/* trò Đi mua sắm: đồ vật vẽ bằng SVG */
+const SHOP_COLORS = { pink: ["#ff8fc8", "hồng"], purple: ["#9b6bff", "tím"], blue: ["#3d7bff", "xanh dương"], red: ["#ff4d4d", "đỏ"], yellow: ["#ffd23f", "vàng"], green: ["#2fbf71", "xanh lá"], white: ["#ffffff", "trắng"] };
+const SHOP_ITEMS = {
+  dress: ["dress", "váy liền", c => `<path d="M24 8h16l-2 12 12 36H14l12-36z" fill="${c}"/><path d="M24 20h16" stroke="#1b1530" stroke-width="2"/>`],
+  skirt: ["skirt", "chân váy", c => `<path d="M18 14h28l10 38H8z" fill="${c}"/><path d="M18 20h28" stroke="#1b1530" stroke-width="2"/>`],
+  tshirt: ["T-shirt", "áo phông", c => `<path d="M20 10 8 18l6 10 6-4v30h24V24l6 4 6-10-12-8c-2 4-6 6-12 6s-10-2-12-6z" fill="${c}"/>`],
+  hat: ["hat", "mũ", c => `<ellipse cx="32" cy="44" rx="28" ry="8" fill="${c}"/><path d="M16 44c0-22 32-22 32 0z" fill="${c}"/><path d="M17 38h30" stroke="#1b1530" stroke-width="3"/>`],
+  shoes: ["pair of shoes", "đôi giày", c => `<path d="M4 46V32h10l6 7 12 3v4z" fill="${c}"/><path d="M30 54V40h10l6 7 12 3v4z" fill="${c}"/>`],
+  bag: ["bag", "túi xách", c => `<path d="M22 26c0-16 20-16 20 0" fill="none" stroke="${c === "#ffffff" ? "#999" : c}" stroke-width="5"/><rect x="10" y="24" width="44" height="30" rx="7" fill="${c}"/><circle cx="32" cy="36" r="3" fill="#1b1530"/>`],
+  clip: ["hair clip", "kẹp tóc", c => `<path d="M32 32 8 16v32zM32 32l24-16v32z" fill="${c}"/><circle cx="32" cy="32" r="7" fill="${c}"/>`],
+  necklace: ["necklace", "vòng cổ", c => `<path d="M12 10c0 30 40 30 40 0" fill="none" stroke="#c9a227" stroke-width="3"/><path d="M32 36l8 8-8 10-8-10z" fill="${c}"/>`],
+  glasses: ["pair of sunglasses", "kính râm", c => `<circle cx="18" cy="34" r="12" fill="#1b1530"/><circle cx="46" cy="34" r="12" fill="#1b1530"/><path d="M30 32h4M6 30 2 24M58 30l4-6" stroke="${c === "#ffffff" ? "#999" : c}" stroke-width="5"/><circle cx="18" cy="34" r="12" fill="none" stroke="${c}" stroke-width="4"/><circle cx="46" cy="34" r="12" fill="none" stroke="${c}" stroke-width="4"/>`],
+  umbrella: ["umbrella", "cái ô", c => `<path d="M6 32a26 26 0 0 1 52 0z" fill="${c}"/><path d="M32 32v20c0 6-8 6-8 0" stroke="#555" stroke-width="3" fill="none"/>`],
+  teddy: ["teddy bear", "gấu bông", c => `<circle cx="18" cy="14" r="7" fill="${c}"/><circle cx="46" cy="14" r="7" fill="${c}"/><circle cx="32" cy="24" r="14" fill="${c}"/><ellipse cx="32" cy="48" rx="15" ry="13" fill="${c}"/><circle cx="27" cy="22" r="2" fill="#1b1530"/><circle cx="37" cy="22" r="2" fill="#1b1530"/><ellipse cx="32" cy="28" rx="3" ry="2" fill="#1b1530"/>`],
+  cake: ["cake", "bánh kem", c => `<rect x="10" y="30" width="44" height="22" rx="4" fill="${c}"/><path d="M10 34c6 6 10 0 15 4s10-4 15 0 10 2 14-4v-4H10z" fill="#fff"/><path d="M32 30V18" stroke="#1b1530" stroke-width="3"/><path d="M32 18c-3-3 0-8 0-8s3 5 0 8" fill="#ff9d2e"/>`]
+};
+const shopSvg = (type, color, size = 64) => `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1b1530" stroke-width="1.5" stroke-linejoin="round">${SHOP_ITEMS[type][2](SHOP_COLORS[color][0])}</g></svg>`;
+const NUM = ["zero", "a", "two", "three"];
+function shopName(it, q) {
+  const n = SHOP_ITEMS[it.type][0];
+  if (q === 1) { if (n.startsWith("pair of ")) return "a pair of " + it.color + " " + n.slice(8); const w = it.color + " " + n; return (/^[aeiou]/.test(w) ? "an " : "a ") + w; }
+  if (n.startsWith("pair of ")) return NUM[q] + " pairs of " + it.color + " " + n.slice(8).replace(/s?$/, "s").replace("ess", "es").replace("glasseses", "glasses");
+  const pl = /(ss|sh|ch|x)$/.test(n) ? n + "es" : n + "s";
+  return NUM[q] + " " + it.color + " " + pl;
+}
+function shopRound() {
+  const cfg = { movers: [1, 2, 1], flyers: [2, 2, 2], ket: [2, 3, 2], pet: [3, 3, 3] }[S.level] || [2, 2, 2];
+  const types = shuffle(Object.keys(SHOP_ITEMS)), colors = Object.keys(SHOP_COLORS);
+  const n = cfg[0] + Math.floor(Math.random() * (cfg[1] - cfg[0] + 1));
+  const want = types.slice(0, n).map(t => ({ type: t, color: pick(colors, 1)[0], q: 1 + Math.floor(Math.random() * cfg[2]) }));
+  const shelf = want.map(w => ({ type: w.type, color: w.color }));
+  for (const w of want) for (const c of pick(colors.filter(c => c !== w.color), 1)) shelf.push({ type: w.type, color: c });
+  for (const t of types.slice(n)) { if (shelf.length >= 9) break; shelf.push({ type: t, color: pick(colors, 1)[0] }); }
+  shelf.forEach(x => x.price = 2 + Math.floor(Math.random() * 11));
+  const sh = shuffle(shelf); sh.forEach((x, i) => x.id = i);
+  const parts = want.map(w => shopName(w, w.q));
+  const said = "I'd like " + (parts.length > 1 ? parts.slice(0, -1).join(", ") + " and " + parts[parts.length - 1] : parts[0]) + ", please.";
+  return { want, shelf: sh, said, basket: {}, step: "pick", msg: "" };
+}
 function viewGames() {
   const c = content();
   if (c.vocab.length < 8) { main().innerHTML = `<div class="wrap"><p>Chưa đủ từ vựng để chơi.</p></div>`; return; }
@@ -609,6 +649,55 @@ function viewGames() {
     return;
   }
 
+
+  if (G.kind === "shop") {
+    if (!G.round) { G.n = 0; G.score = 0; G.round = shopRound(); }
+    const R = G.round, total = G.round.want.reduce((a, w) => a + w.q * R.shelf.find(x => x.type === w.type && x.color === w.color).price, 0);
+    if (G.n >= 5) {
+      main().innerHTML = `<div class="wrap">${head("Đi mua sắm")}<div class="gamebox"><h2>Đóng cửa hàng!</h2><p style="font-size:20px">Bạn được <b>${G.score}/10</b> điểm sau 5 vị khách.</p><button class="btn sun" id="again">Chơi lại</button></div></div>`;
+      bindBack(); $("#again").onclick = () => { GAME = { kind: "shop" }; viewGames(); }; return;
+    }
+    const bitems = Object.entries(R.basket).filter(([, q]) => q > 0).map(([id, q]) => ({ ...R.shelf[+id], q }));
+    const showText = S.level === "movers" || S.level === "flyers" || R.reveal;
+    main().innerHTML = `<div class="wrap">${head("Đi mua sắm", `<span class="pill">Khách ${G.n + 1}/5 · Điểm ${G.score}</span>`)}
+      <div class="gamebox" style="background:color-mix(in srgb,#ff8fc8 18%,var(--card))">
+        <div class="row" style="align-items:flex-start;gap:16px">
+          <svg width="72" height="72" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="26" r="16" fill="#ffd9b8" stroke="#1b1530" stroke-width="1.5"/><path d="M14 24c0-16 36-16 36 0-6-6-12-8-18-8s-12 2-18 8z" fill="#5a3a22"/><circle cx="26" cy="26" r="2" fill="#1b1530"/><circle cx="38" cy="26" r="2" fill="#1b1530"/><path d="M27 33q5 4 10 0" stroke="#1b1530" stroke-width="2" fill="none"/><path d="M14 64c0-14 8-20 18-20s18 6 18 20z" fill="#9b6bff"/></svg>
+          <div style="flex:1"><b>Khách hàng:</b> <span style="font-size:19px">${showText ? esc(R.said) : "<i>Bấm Nghe để nghe khách nói</i>"}</span>
+            <div class="row" style="margin-top:8px"><button class="btn sm" id="hear">Nghe</button>${showText ? "" : `<button class="btn sm alt" id="reveal">Xem chữ</button>`}<span class="small mute">Gợi ý: "I'd like..." = "Tôi muốn mua..."</span></div></div>
+        </div>
+      </div>
+      <h3 style="margin-top:16px">Kệ hàng: bấm để cho vào giỏ</h3>
+      <div class="mem" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,120px),1fr))">${R.shelf.map(x => `<button data-item="${x.id}" style="background:var(--bg);color:var(--ink);border:2px solid var(--line);display:grid;justify-items:center;gap:2px;min-height:130px" ${R.step !== "pick" ? "disabled" : ""} aria-label="${esc(x.color + " " + SHOP_ITEMS[x.type][0])}, $${x.price}">${shopSvg(x.type, x.color)}<span class="small">${esc(x.color)} ${esc(SHOP_ITEMS[x.type][0].replace("pair of ", ""))}</span><span class="pill" style="background:var(--sun);color:#1b1530">$${x.price}</span></button>`).join("")}</div>
+      <div class="card" style="margin-top:14px"><h3>Giỏ hàng</h3>
+        ${bitems.length ? `<div class="row">${bitems.map(x => `<span class="pill" style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;font-size:15px">${shopSvg(x.type, x.color, 28)} ${x.q} × ${esc(x.color)} ${esc(SHOP_ITEMS[x.type][0].replace("pair of ", ""))} <button class="btn sm alt" data-rm="${x.id}" ${R.step !== "pick" ? "disabled" : ""} aria-label="Bớt 1">−</button></span>`).join("")}</div>` : `<p class="mute">Giỏ đang trống.</p>`}
+        ${R.step === "pick" ? `<p><button class="btn sun" id="check" ${bitems.length ? "" : "disabled"}>Đưa đồ cho khách</button></p>` : ""}
+        ${R.step === "pay" ? `<form id="payf" class="row" style="margin-top:10px"><label for="pay"><b>How much is it altogether?</b> <span class="mute small">(Tất cả hết bao nhiêu đô la?)</span></label><input type="text" inputmode="numeric" id="pay" style="max-width:120px" autocomplete="off"><button class="btn">Tính tiền</button></form>` : ""}
+        <p id="smsg">${R.msg}</p>
+        ${R.step === "done" ? `<button class="btn" id="nextc">Khách tiếp theo</button>` : ""}
+      </div></div>`;
+    bindBack();
+    const say = () => TTS.play([["W", R.said]]);
+    $("#hear").onclick = say; if ($("#reveal")) $("#reveal").onclick = () => { R.reveal = true; viewGames(); };
+    if (!R.spoken) { R.spoken = true; setTimeout(say, 300); }
+    main().querySelectorAll("[data-item]").forEach(b => b.onclick = () => { R.basket[b.dataset.item] = (R.basket[b.dataset.item] || 0) + 1; AUDIO.fx("tap"); TTS.say(R.shelf[+b.dataset.item].color + " " + SHOP_ITEMS[R.shelf[+b.dataset.item].type][0]); viewGames(); });
+    main().querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { R.basket[b.dataset.rm]--; viewGames(); });
+    if ($("#check")) $("#check").onclick = () => {
+      const ok = R.want.every(w => { const it = R.shelf.find(x => x.type === w.type && x.color === w.color); return (R.basket[it.id] || 0) === w.q; }) && bitems.reduce((a, x) => a + x.q, 0) === R.want.reduce((a, w) => a + w.q, 0);
+      const list = R.want.map(w => `${w.q} × ${w.color} ${SHOP_ITEMS[w.type][0].replace("pair of ", "")} (${SHOP_ITEMS[w.type][1]} ${SHOP_COLORS[w.color][1]})`).join(", ");
+      if (ok) { G.score++; addXP(5); AUDIO.fx("ok"); R.msg = `<span class="ok">Đúng rồi!</span> Khách cần: ${esc(list)}.`; }
+      else { AUDIO.fx("bad"); R.msg = `<span class="bad">Chưa đúng.</span> Khách cần: <b>${esc(list)}</b>. App đã đổi giỏ cho đúng.`; R.basket = {}; R.want.forEach(w => { R.basket[R.shelf.find(x => x.type === w.type && x.color === w.color).id] = w.q; }); }
+      R.step = "pay"; R.reveal = true; viewGames(); $("#pay")?.focus();
+    };
+    if ($("#payf")) $("#payf").onsubmit = e => { e.preventDefault();
+      const v = parseInt($("#pay").value, 10); const ok = v === total;
+      if (ok) { G.score++; addXP(5); AUDIO.fx("ok"); } else AUDIO.fx("bad");
+      R.msg += `<br>${ok ? `<span class="ok">Chính xác! That's $${total}, please.</span>` : `<span class="bad">Chưa đúng.</span> Tổng tiền là <b>$${total}</b>.`} <span class="mute">Thank you! Goodbye!</span>`;
+      R.step = "done"; TTS.play([["W", ok ? `That's ${total} dollars. Thank you!` : `It's ${total} dollars altogether.`]]); viewGames();
+    };
+    if ($("#nextc")) $("#nextc").onclick = () => { G.n++; if (G.n >= 5) AUDIO.fx("win"); G.round = G.n < 5 ? shopRound() : G.round; viewGames(); };
+    return;
+  }
   if (!G.q) { G.q = pool().filter(v => G.kind !== "scramble" && G.kind !== "balloon" || /^[a-z]+$/i.test(v[0])).slice(0, 10); G.i = 0; G.score = 0; }
   const v = G.q[G.i];
   const endBox = () => `<div class="gamebox"><h2>Kết thúc!</h2><p style="font-size:20px">Bạn đúng <b>${G.score}/${G.q.length}</b> từ.</p><button class="btn sun" id="again">Chơi lại</button></div>`;
