@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luyện thi Movers, Flyers, KET, PET</title>
+<meta name="claude:search" content="App luyện thi chứng chỉ tiếng Anh Cambridge A1 Movers, A2 Flyers, A2 Key (KET) và B1 Preliminary (PET) cho học sinh. Người học làm đề thi thử có bấm giờ, nghe bài Listening bằng giọng đọc máy, chơi game từ vựng và xem báo cáo điểm quy đổi thang Cambridge. Giao diện tiếng Việt, màu xanh dương, vàng và đỏ san hô, giống một ứng dụng học tập kiểu Duolingo.">
+<meta name="theme-color" content="#2a3fd6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap&subset=vietnamese">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#10122a);--ink:light-dark(#1b1530,#eef0ff);--mute:light-dark(#5d5a72,#a9acd0);
+  --card:light-dark(#f4f5ff,#1a1d3d);--line:light-dark(#e2e4f3,#2c3060);
+  --blue:#2a3fd6;--blue2:light-dark(#2a3fd6,#7f8dff);--sun:#ffc93c;--coral:#ff5d5d;--ok:#13a36b;--bad:#e5484d;
+  --movers:#8a5cff;--flyers:#ffb020;--ket:#ff5d5d;--pet:#2a3fd6;--lv:var(--ket)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:"Baloo 2","Nunito",system-ui,sans-serif;line-height:1.1;margin:.2em 0 .4em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3.4vw,34px)}h3{font-size:20px}
+a{color:var(--blue2)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+pre,.scroll{overflow-x:auto}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+
+/* header */
+header{background:var(--blue);color:#fff;position:sticky;top:0;z-index:20}
+header .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:8px}
+.brand{font-size:24px;margin:0;display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none}
+.brand svg{flex:none}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+nav a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:12px;font-weight:700;min-height:44px;display:flex;align-items:center}
+nav a.on{background:rgba(255,255,255,.18)}
+nav a:hover{background:rgba(255,255,255,.12)}
+.lvpick{display:flex;background:rgba(0,0,0,.2);border-radius:14px;padding:3px}
+.lvpick button{border:0;background:none;color:#fff;font-weight:800;padding:8px 12px;border-radius:11px;min-height:40px}
+.lvpick button.on{background:var(--sun);color:#1b1530}
+
+main{padding-block:20px 60px}
+.band{background:var(--lv);color:#fff}
+.band .wrap{padding-block:28px}
+.band p{max-width:62ch;font-size:17px}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.card{background:var(--card);border-radius:18px;padding:18px;border:1px solid var(--line)}
+.card h3{margin-top:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:10px 18px;min-height:44px;font-weight:800;background:var(--blue);color:#fff;text-decoration:none}
+.btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.btn.sun{background:var(--sun);color:#1b1530}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px;border-radius:10px}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--line);font-size:13px;font-weight:700}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 18px}
+.tabs button{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 14px;min-height:44px;font-weight:700}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* home level cards */
+.levels{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:10px}
+.lvcard{border:0;text-align:start;border-radius:22px;padding:20px;color:#fff;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.lvcard b{font-family:"Baloo 2",sans-serif;font-size:34px;line-height:1}
+.lvcard.sel{outline:5px solid var(--sun);outline-offset:3px}
+.lvcard svg{position:absolute;right:-10px;bottom:-10px;opacity:.25}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin:18px 0}
+.stat{background:var(--card);border-radius:16px;padding:14px;border:1px solid var(--line)}
+.stat b{display:block;font-family:"Baloo 2",sans-serif;font-size:34px;line-height:1.1}
+
+/* test runner */
+.runner-top{position:sticky;top:60px;z-index:10;background:var(--bg);border-bottom:2px solid var(--line);padding:8px 0;margin-bottom:12px}
+.timer{font-family:"Baloo 2",sans-serif;font-size:22px;font-weight:800}
+.timer.late{color:var(--bad)}
+.split{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.split.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.split.two .passage{position:sticky;top:130px;max-height:calc(100vh - 150px);overflow:auto}}
+.passage{background:var(--card);border-radius:16px;padding:18px;white-space:pre-wrap;border:1px solid var(--line)}
+.q{padding:14px 0;border-bottom:1px dashed var(--line)}
+.q .qt{font-weight:700;white-space:pre-wrap;margin-bottom:8px}
+.qn{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:9px;background:var(--lv);color:#fff;font-weight:800;margin-inline-end:8px;font-size:14px;padding:0 6px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:2px solid var(--line);border-radius:12px;margin:6px 0;cursor:pointer;min-height:44px}
+.opt input{margin-top:4px;width:18px;height:18px;flex:none}
+.opt:has(input:checked){border-color:var(--blue2);background:color-mix(in srgb,var(--blue2) 10%,transparent)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+select,input[type=text],input[type=search],textarea{font-size:16px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);min-height:44px;width:100%;max-width:520px}
+textarea{max-width:none;min-height:220px;line-height:1.6}
+.audio{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:color-mix(in srgb,var(--sun) 25%,transparent);border-radius:14px;padding:10px 12px;margin:8px 0}
+.ok{color:var(--ok);font-weight:800}.bad{color:var(--bad);font-weight:800}
+.fb{margin-top:6px;font-size:15px}
+.script{background:var(--card);border-radius:12px;padding:10px 14px;font-size:15px;margin-top:8px}
+.pics{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin:10px 0}
+.pic{background:var(--card);border:2px dashed var(--line);border-radius:14px;padding:12px;font-size:15px}
+.prompt{white-space:pre-wrap;background:var(--card);border-radius:14px;padding:14px;border-left:6px solid var(--lv)}
+
+/* results */
+.score-hero{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:center}
+.big{font-family:"Baloo 2",sans-serif;font-size:clamp(56px,10vw,96px);line-height:1;font-weight:800}
+.bars .r{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:8px 0}
+.bar{height:16px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--lv);border-radius:9px}
+.shields{display:flex;gap:4px}
+.shield{width:26px;height:30px}
+.crit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:6px 0}
+.crit input{width:160px}
+
+table{border-collapse:collapse;width:100%}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-size:14px;color:var(--mute)}
+
+/* games */
+.mem{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,130px),1fr))}
+.mem button{min-height:90px;border-radius:16px;border:0;background:var(--blue);color:#fff;font-weight:800;font-size:17px;padding:8px}
+.mem button.up{background:var(--sun);color:#1b1530}
+.mem button.done{background:var(--ok);color:#fff;opacity:.75}
+.tiles{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tile{width:48px;height:52px;border-radius:12px;border:0;background:var(--sun);color:#1b1530;font-size:24px;font-weight:800;font-family:"Baloo 2",sans-serif}
+.tile:disabled{opacity:.25}
+.slot{min-height:56px;border-bottom:3px solid var(--line);font-family:"Baloo 2",sans-serif;font-size:30px;letter-spacing:4px;padding:4px}
+.keys{display:flex;flex-wrap:wrap;gap:6px;max-width:620px}
+.keys button{width:44px;height:46px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:800;font-size:18px}
+.keys button:disabled{opacity:.3}
+.balloons{display:flex;gap:6px;margin:8px 0}
+.word{font-family:"Baloo 2",sans-serif;font-size:40px;letter-spacing:8px}
+.gamebox{background:var(--card);border-radius:22px;padding:20px;border:1px solid var(--line)}
+.choices{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.choices button{min-height:60px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-weight:700;font-size:17px;padding:8px}
+.choices button.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.choices button.wrong{background:var(--bad);color:#fff;border-color:var(--bad)}
+
+.vocab{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.vc{background:var(--card);border-radius:14px;padding:12px 14px;border:1px solid var(--line)}
+.vc b{font-size:19px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chips button{border:2px solid var(--line);border-radius:999px;background:var(--bg);padding:6px 12px;font-weight:700;min-height:40px}
+.chips button.on{background:var(--lv);border-color:var(--lv);color:#fff}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:700;z-index:50;max-width:90vw}
+.modal{position:fixed;inset:0;background:rgba(10,10,30,.55);display:grid;place-items:center;z-index:60;padding:16px}
+.modal>div{background:var(--bg);border-radius:20px;padding:20px;max-width:520px;width:100%}
+footer{border-top:1px solid var(--line);padding:18px 0;color:var(--mute);font-size:14px}
+@media(max-width:600px){header{position:static}.runner-top{top:0}table{font-size:14px}nav a{padding:8px 9px}.brand span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#ffc93c"/><path d="M9 23V11h5.5a4 4 0 0 1 0 8H12M18 11h7M21.5 11v12" stroke="#1b1530" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span>Luyện thi Cambridge</span></a>
+  <div class="lvpick" role="group" aria-label="Chọn cấp độ"><button data-lv="movers">Movers</button><button data-lv="flyers">Flyers</button><button data-lv="ket">KET</button><button data-lv="pet">PET</button></div>
+  <nav>
+    <a href="#home">Trang chủ</a><a href="#learn">Kiến thức</a><a href="#tests">Luyện đề</a><a href="#games">Trò chơi</a><a href="#report">Báo cáo</a><a href="#update">Cập nhật</a>
+  </nav>
+</div></header>
+<main id="main"><div class="wrap"><p>Đang tải...</p></div></main>
+<footer><div class="wrap">Đề luyện do app tự soạn theo đúng định dạng của Cambridge English, không phải đề thi chính thức. Quy đổi điểm chỉ mang tính ước tính. © <span id="year"></span></div></footer>
+<script>
+/* Gói nội dung: Cambridge A1 Movers (định dạng thi từ 2018, vẫn áp dụng năm 2026).
+   Đề do app tự soạn theo đúng dạng bài, không sao chép đề có bản quyền. */
+(window.PACKS = window.PACKS || []).push({
+  id: "core-movers",
+  version: "2026.12",
+  level: "movers",
+  title: "A1 Movers: gói cơ bản",
+
+  format: {
+    name: "Cambridge English: A1 Movers (YLE)",
+    cefr: "A1",
+    age: "Khoảng 8 đến 11 tuổi",
+    scoring: "Không có đỗ/trượt. Mỗi kỹ năng được 1 đến 5 khiên (shield), tổng tối đa 15 khiên. Đạt từ 10 khiên trở lên được coi là sẵn sàng học tiếp lên A2 Flyers.",
+    papers: [
+      { name: "Listening", time: "khoảng 25 phút", detail: "5 phần, 25 câu",
+        parts: ["Nối tên với người trong tranh", "Nghe và viết tên hoặc số", "Nối tranh với người hoặc đồ vật", "Chọn tranh đúng (3 lựa chọn)", "Tô màu và viết theo hướng dẫn"] },
+      { name: "Reading & Writing", time: "30 phút", detail: "6 phần, 39 câu",
+        parts: ["Đọc định nghĩa, chọn từ đúng", "Chọn câu trả lời phù hợp trong hội thoại", "Chọn từ điền vào câu chuyện, chọn tên truyện", "Điền từ vào bài đọc (chọn 1 trong 3)", "Đọc truyện, hoàn thành câu bằng 1 đến 3 từ", "Nhìn tranh: hoàn thành câu, trả lời câu hỏi, viết câu"] },
+      { name: "Speaking", time: "5 đến 7 phút", detail: "4 phần",
+        parts: ["Tìm điểm khác nhau giữa 2 tranh", "Kể chuyện theo 4 tranh", "Tìm tranh khác loại và giải thích", "Trả lời câu hỏi về bản thân"] }
+    ]
+  },
+
+  grammar: [
+    { t: "Thì quá khứ đơn (Past simple)", d: "Kể việc đã xảy ra: động từ có quy tắc thêm -ed (played, watched), bất quy tắc học thuộc (went, saw, ate, had).",
+      ex: ["I played football yesterday.", "We went to the beach last summer.", "Did you see the film? Yes, I did."] },
+    { t: "So sánh hơn và nhất", d: "Tính từ ngắn thêm -er / the -est. good → better → the best; bad → worse → the worst.",
+      ex: ["My dog is bigger than your cat.", "Ben is the tallest boy in the class.", "This cake is better than that one."] },
+    { t: "Trạng từ chỉ cách thức", d: "Tính từ + ly: quick → quickly, slow → slowly, loud → loudly. Bất quy tắc: good → well.",
+      ex: ["The tortoise walks slowly.", "She sings beautifully.", "He plays tennis well."] },
+    { t: "must và have to", d: "Diễn tả việc bắt buộc phải làm.",
+      ex: ["You must wash your hands.", "I have to do my homework.", "Does she have to go now?"] },
+    { t: "like / love / enjoy + V-ing; want to + V", d: "Nói về sở thích và mong muốn.",
+      ex: ["I like swimming.", "She loves reading comics.", "I want to be a pilot."] },
+    { t: "There was / There were", d: "Nói về những gì có ở một nơi trong quá khứ.",
+      ex: ["There was a cat in the garden.", "There were lots of people at the party."] },
+    { t: "Từ để hỏi", d: "What, Where, When, Who, Why, How, How many, How much, How old, Which, Whose.",
+      ex: ["Why are you sad? Because I lost my ball.", "Whose bag is this?", "Which T-shirt do you want?"] },
+    { t: "Giới từ chỉ vị trí", d: "above, below, between, behind, in front of, next to, opposite, near, under.",
+      ex: ["The lamp is above the table.", "The shop is opposite the park.", "The ball is between the chairs."] }
+  ],
+
+  tips: [
+    "Reading Part 1: đọc kỹ từ gợi ý (person, place, animal, you can...), chép đúng từ trong khung.",
+    "Reading Part 5: chỉ viết 1 đến 3 từ, chép đúng từ trong truyện, nhớ kiểm tra chính tả.",
+    "Reading Part 6: viết câu hoàn chỉnh, có chủ ngữ và động từ, ví dụ: The boy is flying a kite.",
+    "Listening: được nghe 2 lần. Tên riêng thường được đánh vần, hãy viết từng chữ cái.",
+    "Listening: cẩn thận khi người nói đổi ý (No, wait... / I wanted... but...).",
+    "Speaking: khi kể chuyện theo tranh, dùng then, after that và nói cảm xúc nhân vật (He's happy / She's sad)."
+  ],
+
+  quiz: [
+    { q: "Yesterday I ___ to the park with my dad.", o: ["go", "went", "going"], a: 1, ex: "Yesterday → quá khứ đơn, go → went." },
+    { q: "An elephant is ___ than a horse.", o: ["big", "bigger", "biggest"], a: 1, ex: "So sánh hơn: big → bigger." },
+    { q: "She runs very ___.", o: ["quick", "quickly", "quicker"], a: 1, ex: "Bổ nghĩa cho động từ run → trạng từ quickly." },
+    { q: "You ___ wear a helmet on your bike.", o: ["must", "mustn't to", "are"], a: 0, ex: "Bắt buộc → must + V." },
+    { q: "I like ___ comics.", o: ["read", "reading", "reads"], a: 1, ex: "like + V-ing." },
+    { q: "There ___ three cats in the garden yesterday.", o: ["was", "were", "is"], a: 1, ex: "Số nhiều, quá khứ → were." },
+    { q: "___ bag is this? It's Tom's.", o: ["Who", "Whose", "Where"], a: 1, ex: "Hỏi sở hữu → Whose." },
+    { q: "The cat is ___ the two chairs.", o: ["between", "above", "opposite"], a: 0, ex: "between = ở giữa hai vật." },
+    { q: "This is the ___ day of my life!", o: ["good", "better", "best"], a: 2, ex: "good → better → the best." },
+    { q: "Did you ___ your homework?", o: ["did", "do", "done"], a: 1, ex: "Did + V nguyên mẫu." },
+    { q: "I want ___ a doctor.", o: ["be", "to be", "being"], a: 1, ex: "want to + V." },
+    { q: "___ are you crying? Because I'm hurt.", o: ["Why", "What", "When"], a: 0, ex: "Câu trả lời có Because → hỏi Why." },
+    { q: "My brother is ___ tallest in our family.", o: ["a", "the", "an"], a: 1, ex: "So sánh nhất có the." },
+    { q: "We ___ a picnic last Sunday.", o: ["have", "had", "has"], a: 1, ex: "have → had." },
+    { q: "He sings very ___.", o: ["good", "well", "best"], a: 1, ex: "good → well (trạng từ)." }
+  ],
+
+  vocab: [
+    ["nurse", "y tá", "Jobs", "The nurse helps the doctor."],
+    ["farmer", "nông dân", "Jobs", "The farmer has lots of cows."],
+    ["driver", "tài xế", "Jobs", "The bus driver is very kind."],
+    ["cook", "đầu bếp; nấu ăn", "Jobs", "My dad is a good cook."],
+    ["dentist", "nha sĩ", "Jobs", "I went to the dentist today."],
+    ["pirate", "cướp biển", "Jobs", "The pirate has a big ship."],
+    ["bottle", "cái chai", "Things", "There's milk in the bottle."],
+    ["blanket", "cái chăn", "Things", "This blanket is warm."],
+    ["ticket", "vé", "Things", "I have a ticket for the train."],
+    ["map", "bản đồ", "Things", "Look at the map!"],
+    ["ladder", "cái thang", "Things", "He climbed up the ladder."],
+    ["towel", "khăn tắm", "Things", "Take a towel to the beach."],
+    ["basket", "cái giỏ", "Things", "Put the apples in the basket."],
+    ["bat", "con dơi", "Animals", "Bats fly at night."],
+    ["dolphin", "cá heo", "Animals", "Dolphins are very clever."],
+    ["kitten", "mèo con", "Animals", "The kitten is playing with a ball."],
+    ["puppy", "chó con", "Animals", "I want a puppy for my birthday."],
+    ["parrot", "con vẹt", "Animals", "The parrot can talk."],
+    ["rabbit", "con thỏ", "Animals", "The rabbit eats carrots."],
+    ["whale", "cá voi", "Animals", "A whale is very big."],
+    ["shark", "cá mập", "Animals", "Sharks live in the sea."],
+    ["penguin", "chim cánh cụt", "Animals", "Penguins can't fly."],
+    ["lion", "sư tử", "Animals", "The lion is sleeping."],
+    ["bear", "con gấu", "Animals", "The bear likes honey."],
+    ["fly", "con ruồi; bay", "Animals", "A fly is on the cake!"],
+    ["beach", "bãi biển", "Places", "We played on the beach."],
+    ["library", "thư viện", "Places", "I borrow books from the library."],
+    ["hospital", "bệnh viện", "Places", "The doctor works in a hospital."],
+    ["market", "chợ", "Places", "Mum buys fruit at the market."],
+    ["cinema", "rạp chiếu phim", "Places", "Let's go to the cinema."],
+    ["playground", "sân chơi", "Places", "The children are in the playground."],
+    ["swimming pool", "bể bơi", "Places", "The swimming pool is very big."],
+    ["village", "làng", "Places", "My grandparents live in a village."],
+    ["mountain", "ngọn núi", "Nature", "We climbed a mountain."],
+    ["river", "con sông", "Nature", "There are fish in the river."],
+    ["lake", "cái hồ", "Nature", "Ducks swim on the lake."],
+    ["leaf", "chiếc lá", "Nature", "The leaf is green."],
+    ["field", "cánh đồng", "Nature", "The cows are in the field."],
+    ["cloud", "đám mây", "Weather", "There are big clouds in the sky."],
+    ["rainbow", "cầu vồng", "Weather", "Look! A rainbow!"],
+    ["wind", "gió", "Weather", "The wind is very strong today."],
+    ["snow", "tuyết", "Weather", "We made a snowman in the snow."],
+    ["sunny", "nắng", "Weather", "It's sunny today."],
+    ["cheese", "phô mai", "Food", "I like cheese sandwiches."],
+    ["soup", "súp", "Food", "This soup is hot."],
+    ["noodles", "mì", "Food", "We had noodles for lunch."],
+    ["sandwich", "bánh mì kẹp", "Food", "Can I have a sandwich?"],
+    ["picnic", "dã ngoại", "Food", "We had a picnic in the park."],
+    ["headache", "đau đầu", "Health", "I've got a headache."],
+    ["stomach-ache", "đau bụng", "Health", "He ate too much and got a stomach-ache."],
+    ["cold", "bị cảm; lạnh", "Health", "She has a cold."],
+    ["back", "cái lưng", "Body", "My back hurts."],
+    ["neck", "cái cổ", "Body", "A giraffe has a long neck."],
+    ["shoulder", "vai", "Body", "Put your hands on your shoulders."],
+    ["climb", "leo, trèo", "Verbs", "Monkeys can climb trees."],
+    ["skip", "nhảy dây", "Verbs", "The girls are skipping."],
+    ["catch", "bắt", "Verbs", "Catch the ball!"],
+    ["laugh", "cười to", "Verbs", "The clown made us laugh."],
+    ["shout", "la hét", "Verbs", "Don't shout in the library."],
+    ["drop", "làm rơi", "Verbs", "Don't drop the eggs!"],
+    ["fall", "ngã, rơi", "Verbs", "He fell off his bike."],
+    ["wash", "rửa", "Verbs", "Wash your hands before lunch."],
+    ["brave", "dũng cảm", "Adjectives", "The brave girl helped the cat."],
+    ["dirty", "bẩn", "Adjectives", "My shoes are dirty."],
+    ["hungry", "đói", "Adjectives", "I'm hungry. Let's eat!"],
+    ["thirsty", "khát", "Adjectives", "I'm thirsty. Can I have water?"],
+    ["loud", "to, ồn", "Adjectives", "The music is too loud."],
+    ["quiet", "yên lặng", "Adjectives", "Be quiet, please."],
+    ["weak", "yếu", "Adjectives", "The baby bird is weak."],
+    ["strong", "khỏe", "Adjectives", "My dad is very strong."]
+  ],
+
+  tests: [
+    {
+      id: "mov-rw-1", title: "Movers Reading & Writing: Đề 1", paper: "Reading & Writing", skill: "reading", min: 30,
+      parts: [
+        { title: "Part 1", type: "match", instr: "Đọc định nghĩa và chọn từ đúng.",
+          options: [["A","a nurse"],["B","a blanket"],["C","a farmer"],["D","a bottle"],["E","a ticket"],["F","a map"],["G","a driver"],["H","a kitten"]],
+          qs: [
+            { q: "This person helps doctors and looks after sick people.", a: "A" },
+            { q: "You put this on your bed to keep warm.", a: "B" },
+            { q: "This person works outside with cows, sheep and chickens.", a: "C" },
+            { q: "You can put water or milk in this.", a: "D" },
+            { q: "You need this to go on a bus or a train.", a: "E" },
+            { q: "This shows you where places are.", a: "F" }
+          ] },
+        { title: "Part 2", type: "match", instr: "Paul hỏi Mary về cuối tuần. Chọn câu trả lời đúng của Mary.",
+          options: [["A","I went to the beach with my family."],["B","Yes, it was very hot and sunny."],["C","We went by car."],["D","Some sandwiches and fruit."],["E","No, I can't swim very well."],["F","My little brother did!"],["G","About three hours."],["H","I like it very much."]],
+          qs: [
+            { q: "Paul: What did you do last Saturday?", a: "A" },
+            { q: "Paul: Was the weather nice?", a: "B" },
+            { q: "Paul: How did you get there?", a: "C" },
+            { q: "Paul: What did you eat for lunch?", a: "D" },
+            { q: "Paul: Did you swim in the sea?", a: "E" },
+            { q: "Paul: Who found the big shell?", a: "F" }
+          ] },
+        { title: "Part 3", type: "match", instr: "Đọc câu chuyện. Chọn từ trong khung điền vào mỗi chỗ trống.",
+          text: "Last week, Jim's class went to the (1) ______. They saw lots of animals. Jim's favourite was a (2) ______ because it was very funny. It (3) ______ from tree to tree. Then it took Jim's hat! Everyone (4) ______. The zoo keeper got the hat back and gave Jim a (5) ______: a toy monkey.",
+          options: [["A","zoo"],["B","monkey"],["C","jumped"],["D","laughed"],["E","present"],["F","kitchen"],["G","slept"],["H","cold"]],
+          qs: [ { q: "(1)", a: "A" }, { q: "(2)", a: "B" }, { q: "(3)", a: "C" }, { q: "(4)", a: "D" }, { q: "(5)", a: "E" } ] },
+        { title: "Part 3 (tên truyện)", type: "mcq", instr: "Chọn tên phù hợp nhất cho câu chuyện trên.",
+          qs: [ { q: "Best name for the story:", o: ["A cold day at the beach", "Jim's new kitchen", "Jim's funny day at the zoo"], a: 2, ex: "Câu chuyện kể về chú khỉ vui nhộn ở sở thú." } ] },
+        { title: "Part 4", type: "mcq", instr: "Đọc bài về loài dơi. Chọn từ đúng cho mỗi chỗ trống.",
+          text: "Bats are animals which (1) ______ fly. They sleep (2) ______ the day and fly at night. Many bats eat insects, (3) ______ some eat fruit. Bats can't see very (4) ______ in the dark, so they use their ears to find food. Baby bats drink (5) ______ from their mothers.",
+          qs: [
+            { q: "(1)", o: ["is", "can", "does"], a: 1, ex: "can + V: có thể (bay)." },
+            { q: "(2)", o: ["in", "on", "at"], a: 0, ex: "in the day." },
+            { q: "(3)", o: ["or", "because", "but"], a: 2, ex: "but nối hai ý trái ngược." },
+            { q: "(4)", o: ["good", "well", "best"], a: 1, ex: "see well: trạng từ well bổ nghĩa cho động từ." },
+            { q: "(5)", o: ["milks", "a milk", "milk"], a: 2, ex: "milk là danh từ không đếm được." }
+          ] },
+        { title: "Part 5", type: "gap", instr: "Đọc câu chuyện và hoàn thành câu bằng 1, 2 hoặc 3 từ.",
+          text: "Anna lives in a flat in the city with her parents and her grandmother. Every Sunday, Anna and her grandmother go to the park. Last Sunday, they took some bread for the ducks. Anna's grandmother sat on a bench and read a book. Anna played with her friend Ben on the swings. Then Ben's dog ran into the lake! Ben's dad helped the dog out of the water. The dog was wet and dirty, and everyone laughed.",
+          qs: [
+            { q: "Anna lives in a ______ in the city.", a: ["flat"] },
+            { q: "Anna and her grandmother go to the park every ______.", a: ["Sunday"] },
+            { q: "They took some bread for the ______.", a: ["ducks"] },
+            { q: "Anna's grandmother read ______ on a bench.", a: ["a book", "book"] },
+            { q: "Anna played on the ______ with Ben.", a: ["swings"] },
+            { q: "Ben's ______ ran into the lake.", a: ["dog"] },
+            { q: "______ helped the dog out of the water.", a: ["Ben's dad", "Ben's father"] }
+          ] },
+        { title: "Part 6", type: "writing", skill: "writing", rubric: "yle", min: 15,
+          instr: "Nhìn tranh và viết 3 câu về những gì đang diễn ra (từ 15 từ trở lên).",
+          pictures: ["Một gia đình đang ăn dã ngoại trong công viên.", "Một cậu bé đang thả diều.", "Một chú chó đang ăn trộm bánh mì kẹp."],
+          points: [ { label: "Câu về bữa dã ngoại", kw: ["picnic", "family", "eating", "park"] }, { label: "Câu về cậu bé thả diều", kw: ["kite", "flying", "boy"] }, { label: "Câu về chú chó", kw: ["dog", "sandwich"] }, { label: "Dùng thì hiện tại tiếp diễn (is/are + V-ing)", kw: ["is", "are"] } ],
+          sample: "The family is having a picnic in the park. A boy is flying a red kite. The dog is eating a sandwich and the girl is laughing." }
+      ]
+    },
+    {
+      id: "mov-ls-1", title: "Movers Listening: Đề 1", paper: "Listening", skill: "listening", min: 25,
+      parts: [
+        { title: "Part 1", type: "match", instr: "Nghe Tom nói về các bạn trong công viên. Nối tên với việc bạn đó đang làm.",
+          audio: [["W","Who are all these children in the park, Tom?"],["B","That's Sam. He's playing football with his dad."],["W","And the girl with the ice cream?"],["B","That's Lily. She's my sister's friend."],["W","Who's that boy in the tree?"],["B","Oh, that's Jack. He's climbing it to get his ball."],["W","What's Daisy doing?"],["B","Daisy is skipping, next to the flowers."],["W","And who's the boy reading a book?"],["B","That's Fred. He loves reading about animals."]],
+          options: [["A","riding a bike"],["B","climbing a tree"],["C","eating an ice cream"],["D","reading a book"],["E","playing football"],["F","skipping"],["G","singing"]],
+          qs: [ { q: "Sam", a: "E" }, { q: "Lily", a: "C" }, { q: "Jack", a: "B" }, { q: "Daisy", a: "F" }, { q: "Fred", a: "D" } ] },
+        { title: "Part 2", type: "gap", instr: "Nghe Grace kể về bạn mới. Viết tên hoặc số.",
+          audio: [["M","Grace, who's your new friend at school?"],["G","Her name's Holly. H, O, L, L, Y."],["M","How old is she?"],["G","She's nine, like me."],["M","Where does she live?"],["G","In Park Street, near the library."],["M","What's her favourite animal?"],["G","Horses! She rides one every Saturday."],["M","Has she got a pet?"],["G","Yes, a dog called Rex. R, E, X."]],
+          qs: [
+            { q: "Friend's name: ______", a: ["Holly"] },
+            { q: "Age: ______", a: ["9", "nine"] },
+            { q: "Lives in: ______ Street", a: ["Park"] },
+            { q: "Favourite animal: ______", a: ["horse", "horses"] },
+            { q: "Dog's name: ______", a: ["Rex"] }
+          ] },
+        { title: "Part 3", type: "match", instr: "Peter đã mua quà gì cho mỗi người? Nghe và chọn.",
+          audio: [["W","Did you buy presents at the shops, Peter?"],["B","Yes! I bought some flowers for Mum."],["W","Lovely. And for your dad?"],["B","I wanted to get him a T-shirt, but it was too big, so I bought him a book about cars."],["W","What about Grandma?"],["B","A cake. She loves chocolate."],["W","And your sister Kim?"],["B","She wanted a ball, but I got her a cap."],["W","And your friend Tony?"],["B","A toy car! He collects them."]],
+          options: [["A","a book"],["B","a T-shirt"],["C","a ball"],["D","a cake"],["E","a cap"],["F","a toy car"],["G","flowers"]],
+          qs: [ { q: "Mum", a: "G" }, { q: "Dad", a: "A" }, { q: "Grandma", a: "D" }, { q: "Kim", a: "E" }, { q: "Tony", a: "F" } ] },
+        { title: "Part 4", type: "mcq", instr: "Nghe từng đoạn hội thoại và chọn câu trả lời đúng.",
+          qs: [
+            { q: "What's the weather like now?", o: ["sunny", "rainy", "windy"], a: 1,
+              audio: [["G","Can we go to the park now, Dad?"],["M","Not now. It's raining. Maybe this afternoon, when it's sunny."]] },
+            { q: "Where's Ben's hat?", o: ["in his bag", "on the chair", "under the table"], a: 2,
+              audio: [["M","Ben, where's your hat?"],["B","It's not in my bag. Is it on the chair? No... Oh, here it is! It's under the table."]] },
+            { q: "What does Lucy want for dinner?", o: ["chicken and rice", "fish", "pizza"], a: 0,
+              audio: [["W","Do you want fish for dinner, Lucy?"],["G","No thanks, Mum. Can I have chicken and rice, please?"],["W","OK."]] },
+            { q: "Which animal did Tom see at the farm?", o: ["a cow", "a sheep", "a horse"], a: 2,
+              audio: [["W","Did you see the cows at the farm, Tom?"],["B","No, but I saw a big brown horse. It was beautiful!"]] },
+            { q: "How does Sally go to school?", o: ["She walks.", "By bus.", "By car."], a: 1,
+              audio: [["M","Do you walk to school, Sally?"],["G","No, it's too far. I go by bus with my brother."]] }
+          ] }
+      ]
+    }
+  ]
+});
+
+</script>
+<script>
+/* Gói nội dung: Cambridge A2 Flyers (định dạng thi từ 2018, vẫn áp dụng năm 2026).
+   Đề do app tự soạn theo đúng dạng bài, không sao chép đề có bản quyền. */
+(window.PACKS = window.PACKS || []).push({
+  id: "core-flyers",
+  version: "2026.12",
+  level: "flyers",
+  title: "A2 Flyers: gói cơ bản",
+
+  format: {
+    name: "Cambridge English: A2 Flyers (YLE)",
+    cefr: "A2",
+    age: "Khoảng 9 đến 12 tuổi",
+    scoring: "Không có đỗ/trượt. Mỗi kỹ năng được 1 đến 5 khiên (shield), tổng tối đa 15 khiên. Đạt từ 10 khiên trở lên được coi là sẵn sàng học tiếp lên A2 Key.",
+    papers: [
+      { name: "Listening", time: "khoảng 25 phút", detail: "5 phần, 25 câu",
+        parts: ["Nối tên với người trong tranh", "Nghe và điền từ hoặc số (form)", "Nối người hoặc ngày với tranh", "Chọn tranh đúng (3 lựa chọn)", "Tô màu và viết theo hướng dẫn"] },
+      { name: "Reading & Writing", time: "40 phút", detail: "7 phần, 44 câu",
+        parts: ["Đọc định nghĩa, chọn từ đúng", "Chọn câu trả lời phù hợp trong hội thoại", "Chọn từ điền vào câu chuyện, chọn tên truyện", "Điền từ vào bài đọc (chọn 1 trong 3)", "Đọc truyện, hoàn thành câu bằng 1 đến 4 từ", "Điền 1 từ vào chỗ trống (open cloze)", "Viết câu chuyện từ 3 tranh, tối thiểu 20 từ"] },
+      { name: "Speaking", time: "7 đến 9 phút", detail: "4 phần",
+        parts: ["Tìm điểm khác nhau giữa 2 tranh", "Hỏi đáp thông tin", "Kể chuyện theo 5 tranh", "Trả lời câu hỏi về bản thân"] }
+    ]
+  },
+
+  grammar: [
+    { t: "Thì quá khứ đơn (Past simple)", d: "Diễn tả việc đã xảy ra và kết thúc trong quá khứ. Động từ có quy tắc thêm -ed, bất quy tắc cần học thuộc.",
+      ex: ["Yesterday I visited my grandma.", "We went to the zoo last Sunday.", "Did you see the film? No, I didn't."] },
+    { t: "Thì hiện tại hoàn thành (Present perfect)", d: "have/has + V3. Dùng với ever, never, already, yet, just để nói về trải nghiệm hoặc việc vừa xong.",
+      ex: ["Have you ever been to Japan?", "I have just finished my homework.", "She hasn't eaten breakfast yet."] },
+    { t: "Tương lai: will và be going to", d: "will: dự đoán hoặc quyết định ngay lúc nói. be going to: kế hoạch đã định hoặc điều sắp xảy ra có dấu hiệu.",
+      ex: ["I think it will be sunny tomorrow.", "We are going to visit the museum on Saturday.", "Look at those clouds! It's going to rain."] },
+    { t: "So sánh hơn và nhất", d: "Tính từ ngắn: -er / the -est. Tính từ dài: more / the most. Bất quy tắc: good, better, best; bad, worse, worst.",
+      ex: ["An elephant is bigger than a horse.", "This is the most exciting book I've read.", "My handwriting is worse than my brother's."] },
+    { t: "Câu hỏi đuôi (Tag questions)", d: "Câu khẳng định đi với đuôi phủ định và ngược lại.",
+      ex: ["You like pizza, don't you?", "She isn't at school, is she?", "They went home, didn't they?"] },
+    { t: "Đại từ quan hệ: who, which, where", d: "who cho người, which cho vật, where cho nơi chốn. Dạng này rất hay gặp ở Reading Part 1 (định nghĩa).",
+      ex: ["A pilot is a person who flies a plane.", "A key is something which opens a door.", "A library is a place where you can borrow books."] },
+    { t: "Động từ khuyết thiếu: could, should, might, must", d: "could: khả năng trong quá khứ hoặc gợi ý. should: lời khuyên. might: có thể (không chắc). must: bắt buộc.",
+      ex: ["I could swim when I was five.", "You should wear a coat.", "It might snow tonight.", "You must stop at a red light."] },
+    { t: "Thì quá khứ tiếp diễn (Past continuous)", d: "was/were + V-ing: hành động đang diễn ra thì một việc khác xen vào (when/while).",
+      ex: ["I was reading when the phone rang.", "While we were walking, it started to rain."] },
+    { t: "If (câu điều kiện loại 1)", d: "If + hiện tại đơn, will + V nguyên mẫu.",
+      ex: ["If it rains, we will stay at home.", "If you study hard, you will pass the test."] }
+  ],
+
+  tips: [
+    "Reading Part 1: đọc kỹ định nghĩa, gạch chân từ khóa (person, place, something you use...). Viết lại từ có cả mạo từ a/an/the như trong bảng.",
+    "Reading Part 5: chỉ dùng 1 đến 4 từ, chép đúng từ trong bài, kiểm tra chính tả.",
+    "Reading Part 7: viết ít nhất 20 từ, kể đủ cả 3 tranh, dùng thì quá khứ và từ nối (then, after that, finally).",
+    "Listening: được nghe 2 lần. Lần 1 nghe ý chính, lần 2 kiểm tra đáp án. Chú ý bẫy: người nói đổi ý (No, wait... / Actually...).",
+    "Listening Part 2: tên riêng thường được đánh vần từng chữ, số có thể là giờ, tuổi, số phòng.",
+    "Speaking: trả lời bằng câu đầy đủ, không chỉ yes/no. Nếu không nghe rõ, hãy nói: Sorry, can you say that again?"
+  ],
+
+  quiz: [
+    { q: "My brother is ___ than me.", o: ["tall", "taller", "tallest"], a: 1, ex: "So sánh hơn của tính từ ngắn: tall → taller than." },
+    { q: "Have you ___ been to Ha Long Bay?", o: ["ever", "yet", "already"], a: 0, ex: "Hỏi về trải nghiệm: Have you ever...?" },
+    { q: "Look at those black clouds! It ___ rain.", o: ["will", "is going to", "might to"], a: 1, ex: "Có dấu hiệu rõ ràng → be going to." },
+    { q: "A dentist is a person ___ looks after your teeth.", o: ["which", "where", "who"], a: 2, ex: "who dùng cho người." },
+    { q: "You're Vietnamese, ___?", o: ["aren't you", "are you", "don't you"], a: 0, ex: "Câu khẳng định với be → đuôi phủ định aren't you." },
+    { q: "I ___ my homework when Mum called me.", o: ["did", "was doing", "am doing"], a: 1, ex: "Hành động đang diễn ra bị xen vào → quá khứ tiếp diễn." },
+    { q: "We ___ to the beach last summer.", o: ["go", "goes", "went"], a: 2, ex: "last summer → quá khứ đơn, go → went." },
+    { q: "If it ___ tomorrow, we'll play football.", o: ["doesn't rain", "won't rain", "didn't rain"], a: 0, ex: "Mệnh đề If loại 1 dùng hiện tại đơn." },
+    { q: "This is the ___ interesting museum in the city.", o: ["more", "most", "much"], a: 1, ex: "So sánh nhất tính từ dài: the most + adj." },
+    { q: "You ___ wear a helmet when you ride a bike.", o: ["should", "can't", "mightn't"], a: 0, ex: "Lời khuyên → should." },
+    { q: "She hasn't finished her lunch ___.", o: ["already", "yet", "just"], a: 1, ex: "yet dùng trong câu phủ định và câu hỏi ở cuối câu." },
+    { q: "A library is a place ___ you can borrow books.", o: ["where", "who", "which"], a: 0, ex: "where dùng cho nơi chốn." },
+    { q: "My sister is good ___ drawing.", o: ["in", "at", "on"], a: 1, ex: "good at + V-ing / danh từ." },
+    { q: "There isn't ___ milk in the fridge.", o: ["some", "any", "many"], a: 1, ex: "Câu phủ định với danh từ không đếm được → any." },
+    { q: "I've lived here ___ 2020.", o: ["for", "since", "from"], a: 1, ex: "since + mốc thời gian; for + khoảng thời gian." }
+  ],
+
+  vocab: [
+    ["airport", "sân bay", "Travel", "Our plane leaves the airport at 9 o'clock."],
+    ["passport", "hộ chiếu", "Travel", "You need a passport to travel abroad."],
+    ["journey", "chuyến đi", "Travel", "The journey took three hours."],
+    ["suitcase", "va li", "Travel", "My suitcase is too heavy."],
+    ["ticket", "vé", "Travel", "I bought two tickets for the train."],
+    ["luggage", "hành lý", "Travel", "Put your luggage on the trolley."],
+    ["envelope", "phong bì", "Things", "Put the letter in the envelope."],
+    ["calendar", "lịch", "Things", "Write the date on the calendar."],
+    ["torch", "đèn pin", "Things", "We used a torch in the tent."],
+    ["umbrella", "cái ô", "Things", "Take an umbrella. It might rain."],
+    ["scissors", "cái kéo", "Things", "Cut the paper with scissors."],
+    ["glue", "keo dán", "Things", "Use glue to stick the picture."],
+    ["dentist", "nha sĩ", "Jobs", "I visit the dentist twice a year."],
+    ["journalist", "nhà báo", "Jobs", "The journalist wrote about the storm."],
+    ["scientist", "nhà khoa học", "Jobs", "The scientist works in a lab."],
+    ["engineer", "kỹ sư", "Jobs", "My dad is an engineer. He builds bridges."],
+    ["mechanic", "thợ máy", "Jobs", "The mechanic fixed our car."],
+    ["firefighter", "lính cứu hỏa", "Jobs", "Firefighters are very brave."],
+    ["pilot", "phi công", "Jobs", "The pilot flies the plane."],
+    ["businessman", "doanh nhân", "Jobs", "The businessman has a meeting."],
+    ["museum", "bảo tàng", "Places", "We saw dinosaur bones at the museum."],
+    ["castle", "lâu đài", "Places", "The king lived in a castle."],
+    ["factory", "nhà máy", "Places", "They make cars in this factory."],
+    ["university", "trường đại học", "Places", "My sister studies at university."],
+    ["stadium", "sân vận động", "Places", "The football stadium was full."],
+    ["lighthouse", "ngọn hải đăng", "Places", "The lighthouse helps ships at night."],
+    ["desert", "sa mạc", "Nature", "It is very hot in the desert."],
+    ["forest", "khu rừng", "Nature", "Many animals live in the forest."],
+    ["island", "hòn đảo", "Nature", "We took a boat to the island."],
+    ["planet", "hành tinh", "Space", "Mars is a red planet."],
+    ["rocket", "tên lửa", "Space", "The rocket flew into space."],
+    ["astronaut", "phi hành gia", "Space", "The astronaut walked on the moon."],
+    ["space", "không gian vũ trụ", "Space", "I want to travel into space."],
+    ["star", "ngôi sao", "Space", "You can see many stars tonight."],
+    ["dinosaur", "khủng long", "Animals", "Dinosaurs lived millions of years ago."],
+    ["eagle", "đại bàng", "Animals", "An eagle has strong wings."],
+    ["octopus", "bạch tuộc", "Animals", "An octopus has eight arms."],
+    ["swan", "thiên nga", "Animals", "A white swan swam on the lake."],
+    ["tortoise", "con rùa cạn", "Animals", "The tortoise walks very slowly."],
+    ["butterfly", "con bướm", "Animals", "The butterfly has colourful wings."],
+    ["insect", "côn trùng", "Animals", "A bee is an insect."],
+    ["wing", "cánh", "Animals", "Birds have two wings."],
+    ["fur", "lông thú", "Animals", "The cat has soft fur."],
+    ["thunder", "sấm", "Weather", "I heard thunder last night."],
+    ["lightning", "tia chớp", "Weather", "Lightning lit up the sky."],
+    ["storm", "cơn bão", "Weather", "The storm broke many trees."],
+    ["fog", "sương mù", "Weather", "There was thick fog this morning."],
+    ["temperature", "nhiệt độ", "Weather", "The temperature is 30 degrees."],
+    ["headache", "đau đầu", "Health", "I have a terrible headache."],
+    ["medicine", "thuốc", "Health", "Take this medicine after dinner."],
+    ["cough", "ho", "Health", "She has a bad cough."],
+    ["toothache", "đau răng", "Health", "I have toothache, so I am going to the dentist."],
+    ["chopsticks", "đũa", "Food", "We eat noodles with chopsticks."],
+    ["pepper", "hạt tiêu", "Food", "Add some salt and pepper."],
+    ["jam", "mứt", "Food", "I like bread with strawberry jam."],
+    ["flour", "bột mì", "Food", "You need flour to make a cake."],
+    ["metal", "kim loại", "Materials", "This spoon is made of metal."],
+    ["plastic", "nhựa", "Materials", "Don't use plastic bags."],
+    ["wood", "gỗ", "Materials", "The table is made of wood."],
+    ["wool", "len", "Materials", "My scarf is made of wool."],
+    ["gold", "vàng", "Materials", "She has a gold ring."],
+    ["silver", "bạc", "Materials", "He won a silver medal."],
+    ["exam", "kỳ thi", "School", "I have an English exam tomorrow."],
+    ["history", "môn lịch sử", "School", "We learn about kings in history."],
+    ["science", "môn khoa học", "School", "Science is my favourite subject."],
+    ["geography", "môn địa lý", "School", "In geography we study maps."],
+    ["dictionary", "từ điển", "School", "Look up the word in a dictionary."],
+    ["competition", "cuộc thi", "School", "She won the art competition."],
+    ["brave", "dũng cảm", "Adjectives", "The brave boy saved the cat."],
+    ["dangerous", "nguy hiểm", "Adjectives", "Swimming here is dangerous."],
+    ["frightened", "sợ hãi", "Adjectives", "I was frightened of the dark."],
+    ["excited", "hào hứng", "Adjectives", "We're excited about the trip."],
+    ["expensive", "đắt", "Adjectives", "This phone is too expensive."],
+    ["famous", "nổi tiếng", "Adjectives", "He is a famous singer."],
+    ["empty", "trống rỗng", "Adjectives", "The box is empty."],
+    ["heavy", "nặng", "Adjectives", "This bag is very heavy."],
+    ["quiet", "yên tĩnh", "Adjectives", "Please be quiet in the library."],
+    ["strange", "lạ", "Adjectives", "I heard a strange noise."],
+    ["borrow", "mượn", "Verbs", "Can I borrow your pen?"],
+    ["invite", "mời", "Verbs", "I'll invite ten friends to my party."],
+    ["explain", "giải thích", "Verbs", "Can you explain this word?"],
+    ["forget", "quên", "Verbs", "Don't forget your homework!"],
+    ["remember", "nhớ", "Verbs", "I remember my first day at school."],
+    ["decide", "quyết định", "Verbs", "We decided to go camping."],
+    ["arrive", "đến nơi", "Verbs", "The train arrives at 6 pm."],
+    ["collect", "sưu tầm, thu gom", "Verbs", "I collect stamps."],
+    ["deliver", "giao hàng", "Verbs", "They deliver pizza to your house."],
+    ["prefer", "thích hơn", "Verbs", "I prefer tea to coffee."]
+  ],
+
+  tests: [
+    {
+      id: "fly-rw-1", title: "Flyers Reading & Writing: Đề 1", paper: "Reading & Writing", skill: "reading", min: 40,
+      parts: [
+        { title: "Part 1", type: "match", instr: "Đọc định nghĩa và chọn từ đúng.",
+          options: [["A","a museum"],["B","a dentist"],["C","an envelope"],["D","a passport"],["E","a scientist"],["F","a calendar"],["G","a journalist"],["H","an airport"],["I","a torch"]],
+          qs: [
+            { q: "You put a letter in this before you send it.", a: "C" },
+            { q: "This person looks after people's teeth.", a: "B" },
+            { q: "You need this when you travel to another country.", a: "D" },
+            { q: "People go here to see old and interesting things.", a: "A" },
+            { q: "This shows you the days, weeks and months of the year.", a: "F" },
+            { q: "This person writes stories for a newspaper.", a: "G" },
+            { q: "Planes take off and land at this place.", a: "H" }
+          ] },
+        { title: "Part 2", type: "match", instr: "Robert hỏi Katy về chuyến đi của lớp. Chọn câu trả lời đúng của Katy cho mỗi câu hỏi.",
+          options: [["A","Yes, I went there with my class last month."],["B","I think it was about two hours."],["C","Because I wanted to see the dinosaurs!"],["D","No, I forgot to take it."],["E","It was really exciting. I loved it."],["F","At half past eight."],["G","Not yet, but I will tomorrow."],["H","My grandmother gave it to me."]],
+          qs: [
+            { q: "Robert: How was your school trip to the science museum?", a: "E" },
+            { q: "Robert: What time did you leave school?", a: "F" },
+            { q: "Robert: How long did the journey take?", a: "B" },
+            { q: "Robert: Why did you choose the science museum?", a: "C" },
+            { q: "Robert: Did you take any photos with your new camera?", a: "D" },
+            { q: "Robert: Have you shown your parents the poster you bought?", a: "G" }
+          ] },
+        { title: "Part 3", type: "match", instr: "Đọc câu chuyện. Chọn từ trong khung điền vào mỗi chỗ trống.",
+          text: "Last summer, Peter and his uncle went camping in a big (1) ______ near the mountains. On the first night, Peter heard a strange noise outside the tent. It (2) ______ like a wild animal! Peter was very (3) ______, but his uncle took a torch and looked outside. It was only a small (4) ______ eating their bread. The next morning, they (5) ______ to leave some carrots for their new friend.",
+          options: [["A","forest"],["B","sounded"],["C","frightened"],["D","rabbit"],["E","decided"],["F","quickly"],["G","map"],["H","island"]],
+          qs: [ { q: "(1)", a: "A" }, { q: "(2)", a: "B" }, { q: "(3)", a: "C" }, { q: "(4)", a: "D" }, { q: "(5)", a: "E" } ] },
+        { title: "Part 3 (tên truyện)", type: "mcq", instr: "Chọn tên phù hợp nhất cho câu chuyện trên.",
+          qs: [ { q: "Best name for the story:", o: ["A trip to the beach", "Peter's noisy night", "Uncle's new car"], a: 1, ex: "Câu chuyện kể về tiếng động lạ trong đêm cắm trại." } ] },
+        { title: "Part 4", type: "mcq", instr: "Đọc bài về chim cánh cụt. Chọn từ đúng cho mỗi chỗ trống.",
+          text: "Penguins are birds, but they cannot (1) ______. They spend a lot of their lives in the sea, (2) ______ they catch fish to eat. Most penguins live in the south of the world, where it is very cold. Their feathers are thick and help them (3) ______ warm. Emperor penguins are the (4) ______ of all. A father emperor penguin looks after the egg for about two months (5) ______ the mother goes to find food.",
+          qs: [
+            { q: "(1)", o: ["fly", "flew", "flying"], a: 0, ex: "can/cannot + động từ nguyên mẫu." },
+            { q: "(2)", o: ["which", "where", "who"], a: 1, ex: "where thay cho nơi chốn (the sea)." },
+            { q: "(3)", o: ["keeps", "keeping", "keep"], a: 2, ex: "help sb + V nguyên mẫu: help them keep warm." },
+            { q: "(4)", o: ["big", "bigger", "biggest"], a: 2, ex: "the ... of all → so sánh nhất." },
+            { q: "(5)", o: ["so", "while", "because"], a: 1, ex: "while = trong khi (hai việc xảy ra cùng lúc)." }
+          ] },
+        { title: "Part 5", type: "gap", instr: "Đọc câu chuyện và hoàn thành câu bằng 1, 2, 3 hoặc 4 từ.",
+          text: "Yesterday was Sarah's eleventh birthday. In the morning, her mum gave her a blue bicycle. After lunch, Sarah rode her new bike to the park with her best friend, Emma. They had a picnic next to the lake and ate chocolate cake. Then it started to rain, so the girls went to Emma's house and watched a film about space.",
+          qs: [
+            { q: "Sarah was ______ years old yesterday.", a: ["eleven", "11"] },
+            { q: "Sarah's mum gave her a ______.", a: ["blue bicycle", "bicycle", "blue bike", "bike"] },
+            { q: "Sarah went to the park with ______.", a: ["Emma", "her best friend", "her best friend Emma", "her friend Emma", "her friend"] },
+            { q: "The girls had a picnic next to ______.", a: ["the lake", "lake"] },
+            { q: "Because of the ______, they went to Emma's house.", a: ["rain"] },
+            { q: "The girls watched a film about ______.", a: ["space"] }
+          ] },
+        { title: "Part 6", type: "gap", instr: "Đọc lá thư. Điền 1 từ vào mỗi chỗ trống.",
+          text: "Dear Grandpa,\nI'm writing to tell you (1) ______ my holiday. We are staying (2) ______ a hotel near the beach. Every morning I swim in the sea. Yesterday I saw a dolphin! It was (3) ______ most beautiful animal I've ever seen. Tomorrow we (4) ______ going to visit an old castle. Mum and I (5) ______ bought you a present, but I won't tell you what it is!\nLove, Tom",
+          qs: [
+            { q: "(1)", a: ["about"] },
+            { q: "(2)", a: ["in", "at"] },
+            { q: "(3)", a: ["the"] },
+            { q: "(4)", a: ["are", "'re"] },
+            { q: "(5)", a: ["have", "'ve"] }
+          ] },
+        { title: "Part 7", type: "writing", skill: "writing", rubric: "yle", min: 20,
+          instr: "Xem 3 bức tranh và viết câu chuyện. Viết từ 20 từ trở lên.",
+          pictures: ["Tranh 1: Một cậu bé và chú chó chơi ném bóng trong công viên.", "Tranh 2: Quả bóng bay xuống hồ nước.", "Tranh 3: Chú chó bơi ra lấy quả bóng mang về, mọi người cười vui vẻ."],
+          points: [ { label: "Kể tranh 1 (công viên, quả bóng)", kw: ["park", "ball", "play"] }, { label: "Kể tranh 2 (bóng rơi xuống hồ)", kw: ["lake", "water", "fell", "went"] }, { label: "Kể tranh 3 (chó bơi mang bóng về)", kw: ["swam", "swim", "brought", "back", "got"] }, { label: "Dùng thì quá khứ", kw: ["was", "went", "played", "threw", "saw", "swam"] } ],
+          sample: "One sunny day, Ben and his dog Max played with a ball in the park. Ben threw the ball too far and it fell into the lake. Max jumped into the water, swam to the ball and brought it back. Everyone laughed." }
+      ]
+    },
+    {
+      id: "fly-ls-1", title: "Flyers Listening: Đề 1", paper: "Listening", skill: "listening", min: 25,
+      parts: [
+        { title: "Part 1", type: "match", instr: "Nghe Lucy nói về những người ở bữa tiệc. Nối tên với việc người đó đang làm.",
+          audio: [["M","Look at all these people at the party, Lucy. Do you know them?"],["G","Yes! That's Harry. He's the boy who is playing the guitar."],["M","And the girl with long curly hair?"],["G","That's Emma. She's eating a piece of pizza."],["M","Who's the man taking photos?"],["G","Oh, that's Mr Brown, my teacher. He loves photography."],["M","And the woman who is dancing?"],["G","That's Sophia, my cousin. She's wearing a yellow dress."],["M","What about the boy sitting under the tree?"],["G","That's William. He's reading a comic book."]],
+          options: [["A","playing the guitar"],["B","eating pizza"],["C","taking photos"],["D","dancing in a yellow dress"],["E","reading a comic under a tree"],["F","drinking juice"],["G","painting a picture"]],
+          qs: [ { q: "Harry", a: "A" }, { q: "Emma", a: "B" }, { q: "Mr Brown", a: "C" }, { q: "Sophia", a: "D" }, { q: "William", a: "E" } ] },
+        { title: "Part 2", type: "gap", instr: "Nghe và viết tên hoặc số vào phiếu đăng ký cuộc thi vẽ.",
+          audio: [["W","Hello. Are you here for the school art competition?"],["B","Yes, I am."],["W","Great. What's your name?"],["B","Oliver Clark."],["W","How do you spell your surname?"],["B","C, L, A, R, K."],["W","Thank you. And what did you paint, Oliver?"],["B","I painted a lighthouse by the sea."],["W","Lovely. You need to bring your picture on Thursday, not Wednesday."],["B","OK. Where should I take it?"],["W","To room fourteen, next to the library."],["B","And what can the winner get?"],["W","The winner gets a new camera!"]],
+          qs: [
+            { q: "Surname: Oliver ______", a: ["Clark"] },
+            { q: "Picture of: a ______", a: ["lighthouse"] },
+            { q: "Bring the picture on: ______", a: ["Thursday"] },
+            { q: "Room number: ______", a: ["14", "fourteen"] },
+            { q: "Prize: a new ______", a: ["camera"] }
+          ] },
+        { title: "Part 3", type: "match", instr: "Bà của Jack đã làm gì vào mỗi ngày tuần trước? Nghe và chọn.",
+          audio: [["B","Grandma, what did you do last week?"],["W","Oh, I was very busy! On Monday, I went swimming at the new pool."],["B","Really? And on Tuesday?"],["W","On Tuesday it rained all day, so I stayed at home and made a chocolate cake."],["B","Yum! Did you go shopping on Wednesday?"],["W","No, I went shopping on Thursday. On Wednesday, I visited the zoo with your cousin."],["B","What about Friday?"],["W","On Friday I wanted to play tennis, but my friend was ill, so we went to the cinema instead."]],
+          options: [["A","went to the cinema"],["B","played tennis"],["C","visited the zoo"],["D","made a cake"],["E","went swimming"],["F","went shopping"],["G","flew a kite"]],
+          qs: [ { q: "Monday", a: "E" }, { q: "Tuesday", a: "D" }, { q: "Wednesday", a: "C" }, { q: "Thursday", a: "F" }, { q: "Friday", a: "A" } ] },
+        { title: "Part 4", type: "mcq", instr: "Nghe từng đoạn hội thoại và chọn câu trả lời đúng.",
+          qs: [
+            { q: "What will the weather be like tomorrow?", o: ["sunny", "rainy", "windy and cloudy"], a: 2,
+              audio: [["G","Dad, can we go to the beach tomorrow?"],["M","I'm afraid not. The radio said it won't be sunny. It's going to be windy and cloudy, but it won't rain."]] },
+            { q: "Where is Jack's backpack?", o: ["on the sofa", "under the bed", "in the kitchen"], a: 0,
+              audio: [["B","Mum, have you seen my backpack? It's not under my bed."],["W","Did you look in the kitchen?"],["B","Yes, it's not there."],["W","Oh, here it is! It's on the sofa."]] },
+            { q: "How did Mary travel to her grandparents' house?", o: ["by train", "by car", "by bus"], a: 1,
+              audio: [["B","Did you go to your grandparents' house by train, Mary?"],["G","We usually go by train, but this time Dad drove us. The journey was really long!"]] },
+            { q: "What does Robert want to be?", o: ["a pilot", "a doctor", "an astronaut"], a: 2,
+              audio: [["G","Robert, do you want to be a pilot like your dad?"],["B","No, I don't. And I don't want to be a doctor like Mum. I want to be an astronaut! I love space."]] },
+            { q: "What time does the film start?", o: ["at a quarter to seven", "at seven o'clock", "at a quarter past seven"], a: 0,
+              audio: [["W","Hurry up! The film starts at a quarter to seven."],["B","I thought it started at seven o'clock."],["W","No, that was last week."]] }
+          ] }
+      ]
+    }
+  ]
+});
+
+</script>
+<script>
+/* Gói nội dung: Cambridge A2 Key / A2 Key for Schools (KET), định dạng hiện hành từ 2020.
+   Đề do app tự soạn theo đúng dạng bài, không sao chép đề có bản quyền. */
+(window.PACKS = window.PACKS || []).push({
+  id: "core-ket",
+  version: "2026.12",
+  level: "ket",
+  title: "A2 Key (KET): gói cơ bản",
+
+  format: {
+    name: "Cambridge English: A2 Key / A2 Key for Schools",
+    cefr: "A2",
+    age: "Từ khoảng 11 tuổi (bản for Schools dành cho học sinh)",
+    scoring: "Điểm theo Cambridge English Scale 100 đến 150. 140 đến 150: Grade A (đạt trình độ B1). 133 đến 139: Grade B. 120 đến 132: Grade C (đạt A2). 100 đến 119: chứng nhận A1. Reading, Writing, Listening, Speaking mỗi phần chiếm 25%.",
+    papers: [
+      { name: "Reading & Writing", time: "60 phút", detail: "7 phần, 32 câu",
+        parts: ["P1: 6 thông báo hoặc tin nhắn ngắn, chọn A/B/C", "P2: Nối 7 câu với 3 đoạn văn", "P3: Bài đọc dài, 5 câu trắc nghiệm", "P4: Điền từ trắc nghiệm (6 câu)", "P5: Điền 1 từ (open cloze, 6 câu)", "P6: Viết email hoặc ghi chú, từ 25 từ", "P7: Viết truyện theo 3 tranh, từ 35 từ"] },
+      { name: "Listening", time: "khoảng 35 phút", detail: "5 phần, 25 câu",
+        parts: ["P1: 5 đoạn ngắn, chọn tranh đúng", "P2: Nghe và điền thông tin (5 câu)", "P3: Hội thoại dài, 5 câu trắc nghiệm", "P4: 5 đoạn ngắn, chọn A/B/C", "P5: Nối 5 người với 8 lựa chọn"] },
+      { name: "Speaking", time: "8 đến 10 phút", detail: "2 phần, thi theo cặp",
+        parts: ["P1: Giám khảo hỏi thông tin cá nhân", "P2: Thảo luận với bạn thi theo tranh gợi ý"] }
+    ]
+  },
+
+  grammar: [
+    { t: "Hiện tại hoàn thành và quá khứ đơn", d: "Hiện tại hoàn thành: không nói thời điểm cụ thể, hoặc còn liên quan đến hiện tại (for, since, ever, never, just, already, yet). Quá khứ đơn: thời điểm xác định (yesterday, last week, in 2020, ago).",
+      ex: ["I've lost my keys. (bây giờ vẫn chưa tìm thấy)", "I lost my keys yesterday.", "She has lived here since 2019."] },
+    { t: "Câu bị động (Passive)", d: "be + V3. Dùng khi hành động quan trọng hơn người làm.",
+      ex: ["English is spoken all over the world.", "The bridge was built in 1990.", "The café has been closed for painting."] },
+    { t: "Câu điều kiện loại 0 và loại 1", d: "Loại 0: sự thật hiển nhiên (If + hiện tại, hiện tại). Loại 1: điều có thể xảy ra (If + hiện tại, will + V).",
+      ex: ["If you heat ice, it melts.", "If you miss the bus, you'll be late."] },
+    { t: "Động từ + to V hoặc V-ing", d: "want, hope, decide, plan, need + to V. enjoy, finish, mind, stop, like + V-ing.",
+      ex: ["I decided to learn the guitar.", "She enjoys reading comics.", "Have you finished cleaning your room?"] },
+    { t: "Lượng từ: some, any, much, many, a lot of, a few, a little", d: "many/a few + danh từ đếm được số nhiều; much/a little + không đếm được.",
+      ex: ["How many students are there?", "There isn't much time.", "I have a few friends in London."] },
+    { t: "Giới từ chỉ thời gian: at, on, in", d: "at + giờ; on + ngày, thứ; in + tháng, năm, mùa, buổi.",
+      ex: ["at 7 o'clock", "on Monday / on 14th July", "in June / in 2026 / in the morning"] },
+    { t: "Từ nối: because, so, but, although, when, before, after", d: "Giúp bài viết Part 6 và Part 7 mạch lạc, được điểm Organisation.",
+      ex: ["I stayed home because I was ill.", "It was raining, so we took a taxi.", "Although it was cold, we went swimming."] },
+    { t: "Động từ khuyết thiếu: have to, must, mustn't, don't have to", d: "mustn't: cấm. don't have to: không cần thiết.",
+      ex: ["You mustn't use your phone in the exam.", "You don't have to bring lunch. It's included."] }
+  ],
+
+  tips: [
+    "Reading Part 1: đọc câu hỏi trước, sau đó tìm ý chính của thông báo. Cẩn thận các từ như only, must, not, before, after.",
+    "Reading Part 2: gạch chân từ khóa trong câu hỏi rồi tìm từ đồng nghĩa trong bài (vd: won a prize = won a competition).",
+    "Reading Part 5: thường cần giới từ, mạo từ, đại từ, trợ động từ. Đọc cả câu trước và sau chỗ trống.",
+    "Writing Part 6: trả lời đủ 3 ý được yêu cầu, có lời chào và kết thư. 25 từ là tối thiểu, nên viết 30 đến 40 từ.",
+    "Writing Part 7: viết từ 35 từ, kể đủ 3 tranh, dùng thì quá khứ, từ nối (first, then, after that, finally) và cảm xúc nhân vật.",
+    "Listening: đọc câu hỏi trong thời gian chờ. Đáp án đúng thường được diễn đạt bằng từ khác với câu hỏi. Cẩn thận bẫy đổi ý.",
+    "Speaking: nói với bạn thi, hỏi ý kiến bạn (What do you think?), giải thích lý do (because...)."
+  ],
+
+  quiz: [
+    { q: "I ___ to London three times.", o: ["have been", "went", "was going"], a: 0, ex: "Kinh nghiệm, không nói thời điểm → hiện tại hoàn thành." },
+    { q: "The museum ___ in 1890.", o: ["built", "was built", "has built"], a: 1, ex: "Bị động quá khứ: was + V3." },
+    { q: "If you ___ hard, you'll pass the exam.", o: ["will study", "study", "studied"], a: 1, ex: "Điều kiện loại 1: If + hiện tại đơn." },
+    { q: "She decided ___ a new phone.", o: ["buying", "to buy", "buy"], a: 1, ex: "decide + to V." },
+    { q: "Do you mind ___ the window?", o: ["opening", "to open", "open"], a: 0, ex: "mind + V-ing." },
+    { q: "There isn't ___ sugar left.", o: ["many", "much", "a few"], a: 1, ex: "sugar không đếm được → much." },
+    { q: "The concert starts ___ 8 pm ___ Saturday.", o: ["in / at", "at / on", "on / in"], a: 1, ex: "at + giờ, on + thứ." },
+    { q: "You ___ bring food. Lunch is provided.", o: ["mustn't", "don't have to", "can't"], a: 1, ex: "Không cần thiết → don't have to." },
+    { q: "___ it was raining, we played football.", o: ["Because", "Although", "So"], a: 1, ex: "Hai ý trái ngược → Although." },
+    { q: "How long ___ you known your best friend?", o: ["have", "did", "are"], a: 0, ex: "How long + hiện tại hoàn thành." },
+    { q: "This is the ___ film I've ever seen.", o: ["worse", "worst", "baddest"], a: 1, ex: "bad → worse → worst." },
+    { q: "I'm looking forward ___ you.", o: ["to see", "to seeing", "seeing"], a: 1, ex: "look forward to + V-ing." },
+    { q: "He's interested ___ photography.", o: ["on", "in", "at"], a: 1, ex: "interested in." },
+    { q: "We ___ dinner when the lights went out.", o: ["were having", "had", "have"], a: 0, ex: "Hành động đang diễn ra bị xen vào → quá khứ tiếp diễn." },
+    { q: "Could you tell me where the station ___?", o: ["is", "be", "does"], a: 0, ex: "Câu hỏi gián tiếp: chủ ngữ + động từ (where the station is)." }
+  ],
+
+  vocab: [
+    ["advertisement", "quảng cáo", "Media", "I saw an advertisement for the job online."],
+    ["download", "tải xuống", "Technology", "You can download the app for free."],
+    ["password", "mật khẩu", "Technology", "Don't tell anyone your password."],
+    ["website", "trang web", "Technology", "Book tickets on our website."],
+    ["screen", "màn hình", "Technology", "The screen on my phone is broken."],
+    ["charger", "bộ sạc", "Technology", "I forgot my phone charger."],
+    ["accommodation", "chỗ ở", "Travel", "The price includes accommodation."],
+    ["reception", "quầy lễ tân", "Travel", "Leave your key at reception."],
+    ["platform", "sân ga", "Travel", "The train leaves from platform 4."],
+    ["delay", "sự chậm trễ", "Travel", "There's a delay of 20 minutes."],
+    ["return ticket", "vé khứ hồi", "Travel", "A return ticket to Oxford, please."],
+    ["timetable", "lịch trình, thời khóa biểu", "Travel", "Check the bus timetable."],
+    ["souvenir", "quà lưu niệm", "Travel", "I bought a souvenir for my mum."],
+    ["sightseeing", "đi tham quan", "Travel", "We went sightseeing in Hanoi."],
+    ["guest", "khách", "Travel", "The hotel has 200 guests."],
+    ["equipment", "thiết bị, dụng cụ", "Sport", "Climbing equipment is expensive."],
+    ["competition", "cuộc thi", "Sport", "He entered a cooking competition."],
+    ["prize", "giải thưởng", "Sport", "She won first prize."],
+    ["team", "đội", "Sport", "Our team won the match."],
+    ["coach", "huấn luyện viên", "Sport", "The coach shouted at the players."],
+    ["practice", "buổi tập", "Sport", "Football practice is at 5."],
+    ["uniform", "đồng phục", "School", "We have to wear a uniform."],
+    ["break", "giờ ra chơi", "School", "We play football at break."],
+    ["subject", "môn học", "School", "What's your favourite subject?"],
+    ["project", "dự án, bài tập lớn", "School", "We're doing a project on the environment."],
+    ["exhibition", "triển lãm", "Culture", "There's a photography exhibition at the museum."],
+    ["audience", "khán giả", "Culture", "The audience clapped loudly."],
+    ["concert", "buổi hòa nhạc", "Culture", "We went to a rock concert."],
+    ["instrument", "nhạc cụ", "Culture", "Do you play a musical instrument?"],
+    ["recipe", "công thức nấu ăn", "Food", "This recipe is from my grandma."],
+    ["ingredient", "nguyên liệu", "Food", "Mix all the ingredients together."],
+    ["vegetarian", "người ăn chay", "Food", "My sister is a vegetarian."],
+    ["delicious", "ngon", "Food", "This soup is delicious."],
+    ["menu", "thực đơn", "Food", "Can I see the menu, please?"],
+    ["bill", "hóa đơn", "Shopping", "Can we have the bill, please?"],
+    ["receipt", "biên lai", "Shopping", "Keep the receipt in case you return it."],
+    ["discount", "giảm giá", "Shopping", "Students get a 10% discount."],
+    ["size", "kích cỡ", "Shopping", "They didn't have my size."],
+    ["cash", "tiền mặt", "Shopping", "Can I pay in cash?"],
+    ["borrow", "mượn", "Verbs", "Can I borrow your bike?"],
+    ["lend", "cho mượn", "Verbs", "Could you lend me £5?"],
+    ["apply", "nộp đơn", "Verbs", "I applied for a summer job."],
+    ["book", "đặt chỗ", "Verbs", "I booked a table for four."],
+    ["cancel", "hủy", "Verbs", "The match was cancelled because of rain."],
+    ["repair", "sửa chữa", "Verbs", "The mechanic repaired my bike."],
+    ["recommend", "giới thiệu, đề xuất", "Verbs", "I recommend the fish."],
+    ["improve", "cải thiện", "Verbs", "I want to improve my English."],
+    ["encourage", "khuyến khích", "Verbs", "My parents encourage me to read."],
+    ["prefer", "thích hơn", "Verbs", "I prefer cycling to walking."],
+    ["share", "chia sẻ", "Verbs", "Let's share the pizza."],
+    ["hire", "thuê", "Verbs", "We hired bikes for the day."],
+    ["afraid", "sợ", "Feelings", "I'm afraid of heights."],
+    ["bored", "chán", "Feelings", "I was bored during the film."],
+    ["nervous", "lo lắng, hồi hộp", "Feelings", "I always feel nervous before exams."],
+    ["proud", "tự hào", "Feelings", "My parents were proud of me."],
+    ["surprised", "ngạc nhiên", "Feelings", "I was surprised to see him."],
+    ["annoyed", "bực mình", "Feelings", "She was annoyed with her brother."],
+    ["patient", "kiên nhẫn", "Personality", "A good teacher is patient."],
+    ["friendly", "thân thiện", "Personality", "The people here are very friendly."],
+    ["lazy", "lười biếng", "Personality", "Don't be lazy, help me!"],
+    ["polite", "lịch sự", "Personality", "It's polite to say thank you."],
+    ["environment", "môi trường", "Nature", "We must protect the environment."],
+    ["pollution", "ô nhiễm", "Nature", "Cars cause air pollution."],
+    ["recycle", "tái chế", "Nature", "We recycle paper and glass."],
+    ["countryside", "vùng nông thôn", "Nature", "I love walking in the countryside."],
+    ["coast", "bờ biển", "Nature", "We drove along the coast."],
+    ["forecast", "dự báo", "Weather", "The weather forecast says it will rain."],
+    ["degree", "độ", "Weather", "It's 35 degrees today."],
+    ["available", "có sẵn", "Adjectives", "Tickets are available online."],
+    ["comfortable", "thoải mái", "Adjectives", "This sofa is very comfortable."],
+    ["crowded", "đông đúc", "Adjectives", "The bus was really crowded."],
+    ["necessary", "cần thiết", "Adjectives", "It isn't necessary to bring food."],
+    ["possible", "có thể", "Adjectives", "Is it possible to change the date?"],
+    ["several", "một vài", "Adjectives", "I've read several of her books."],
+    ["experience", "kinh nghiệm", "Work", "You don't need any experience."],
+    ["volunteer", "tình nguyện viên", "Work", "She works as a volunteer at the hospital."],
+    ["salary", "lương", "Work", "The salary is good."],
+    ["career", "sự nghiệp", "Work", "She wants a career in medicine."]
+  ],
+
+  tests: [
+    {
+      id: "ket-rw-1", title: "KET Reading & Writing: Đề 1", paper: "Reading & Writing", skill: "reading", min: 60,
+      parts: [
+        { title: "Part 1", type: "mcq", instr: "Đọc từng thông báo hoặc tin nhắn. Chọn câu đúng A, B hoặc C.",
+          qs: [
+            { q: "SWIMMING POOL\nChildren under 8 must be with an adult at all times.", o: ["Children over 8 cannot use the pool.", "Young children need an adult with them in the pool.", "Adults must not swim with children."], a: 1, ex: "under 8 = trẻ dưới 8 tuổi phải có người lớn đi cùng." },
+            { q: "Hi Mia, the bus to the concert leaves at 6.30, not 7. Meet me at the bus station 15 minutes before. Ana\n\nWhat should Mia do?", o: ["take the 7 o'clock bus", "meet Ana at the concert", "arrive at the station at 6.15"], a: 2, ex: "6.30 trừ 15 phút = 6.15." },
+            { q: "LIBRARY\nBooks can be borrowed for 2 weeks. You can renew them online once.", o: ["You can keep a book for up to four weeks if you renew it online.", "You must return books online.", "You can renew books as many times as you like."], a: 0, ex: "2 tuần + gia hạn 1 lần 2 tuần = tối đa 4 tuần." },
+            { q: "FOR SALE: Mountain bike, only 1 year old, perfect condition. Was £300, now £150. Call Tom after 6 pm.", o: ["The bike needs repairing.", "You can phone Tom in the morning.", "Tom wants half the original price."], a: 2, ex: "£150 là một nửa của £300." },
+            { q: "Dad, I'll be home late tonight. Football practice has moved to 5–7 pm this week. Can you keep some dinner for me? Leo\n\nLeo is", o: ["telling his dad about a change in his plans.", "asking his dad to pick him up.", "inviting his dad to football practice."], a: 0, ex: "Lịch tập đổi giờ nên Leo về muộn." },
+            { q: "CAFÉ CLOSED FOR PAINTING UNTIL MONDAY 15th\nOur sister café on King Street is open as usual.", o: ["The café on King Street is closed until Monday.", "You can buy coffee on King Street this week.", "The café is only open on Sundays."], a: 1, ex: "Quán ở King Street vẫn mở bình thường." }
+          ] },
+        { title: "Part 2", type: "match", instr: "Đọc ba bạn trẻ kể về sở thích. Chọn người phù hợp với mỗi câu (A, B hoặc C).",
+          text: "A  LUCAS\nI started taking photos when I was ten. I bought my first camera with my birthday money. I mostly photograph birds and animals, so I spend a lot of time outdoors, often early in the morning. Last year one of my photos won a prize in a national magazine competition. I'd like to study photography at university, but my parents think I should study something more useful.\n\nB  HANA\nI go climbing at an indoor centre near my school three times a week. I was afraid of heights when I was little, but a friend from school persuaded me to try it. Now I teach younger children at the centre on Saturdays, which I really enjoy. It isn't cheap, though. I had to save for months to buy my own equipment.\n\nC  BEN\nMy grandmother taught me to cook when I was about eight. I love trying recipes from different countries, and I cook dinner for my family every Friday. I've started a video channel where I share my recipes, and it already has over two thousand followers. I don't like washing up afterwards, but my sister helps me.",
+          options: [["A","Lucas"],["B","Hana"],["C","Ben"]],
+          qs: [
+            { q: "Who learned their hobby from an older family member?", a: "C", ex: "Ben: My grandmother taught me to cook." },
+            { q: "Who has won a competition?", a: "A", ex: "Lucas: won a prize in a national magazine competition." },
+            { q: "Who gives lessons to younger people?", a: "B", ex: "Hana: I teach younger children at the centre." },
+            { q: "Who had to save money for their hobby?", a: "B", ex: "Hana: I had to save for months." },
+            { q: "Whose parents don't agree with their future plans?", a: "A", ex: "Lucas: my parents think I should study something more useful." },
+            { q: "Who does their hobby mostly outside?", a: "A", ex: "Lucas: I spend a lot of time outdoors. Hana leo núi trong nhà." },
+            { q: "Who has a lot of people following them online?", a: "C", ex: "Ben: over two thousand followers." }
+          ] },
+        { title: "Part 3", type: "mcq", instr: "Đọc bài viết và chọn câu trả lời đúng.",
+          text: "MY SUMMER JOB AT THE ANIMAL PARK  by Sophie, 16\n\nLast summer I worked at Greenhill Animal Park for six weeks. I'd always wanted to work with animals, so when I saw the job advertised on the park's website, I applied immediately. I was surprised when they offered me the job because I didn't have any experience.\n\nOn my first day I was given a uniform and shown around the park by Mark, one of the keepers. I thought I'd be feeding the lions or the monkeys, but actually I spent most of the first week cleaning and selling tickets! It was hard work, and I was often tired when I got home.\n\nIn my third week, things got better. Mark asked me to help him look after the goats and rabbits in the children's farm. I had to feed them, check they were healthy and answer visitors' questions. The children asked lots of funny questions, which I really enjoyed.\n\nThe best day was when a baby goat was born. Mark let me choose a name for her. I called her Daisy, and I'm going back to visit her next month. The job wasn't always easy, but it helped me decide what I want to do in the future: I'm going to study to become a vet.",
+          qs: [
+            { q: "How did Sophie find out about the job?", o: ["from a friend", "on the internet", "in a newspaper"], a: 1, ex: "advertised on the park's website." },
+            { q: "Why was Sophie surprised to get the job?", o: ["She hadn't done this kind of work before.", "She applied very late.", "She was younger than the other workers."], a: 0, ex: "I didn't have any experience." },
+            { q: "What did Sophie do in her first week?", o: ["She fed the lions and monkeys.", "She showed visitors around the park.", "She did jobs which weren't about animals."], a: 2, ex: "cleaning and selling tickets." },
+            { q: "What did Sophie enjoy about working on the children's farm?", o: ["talking to young visitors", "cleaning the animals' homes", "working on her own"], a: 0, ex: "The children asked lots of funny questions, which I really enjoyed." },
+            { q: "What does Sophie say about the job?", o: ["She wants to work at the park again next summer.", "It was easier than she expected.", "It helped her choose a future career."], a: 2, ex: "it helped me decide... become a vet." }
+          ] },
+        { title: "Part 4", type: "mcq", instr: "Đọc bài về khinh khí cầu. Chọn từ đúng cho mỗi chỗ trống.",
+          text: "The first hot-air balloon flight with people (1) ______ place in Paris in 1783. Two men flew over the city for about 25 minutes. They (2) ______ a height of around 900 metres. A few months before, a sheep, a duck and a chicken had flown in a balloon to (3) ______ if it was safe. Today, balloon flights are (4) ______ popular with tourists in many countries. Most flights happen early in the morning, (5) ______ the air is calm. Passengers stand in a basket and can (6) ______ amazing views of the land below.",
+          qs: [
+            { q: "(1)", o: ["made", "took", "did"], a: 1, ex: "take place = diễn ra." },
+            { q: "(2)", o: ["reached", "arrived", "got"], a: 0, ex: "reach a height (đạt độ cao). arrive cần at/in, get cần to." },
+            { q: "(3)", o: ["look", "control", "check"], a: 2, ex: "check if = kiểm tra xem." },
+            { q: "(4)", o: ["very", "much", "lots"], a: 0, ex: "very + tính từ." },
+            { q: "(5)", o: ["which", "when", "what"], a: 1, ex: "when chỉ thời gian (early in the morning)." },
+            { q: "(6)", o: ["please", "like", "enjoy"], a: 2, ex: "enjoy views = ngắm cảnh." }
+          ] },
+        { title: "Part 5", type: "gap", instr: "Đọc email. Điền 1 từ vào mỗi chỗ trống.",
+          text: "Hi Jake,\nThanks (1) ______ your email. I'm really happy you can come and stay with us next month! My house is only five minutes (2) ______ the beach, so we can go swimming every day if the weather (3) ______ good. My mum says she'll meet you at the station, so you don't (4) ______ to take a taxi. Please bring a jacket (5) ______ it can be cold in the evenings. Write back soon and tell me (6) ______ time your train arrives.\nSee you soon,\nMax",
+          qs: [
+            { q: "(1)", a: ["for"] },
+            { q: "(2)", a: ["from"] },
+            { q: "(3)", a: ["is"] },
+            { q: "(4)", a: ["need", "have"] },
+            { q: "(5)", a: ["because", "as", "since"] },
+            { q: "(6)", a: ["what"] }
+          ] },
+        { title: "Part 6", type: "writing", skill: "writing", rubric: "cambridge", min: 25,
+          instr: "Bạn muốn đi xem phim với bạn người Anh tên Sam vào thứ Bảy. Viết email cho Sam (từ 25 từ trở lên).",
+          prompt: "Write an email to Sam:\n• say which film you want to see\n• say where you will meet\n• say what you can do after the film",
+          points: [ { label: "Nói muốn xem phim gì", kw: ["film", "movie", "see", "watch"] }, { label: "Nói gặp nhau ở đâu", kw: ["meet", "outside", "at the", "in front"] }, { label: "Nói làm gì sau khi xem phim", kw: ["after", "then", "eat", "go", "have"] }, { label: "Có lời chào và kết thư", kw: ["hi", "dear", "hello", "see you", "bye", "love", "best"] } ],
+          sample: "Hi Sam,\nWould you like to see the new Spider-Man film on Saturday? Let's meet outside the cinema at 3 o'clock. After the film, we can have pizza at the café near the park.\nSee you,\nLinh" },
+        { title: "Part 7", type: "writing", skill: "writing", rubric: "cambridge", min: 35,
+          instr: "Xem 3 bức tranh. Viết câu chuyện từ 35 từ trở lên.",
+          pictures: ["Tranh 1: Trời mưa, một bạn gái thấy một chú chó con bị lạc đứng run dưới gốc cây.", "Tranh 2: Bạn gái mang chó về nhà, lau khô và cho nó ăn.", "Tranh 3: Hôm sau, bạn gái thấy tờ thông báo tìm chó lạc và trả chó cho một cậu bé đang rất vui."],
+          points: [ { label: "Kể tranh 1 (tìm thấy chó con trong mưa)", kw: ["rain", "dog", "puppy", "found", "saw"] }, { label: "Kể tranh 2 (mang về nhà, cho ăn)", kw: ["home", "food", "fed", "gave", "dry"] }, { label: "Kể tranh 3 (trả chó cho chủ)", kw: ["poster", "owner", "boy", "returned", "gave", "back", "happy"] }, { label: "Dùng từ nối (then, after that, the next day...)", kw: ["then", "after", "next", "later", "finally", "when", "so"] } ],
+          sample: "One rainy afternoon, Anna was walking home when she saw a small puppy under a tree. It was wet and cold, so she took it home, dried it and gave it some food. The next day, she saw a poster about a lost dog. She called the number and returned the puppy to a little boy. He was so happy!" }
+      ]
+    },
+    {
+      id: "ket-ls-1", title: "KET Listening: Đề 1", paper: "Listening", skill: "listening", min: 35,
+      parts: [
+        { title: "Part 1", type: "mcq", instr: "Nghe 5 đoạn hội thoại ngắn. Chọn câu trả lời đúng.",
+          qs: [
+            { q: "What time will the friends meet?", o: ["10:00", "10:45", "11:00"], a: 1,
+              audio: [["M","Shall we meet at the café at ten?"],["W","I have a piano lesson until half past ten. How about eleven?"],["M","Can we make it a quarter to eleven? I need to be home by one."],["W","Fine. See you then."]] },
+            { q: "What did the girl buy?", o: ["trainers", "a T-shirt", "jeans"], a: 2,
+              audio: [["M","Did you get anything at the shops?"],["W","I went to buy some trainers, but they were too expensive. So I bought a pair of jeans instead. I've already got enough T-shirts."]] },
+            { q: "How will the boy get to the football match?", o: ["by bus", "by car", "by bike"], a: 0,
+              audio: [["W","Is your dad driving you to the match?"],["B","No, his car's at the garage. I was going to cycle, but it's too far, so I'll take the bus."]] },
+            { q: "Where is the woman's phone?", o: ["in her bag", "in the kitchen", "in her coat pocket"], a: 2,
+              audio: [["M","Have you checked your bag?"],["W","Yes, it's not there."],["M","Maybe you left it in the kitchen?"],["W","Oh, wait. Here it is, in my coat pocket!"]] },
+            { q: "What will the weather be like on Saturday?", o: ["sunny", "rainy", "windy"], a: 0,
+              audio: [["W","Is it going to rain on Saturday?"],["M","It's rained all week, but the forecast says Saturday will be sunny, although a bit cold. Sunday's going to be windy."]] }
+          ] },
+        { title: "Part 2", type: "gap", instr: "Nghe thông báo về khóa học mỹ thuật mùa hè. Điền 1 từ, 1 số hoặc ngày giờ.",
+          audio: [["W","Hello everyone. I'd like to tell you about our summer art course for teenagers. The course starts on the fourteenth of July and lasts for two weeks. Classes are from Monday to Friday, and they start at half past nine every morning. In the first week, you'll learn painting and drawing, and in the second week, you'll try photography. The course costs eighty-five pounds, which includes all materials. You don't need to bring anything except a packed lunch. Your teacher is Mrs Jenkins. That's J, E, N, K, I, N, S. To book a place, please visit our website."]],
+          qs: [
+            { q: "Classes start at: ______ a.m.", a: ["9.30", "9:30", "half past nine", "nine thirty"] },
+            { q: "Second week: ______", a: ["photography"] },
+            { q: "Price: £ ______", a: ["85", "eighty-five", "eighty five"] },
+            { q: "Bring: a packed ______", a: ["lunch"] },
+            { q: "Teacher: Mrs ______", a: ["Jenkins"] }
+          ] },
+        { title: "Part 3", type: "mcq", instr: "Nghe Ella và Tom nói về chuyến đi của trường. Chọn câu trả lời đúng.",
+          audio: [["G","Hi Tom, are you excited about the school trip next week?"],["B","Yes! I can't wait. Do you know how we're getting there?"],["G","Mr Patel said we're going by train, not by coach like last year. It's quicker."],["B","Great. What time do we have to be at school?"],["G","Eight o'clock. The train leaves at a quarter past eight."],["B","That's early! What should we take?"],["G","We need a notebook, because we have to answer questions about the exhibitions. And some money for the gift shop, if you want."],["B","Is lunch included?"],["G","No, we have to bring our own sandwiches. But there's a café where we can buy drinks."],["B","Which part of the museum are you most interested in?"],["G","Everyone's talking about the space exhibition, but I really want to see the one about the human body."]],
+          qs: [
+            { q: "How will the students travel to the museum?", o: ["by coach", "by train", "by car"], a: 1 },
+            { q: "The students must be at school at", o: ["7.45", "8.00", "8.15"], a: 1 },
+            { q: "Why do the students need a notebook?", o: ["to answer questions", "to draw pictures", "to write a diary"], a: 0 },
+            { q: "For lunch, the students will", o: ["buy food at the café.", "eat at school.", "bring sandwiches."], a: 2 },
+            { q: "Ella most wants to see the exhibition about", o: ["space.", "the human body.", "dinosaurs."], a: 1 }
+          ] },
+        { title: "Part 4", type: "mcq", instr: "Nghe 5 đoạn ngắn. Chọn câu trả lời đúng.",
+          qs: [
+            { q: "You hear a girl talking about her new school. What does she like best?", o: ["the building", "the food", "the teachers"], a: 2,
+              audio: [["G","My new school is great. The building is old and a bit dark, and the lunches aren't very nice, but the teachers are really friendly and they help me a lot."]] },
+            { q: "You hear a man leaving a message. Why is he calling?", o: ["to change the place of a meeting", "to change the time of a meeting", "to cancel a meeting"], a: 0,
+              audio: [["M","Hi Sarah, it's Paul. I'm calling about tomorrow's meeting. It's still at three o'clock, but it's going to be in Room 5 instead of Room 2. See you there."]] },
+            { q: "You hear a boy talking about a film. What did he think of it?", o: ["He enjoyed the story.", "He didn't like it much.", "He thought it was too short."], a: 1,
+              audio: [["B","Everyone said the film was amazing, but I thought it was too long and the story was boring. The music was good, though."]] },
+            { q: "You hear two friends talking. What are they going to do?", o: ["go to the park", "watch a film", "play a board game"], a: 2,
+              audio: [["W","Shall we go to the park?"],["M","It looks like it's going to rain. Let's stay in and play a board game."],["W","Good idea. Or we could watch a film?"],["M","We watched one yesterday. Board game it is!"]] },
+            { q: "You hear a woman on the radio. What can listeners win this week?", o: ["concert tickets", "a tablet", "a phone"], a: 1,
+              audio: [["W","This week's prize isn't concert tickets. We gave those away last week. This week you can win a brand new tablet!"]] }
+          ] },
+        { title: "Part 5", type: "match", instr: "Nghe Jack nói với mẹ về bữa tiệc. Mỗi bạn sẽ mang gì?",
+          audio: [["W","So Jack, who's bringing what to the party?"],["B","Well, Amy's bringing the music. She has a great speaker."],["W","And Daniel?"],["B","He was going to bring drinks, but now he's bringing a big pizza."],["W","Who's bringing drinks then?"],["B","Lily said she'd bring them."],["W","What about Max?"],["B","Max is making a cake. He loves baking."],["W","And Sophie?"],["B","She's bringing games. She has lots of board games."]],
+          options: [["A","balloons"],["B","board games"],["C","cake"],["D","drinks"],["E","music"],["F","pizza"],["G","sandwiches"],["H","a camera"]],
+          qs: [ { q: "Amy", a: "E" }, { q: "Daniel", a: "F" }, { q: "Lily", a: "D" }, { q: "Max", a: "C" }, { q: "Sophie", a: "B" } ] }
+      ]
+    }
+  ]
+});
+
+</script>
+<script>
+/* Gói nội dung: Cambridge B1 Preliminary / B1 Preliminary for Schools (PET), định dạng hiện hành từ 2020
+   (Reading và Writing là hai bài thi riêng). Đề do app tự soạn theo đúng dạng bài. */
+(window.PACKS = window.PACKS || []).push({
+  id: "core-pet",
+  version: "2026.12",
+  level: "pet",
+  title: "B1 Preliminary (PET): gói cơ bản",
+
+  format: {
+    name: "Cambridge English: B1 Preliminary / B1 Preliminary for Schools",
+    cefr: "B1",
+    age: "Từ khoảng 12 tuổi (bản for Schools dành cho học sinh)",
+    scoring: "Điểm theo Cambridge English Scale 120 đến 170. 160 đến 170: Grade A (đạt trình độ B2). 153 đến 159: Grade B. 140 đến 152: Grade C (đạt B1). 120 đến 139: chứng nhận A2. Bốn kỹ năng, mỗi kỹ năng 25%.",
+    papers: [
+      { name: "Reading", time: "45 phút", detail: "6 phần, 32 câu",
+        parts: ["P1: 5 văn bản ngắn, chọn A/B/C", "P2: Nối 5 người với 8 đoạn mô tả", "P3: Bài đọc dài, 5 câu trắc nghiệm 4 lựa chọn", "P4: Điền 5 câu bị lược vào bài (8 lựa chọn)", "P5: Điền từ trắc nghiệm 4 lựa chọn (6 câu)", "P6: Điền 1 từ (open cloze, 6 câu)"] },
+      { name: "Writing", time: "45 phút", detail: "2 phần",
+        parts: ["P1: Viết email trả lời khoảng 100 từ (bắt buộc)", "P2: Chọn viết bài báo (article) hoặc truyện (story) khoảng 100 từ"] },
+      { name: "Listening", time: "khoảng 30 phút", detail: "4 phần, 25 câu",
+        parts: ["P1: 7 đoạn ngắn, chọn tranh đúng", "P2: 6 đoạn hội thoại, chọn A/B/C", "P3: Nghe độc thoại, điền 6 chỗ trống", "P4: Phỏng vấn, 6 câu trắc nghiệm"] },
+      { name: "Speaking", time: "12 đến 17 phút", detail: "4 phần, thi theo cặp",
+        parts: ["P1: Giới thiệu bản thân", "P2: Mô tả một bức ảnh (khoảng 1 phút)", "P3: Thảo luận cùng bạn thi theo tình huống", "P4: Thảo luận mở rộng chủ đề"] }
+    ]
+  },
+
+  grammar: [
+    { t: "Câu điều kiện loại 2", d: "If + quá khứ đơn, would + V. Diễn tả điều không có thật hoặc khó xảy ra ở hiện tại.",
+      ex: ["If I had more time, I would learn Japanese.", "If I were you, I'd apologise."] },
+    { t: "Câu gián tiếp (Reported speech)", d: "Lùi thì: am/is → was, will → would, can → could, hiện tại hoàn thành → quá khứ hoàn thành.",
+      ex: ["She said she was tired.", "He told me he would call later.", "They asked if I had finished."] },
+    { t: "Quá khứ hoàn thành (Past perfect)", d: "had + V3: việc xảy ra trước một việc khác trong quá khứ.",
+      ex: ["When we arrived, the film had already started.", "I had never seen snow before I went to Sapa."] },
+    { t: "Bị động ở các thì", d: "is done / was done / has been done / will be done / can be done.",
+      ex: ["The room is being cleaned.", "Your order will be delivered tomorrow.", "The meeting has been moved to Friday."] },
+    { t: "Mệnh đề quan hệ xác định và không xác định", d: "Không xác định có dấu phẩy và không dùng that.",
+      ex: ["The girl who won the prize is my cousin.", "My brother, who lives in Da Nang, is a doctor."] },
+    { t: "Động từ khuyết thiếu chỉ suy đoán", d: "must (chắc chắn đúng), might/could (có thể), can't (chắc chắn không).",
+      ex: ["She must be tired after the trip.", "He can't be at home. His car isn't there.", "It might rain later."] },
+    { t: "Cụm động từ thường gặp (phrasal verbs)", d: "set up, give up, look after, find out, take up, put off, get on with, run out of.",
+      ex: ["I've taken up yoga.", "We ran out of milk.", "The match was put off because of rain."] },
+    { t: "Cụm giới từ cố định", d: "keen on, good at, afraid of, interested in, responsible for, depend on, deal with.",
+      ex: ["I'm keen on hiking.", "It depends on the weather.", "Who is responsible for this?"] },
+    { t: "Wish và would rather", d: "wish + quá khứ đơn (ước hiện tại). would rather + V (thích hơn).",
+      ex: ["I wish I lived near the sea.", "I'd rather stay at home tonight."] }
+  ],
+
+  tips: [
+    "Reading Part 2: đọc kỹ từng người và gạch chân 3 yêu cầu của họ. Đoạn đúng phải thỏa mãn cả 3 yêu cầu.",
+    "Reading Part 4: chú ý từ tham chiếu (this, it, they, however, so) ở câu lựa chọn và câu trước, sau chỗ trống.",
+    "Reading Part 5: kiểm tra collocation và giới từ đi kèm (keen on, deal with, would rather).",
+    "Writing Part 1: trả lời đủ 4 ghi chú trong đề, khoảng 100 từ, giọng thân thiện.",
+    "Writing Part 2: bài story cần mở bài, diễn biến, kết thúc và dùng câu mở đầu được cho. Bài article nên có tiêu đề và hỏi người đọc.",
+    "Listening Part 3: dự đoán loại từ cần điền (số, tên, danh từ). Viết đúng chính tả.",
+    "Listening Part 4: đáp án thường đến sau một chút so với từ khóa; đừng chọn ngay khi nghe thấy từ giống trong lựa chọn.",
+    "Speaking Part 2: tả vị trí (in the background, on the left), con người, hành động, đoán cảm xúc (They look...)."
+  ],
+
+  quiz: [
+    { q: "If I ___ rich, I would travel around the world.", o: ["am", "were", "will be", "have been"], a: 1, ex: "Điều kiện loại 2: If + quá khứ (were)." },
+    { q: "She told me she ___ busy that day.", o: ["is", "was", "will be", "has been"], a: 1, ex: "Câu gián tiếp lùi thì: is → was." },
+    { q: "By the time we arrived, the train ___.", o: ["left", "has left", "had left", "was leaving"], a: 2, ex: "Việc xảy ra trước → quá khứ hoàn thành." },
+    { q: "The results ___ next week.", o: ["will announce", "will be announced", "are announcing", "announced"], a: 1, ex: "Bị động tương lai: will be + V3." },
+    { q: "He ___ be at home. I can see his bike outside.", o: ["can't", "must", "mustn't", "needn't"], a: 1, ex: "Suy đoán chắc chắn có → must." },
+    { q: "We've run ___ of milk.", o: ["over", "off", "out", "away"], a: 2, ex: "run out of = hết." },
+    { q: "I'd rather ___ at home tonight.", o: ["stay", "to stay", "staying", "stayed"], a: 0, ex: "would rather + V nguyên mẫu." },
+    { q: "My uncle, ___ is a pilot, travels a lot.", o: ["that", "which", "who", "whose"], a: 2, ex: "Mệnh đề không xác định cho người → who (không dùng that)." },
+    { q: "It depends ___ the weather.", o: ["of", "on", "in", "from"], a: 1, ex: "depend on." },
+    { q: "I wish I ___ play the piano.", o: ["can", "could", "will", "would"], a: 1, ex: "wish + quá khứ: can → could." },
+    { q: "She's been learning English ___ five years.", o: ["since", "for", "during", "ago"], a: 1, ex: "for + khoảng thời gian." },
+    { q: "The match was ___ off because of the storm.", o: ["called", "put", "taken", "given"], a: 1, ex: "put off = hoãn lại." },
+    { q: "Despite ___ tired, she finished the race.", o: ["she was", "being", "be", "to be"], a: 1, ex: "Despite + V-ing / danh từ." },
+    { q: "This is the hotel ___ we stayed last year.", o: ["which", "where", "that", "who"], a: 1, ex: "Nơi chốn → where." },
+    { q: "You ___ have told me earlier! I could have helped.", o: ["should", "must", "can", "would"], a: 0, ex: "should have + V3: lẽ ra nên." }
+  ],
+
+  vocab: [
+    ["achieve", "đạt được", "Verbs", "She achieved her goal of running a marathon."],
+    ["admire", "ngưỡng mộ", "Verbs", "I admire my grandmother's courage."],
+    ["afford", "đủ khả năng chi trả", "Verbs", "We can't afford a new car."],
+    ["avoid", "tránh", "Verbs", "Try to avoid sugary drinks."],
+    ["complain", "phàn nàn", "Verbs", "He complained about the noise."],
+    ["persuade", "thuyết phục", "Verbs", "She persuaded me to join the club."],
+    ["realise", "nhận ra", "Verbs", "I didn't realise it was so late."],
+    ["suggest", "gợi ý", "Verbs", "I suggest taking the train."],
+    ["develop", "phát triển", "Verbs", "The company developed a new app."],
+    ["manage", "xoay xở, quản lý", "Verbs", "I managed to finish on time."],
+    ["require", "yêu cầu", "Verbs", "The job requires good English."],
+    ["refuse", "từ chối", "Verbs", "He refused to answer."],
+    ["take up", "bắt đầu (sở thích)", "Phrasal verbs", "I've taken up tennis."],
+    ["give up", "từ bỏ", "Phrasal verbs", "Don't give up!"],
+    ["look after", "chăm sóc", "Phrasal verbs", "She looks after her little brother."],
+    ["find out", "tìm ra, phát hiện", "Phrasal verbs", "I found out the truth."],
+    ["put off", "hoãn lại", "Phrasal verbs", "The meeting was put off."],
+    ["run out of", "hết, cạn", "Phrasal verbs", "We've run out of bread."],
+    ["set up", "thành lập, thiết lập", "Phrasal verbs", "They set up a new business."],
+    ["get on with", "hòa hợp với", "Phrasal verbs", "I get on well with my sister."],
+    ["turn down", "từ chối; vặn nhỏ", "Phrasal verbs", "She turned down the job offer."],
+    ["deal with", "giải quyết, xử lý", "Phrasal verbs", "How do you deal with stress?"],
+    ["anxious", "lo âu", "Feelings", "I felt anxious before the interview."],
+    ["confident", "tự tin", "Feelings", "She's a confident speaker."],
+    ["disappointed", "thất vọng", "Feelings", "I was disappointed with my score."],
+    ["embarrassed", "xấu hổ", "Feelings", "I was embarrassed when I fell over."],
+    ["relieved", "nhẹ nhõm", "Feelings", "I was relieved to hear the news."],
+    ["grateful", "biết ơn", "Feelings", "I'm grateful for your help."],
+    ["jealous", "ghen tị", "Feelings", "He was jealous of his brother."],
+    ["generous", "hào phóng", "Personality", "It was generous of you to pay."],
+    ["reliable", "đáng tin cậy", "Personality", "She's a reliable friend."],
+    ["ambitious", "tham vọng", "Personality", "He's ambitious and works hard."],
+    ["sensible", "hợp lý, biết điều", "Personality", "That's a sensible idea."],
+    ["selfish", "ích kỷ", "Personality", "Don't be so selfish!"],
+    ["accommodation", "chỗ ở", "Travel", "Accommodation is included."],
+    ["destination", "điểm đến", "Travel", "Da Lat is a popular destination."],
+    ["itinerary", "lịch trình chuyến đi", "Travel", "Here's our itinerary for the week."],
+    ["abroad", "ở nước ngoài", "Travel", "She's studying abroad."],
+    ["landscape", "phong cảnh", "Nature", "The landscape here is beautiful."],
+    ["wildlife", "động vật hoang dã", "Nature", "The park is full of wildlife."],
+    ["climate", "khí hậu", "Nature", "The climate is getting warmer."],
+    ["rubbish", "rác", "Nature", "Put your rubbish in the bin."],
+    ["energy", "năng lượng", "Nature", "Solar energy is clean."],
+    ["protect", "bảo vệ", "Nature", "We must protect endangered animals."],
+    ["research", "nghiên cứu", "Education", "Scientists did research on the virus."],
+    ["qualification", "bằng cấp", "Education", "You need a qualification to teach."],
+    ["knowledge", "kiến thức", "Education", "He has a lot of knowledge about history."],
+    ["revise", "ôn tập", "Education", "I need to revise for my exam."],
+    ["certificate", "chứng chỉ", "Education", "She got a certificate in first aid."],
+    ["attend", "tham dự", "Education", "Over 100 students attended the talk."],
+    ["invention", "phát minh", "Science", "The phone is an amazing invention."],
+    ["device", "thiết bị", "Science", "This device measures temperature."],
+    ["experiment", "thí nghiệm", "Science", "We did an experiment in class."],
+    ["discover", "khám phá", "Science", "They discovered a new planet."],
+    ["advantage", "lợi thế, ưu điểm", "Opinion", "One advantage of cycling is that it's free."],
+    ["disadvantage", "bất lợi, nhược điểm", "Opinion", "A disadvantage is the noise."],
+    ["opinion", "ý kiến", "Opinion", "In my opinion, it's too expensive."],
+    ["suggestion", "lời gợi ý", "Opinion", "Thanks for your suggestion."],
+    ["although", "mặc dù", "Linking", "Although it was late, we kept working."],
+    ["however", "tuy nhiên", "Linking", "It's cheap. However, it's not very good."],
+    ["despite", "mặc dù (+ danh từ)", "Linking", "Despite the rain, we had fun."],
+    ["therefore", "vì vậy", "Linking", "It was closed; therefore, we left."],
+    ["unless", "trừ khi", "Linking", "You'll be late unless you hurry."],
+    ["benefit", "lợi ích", "Health", "Exercise has many benefits."],
+    ["injury", "chấn thương", "Health", "He missed the match because of an injury."],
+    ["diet", "chế độ ăn", "Health", "A healthy diet includes vegetables."],
+    ["recover", "hồi phục", "Health", "She recovered quickly from the flu."],
+    ["employee", "nhân viên", "Work", "The company has 50 employees."],
+    ["interview", "phỏng vấn", "Work", "I have a job interview tomorrow."],
+    ["responsible", "chịu trách nhiệm", "Work", "Who is responsible for this project?"],
+    ["opportunity", "cơ hội", "Work", "It's a great opportunity to learn."],
+    ["audience", "khán giả", "Entertainment", "The audience loved the show."],
+    ["performance", "màn trình diễn", "Entertainment", "Her performance was brilliant."],
+    ["review", "bài đánh giá", "Entertainment", "The film got good reviews."],
+    ["subscribe", "đăng ký theo dõi", "Media", "Subscribe to our channel!"],
+    ["headline", "tiêu đề báo", "Media", "Did you see today's headlines?"],
+    ["overpriced", "đắt quá mức", "Shopping", "The café is overpriced."],
+    ["refund", "hoàn tiền", "Shopping", "Can I get a refund?"],
+    ["bargain", "món hời", "Shopping", "This jacket was a bargain."]
+  ],
+
+  tests: [
+    {
+      id: "pet-rd-1", title: "PET Reading: Đề 1", paper: "Reading", skill: "reading", min: 45,
+      parts: [
+        { title: "Part 1", type: "mcq", instr: "Đọc từng văn bản ngắn. Chọn câu đúng A, B hoặc C.",
+          qs: [
+            { q: "GYM MEMBERS\nPlease wipe down equipment after use. Towels available at reception for a small charge.", o: ["You can get a free towel at reception.", "Members should clean the machines after using them.", "Reception staff will clean the equipment for you."], a: 1, ex: "wipe down equipment after use = lau máy sau khi dùng." },
+            { q: "Jess, Mum says you can borrow her car on Saturday as long as you fill it up with petrol before you bring it back. Dad", o: ["Jess's mum needs the car on Saturday.", "Jess has to return the car before Saturday.", "Jess must put petrol in the car before returning it."], a: 2, ex: "as long as = với điều kiện." },
+            { q: "Hi all, the book club meeting has been moved from Thursday to Friday because the room is being used for an exam. Same time, same place. Please let me know if you can't make it. Anna", o: ["Anna wants people to tell her if they can't come.", "The meeting will be in a different room.", "The meeting time has changed."], a: 0, ex: "Chỉ đổi ngày; giờ và địa điểm giữ nguyên." },
+            { q: "Keep refrigerated after opening and consume within three days. Not suitable for freezing.", o: ["You can freeze this product after opening it.", "It must be kept in the fridge before it is opened.", "Once open, it should be eaten within three days."], a: 2, ex: "consume within three days = dùng trong 3 ngày." },
+            { q: "LOST: grey laptop bag, left in Room 12 on Tuesday afternoon. Contains important project notes. Reward offered. Contact Ryan, Year 11.", o: ["Ryan found a bag in Room 12.", "Ryan will give something to the person who finds his bag.", "Ryan's laptop was stolen from Room 12."], a: 1, ex: "Reward offered = có hậu tạ." }
+          ] },
+        { title: "Part 2", type: "match", instr: "Năm người dưới đây muốn tham gia khóa học kỳ nghỉ. Đọc 8 mô tả khóa học (A đến H) và chọn khóa phù hợp nhất cho mỗi người.",
+          text: "A  Coastal Camera Weekends\nSpend Saturday and Sunday learning to take great landscape photos on our beautiful coastline. Hotel rooms with sea views included. All levels welcome.\n\nB  City Lights Photography\nA five-day course in the city centre for experienced photographers. Learn the secrets of night photography. Accommodation is not included.\n\nC  Wild Week\nA seven-day adventure for families with children aged 8–14. Kayaking, climbing and camping, with tents and all meals provided.\n\nD  Teen Climbing Camp\nOne week of climbing for teenagers aged 13–17 only. Stay in a comfortable mountain hostel.\n\nE  World Kitchen\nLearn to cook dishes from Italy, Thailand and Mexico. Maximum six students per class. No experience needed.\n\nF  Chef Masterclass\nFor professional chefs who want to improve their French cooking techniques. Groups of up to 20.\n\nG  Farm Volunteer Programme\nHelp look after horses, sheep and goats on a working farm and receive a certificate in animal care. Simple accommodation with no Wi-Fi.\n\nH  Band Nights\nJoin other musicians every Tuesday and Thursday evening at our studio in the town centre, and play in a concert at the end of the course.",
+          options: [["A","Coastal Camera Weekends"],["B","City Lights Photography"],["C","Wild Week"],["D","Teen Climbing Camp"],["E","World Kitchen"],["F","Chef Masterclass"],["G","Farm Volunteer Programme"],["H","Band Nights"]],
+          qs: [
+            { q: "Maria wants to improve her photography. She can only go at weekends, and she'd like to stay somewhere near the sea.", a: "A", ex: "Cuối tuần + gần biển → A. B kéo dài 5 ngày, ở thành phố." },
+            { q: "Tom and his 10-year-old son want to try an adventure activity together. They want a week-long course with accommodation included.", a: "C", ex: "Gia đình, trẻ 8 đến 14 tuổi, 7 ngày, có lều và ăn uống → C. D chỉ cho thiếu niên 13 đến 17." },
+            { q: "Kenji is a beginner who wants to learn to cook dishes from different countries. He prefers small classes.", a: "E", ex: "Không cần kinh nghiệm, tối đa 6 người → E. F dành cho đầu bếp chuyên nghiệp." },
+            { q: "Lucy loves animals and wants to learn something useful for a future job. She doesn't mind living without modern comforts.", a: "G", ex: "Chứng chỉ chăm sóc động vật, chỗ ở đơn giản → G." },
+            { q: "David plays the guitar and wants to perform with other musicians. He needs an evening course in town so he can keep working during the day.", a: "H", ex: "Buổi tối, trung tâm thị trấn, có biểu diễn → H." }
+          ] },
+        { title: "Part 3", type: "mcq", instr: "Đọc bài viết và chọn câu trả lời đúng.",
+          text: "When fifteen-year-old Priya Shah noticed that her grandmother often forgot to drink enough water, she decided to do something about it. 'Grandma would say she wasn't thirsty, but then she'd get headaches,' Priya explains. 'The doctor told us that older people often don't feel thirsty even when their bodies need water.'\n\nPriya, who has always enjoyed science, spent the summer holidays designing a smart cup. It has a small light that flashes when the person hasn't had a drink for two hours, and it sends a message to a family member's phone. 'My first version was a disaster,' she laughs. 'The light kept flashing even when the cup was full, and Grandma got so annoyed that she hid it in a cupboard!'\n\nAfter several months of improving the design with help from her science teacher, Priya entered the cup in a national young inventors' competition. To her surprise, she won first prize, which included money to develop her idea further. Several companies have since contacted her, but Priya is in no hurry. 'I want to finish school first,' she says. 'And I want to make sure the cup really works for lots of different people, not just my grandmother.'\n\nHer grandmother is now one of the cup's biggest fans. 'She shows it to all her friends,' says Priya. 'Some of them have asked if they can have one too.'",
+          qs: [
+            { q: "Why did Priya decide to make the cup?", o: ["Her grandmother asked her for help.", "She wanted to win a competition.", "Her grandmother wasn't drinking enough water.", "A doctor suggested the idea."], a: 2 },
+            { q: "What does Priya say about the first version of the cup?", o: ["It didn't work properly.", "It was too expensive to make.", "Her grandmother loved it.", "It broke very easily."], a: 0 },
+            { q: "Who helped Priya improve her design?", o: ["her grandmother", "a company", "a doctor", "her teacher"], a: 3 },
+            { q: "How does Priya feel about the companies that have contacted her?", o: ["She wants to start working with them immediately.", "She isn't ready to make a decision yet.", "She's disappointed that they haven't offered money.", "She's worried they will copy her idea."], a: 1 },
+            { q: "What would be the best title for the article?", o: ["Science teacher wins national prize", "How to choose the right cup", "Teen's invention helps grandmother stay healthy", "Why older people don't use phones"], a: 2 }
+          ] },
+        { title: "Part 4", type: "match", instr: "Năm câu đã bị lược khỏi bài. Chọn câu đúng (A đến H) cho mỗi chỗ trống. Có 3 câu thừa.",
+          text: "LEARNING TO PLAY THE DRUMS\n\nI've always loved music, but I never thought I'd be able to play an instrument. When I was thirteen, my uncle gave me his old drum kit for my birthday. (1) ______ My parents weren't very happy about the noise, though!\n\nAt first, I tried to teach myself by watching videos online. (2) ______ So I decided to have lessons with a teacher called Max, who plays in a rock band.\n\nMax was very patient with me. (3) ______ He said that a good drummer needs to keep perfect time, and that this is more important than playing fast.\n\nAfter a year of lessons, Max invited me to play with his band at a small concert. (4) ______ But as soon as we started playing, I forgot about the audience and just enjoyed myself.\n\nNow I play in a band with some friends from school. (5) ______ We're hoping to record our first song next month.",
+          options: [["A","I was so nervous that my hands were shaking before we went on stage."],["B","It was a bit old, but I was really excited and played it every day."],["C","We practise every Saturday in my friend's garage."],["D","However, I picked up some bad habits and didn't improve very much."],["E","For the first few weeks, he made me practise slowly with a metronome."],["F","My uncle was a famous drummer in the 1980s."],["G","The tickets for the concert sold out very quickly."],["H","I decided to sell the drums and buy a guitar instead."]],
+          qs: [
+            { q: "(1)", a: "B", ex: "It = the drum kit; dẫn tới 'the noise'." },
+            { q: "(2)", a: "D", ex: "However... didn't improve → So I decided to have lessons." },
+            { q: "(3)", a: "E", ex: "practise slowly → keep perfect time is more important than playing fast." },
+            { q: "(4)", a: "A", ex: "nervous → But as soon as we started playing, I forgot about the audience." },
+            { q: "(5)", a: "C", ex: "a band with friends → practise every Saturday." }
+          ] },
+        { title: "Part 5", type: "mcq", instr: "Đọc bài và chọn từ đúng (A, B, C hoặc D) cho mỗi chỗ trống.",
+          text: "CYCLING TO SCHOOL\nIn many cities, more and more students are (1) ______ to cycle to school. Cycling is good for your health, and it also (2) ______ reduce traffic and pollution. Some schools have (3) ______ up special areas where students can leave their bikes safely. However, not everyone is (4) ______ on the idea. Some parents worry that the roads are too busy, and they would (5) ______ drive their children to school. To (6) ______ with this problem, some towns have built safe cycle paths away from cars.",
+          qs: [
+            { q: "(1)", o: ["selecting", "choosing", "picking", "voting"], a: 1, ex: "choose to do sth." },
+            { q: "(2)", o: ["helps", "makes", "lets", "gets"], a: 0, ex: "help (to) do sth." },
+            { q: "(3)", o: ["put", "made", "set", "got"], a: 2, ex: "set up = thiết lập, dựng lên." },
+            { q: "(4)", o: ["interested", "keen", "pleased", "fond"], a: 1, ex: "keen on. (interested in, fond of)" },
+            { q: "(5)", o: ["prefer", "better", "like", "rather"], a: 3, ex: "would rather + V." },
+            { q: "(6)", o: ["solve", "face", "deal", "manage"], a: 2, ex: "deal with = giải quyết." }
+          ] },
+        { title: "Part 6", type: "gap", instr: "Đọc bài. Điền 1 từ vào mỗi chỗ trống.",
+          text: "MY FAVOURITE PLACE\nMy favourite place in the world is my grandparents' farm. I've been going there (1) ______ I was a baby. It's in the countryside, far (2) ______ the nearest town. There's no internet, (3) ______ I spend all my time outside. My grandfather has taught me how (4) ______ ride a horse, and my grandmother makes (5) ______ most delicious apple pie I've ever tasted. I hope I (6) ______ be able to visit them for many more years.",
+          qs: [
+            { q: "(1)", a: ["since"] },
+            { q: "(2)", a: ["from"] },
+            { q: "(3)", a: ["so"] },
+            { q: "(4)", a: ["to"] },
+            { q: "(5)", a: ["the"] },
+            { q: "(6)", a: ["will", "'ll"] }
+          ] }
+      ]
+    },
+    {
+      id: "pet-wr-1", title: "PET Writing: Đề 1", paper: "Writing", skill: "writing", min: 45,
+      parts: [
+        { title: "Part 1", type: "writing", rubric: "cambridge", min: 100,
+          instr: "Đọc email của thầy Hill và các ghi chú của bạn. Viết email trả lời khoảng 100 từ, dùng đủ các ghi chú.",
+          prompt: "From: Mr Hill\nSubject: End-of-year class trip\n\nHi everyone,\nWe're planning our end-of-year class trip. Would you prefer to go to the beach or to a theme park? [Tell Mr Hill]\nHow do you think we should travel there? [Explain]\nAlso, what activity would you like to do on the day? [Suggest]\nPlease let me know what students should bring. [Give details]\nThanks,\nMr Hill",
+          points: [ { label: "Chọn biển hoặc công viên giải trí", kw: ["beach", "theme park"] }, { label: "Giải thích phương tiện", kw: ["bus", "coach", "train", "because", "cheaper", "faster"] }, { label: "Gợi ý hoạt động", kw: ["could", "suggest", "how about", "why don't", "let's", "would like"] }, { label: "Nói cần mang gì", kw: ["bring", "take", "need"] }, { label: "Mở đầu và kết thư phù hợp", kw: ["dear", "hi", "hello", "best wishes", "regards", "thanks"] } ],
+          sample: "Dear Mr Hill,\nThanks for your email. I think the beach would be better than a theme park because it's cheaper and we can all relax together.\nI think we should go by coach. It's more comfortable than the train, and it can take us right to the beach.\nOn the day, how about organising a volleyball competition? Most of our class love sport, so it would be really fun.\nStudents should bring sun cream, a hat, a towel and plenty of water, because it will be very hot.\nBest wishes,\nMinh" },
+        { title: "Part 2", type: "writing", rubric: "cambridge", min: 100,
+          instr: "Chọn MỘT trong hai đề. Viết khoảng 100 từ.",
+          prompt: "Question 2 (Article)\nArticles wanted! What's your favourite way to relax?\nWhat do you do, and why does it help you relax? Is it better to relax alone or with other people?\nWrite an article answering these questions.\n\nHOẶC\n\nQuestion 3 (Story)\nYour story must begin with this sentence:\nWhen Jake opened the door, he couldn't believe his eyes.",
+          points: [ { label: "Trả lời đúng yêu cầu của đề đã chọn", kw: ["relax", "jake", "door"] }, { label: "Có bố cục rõ (mở, thân, kết)", kw: ["first", "then", "finally", "in the end", "in conclusion", "suddenly"] }, { label: "Dùng từ nối đa dạng", kw: ["although", "however", "because", "so", "while", "when"] }, { label: "Dùng cấu trúc ngữ pháp đa dạng", kw: ["had", "would", "if", "which", "who", "was"] } ],
+          sample: "When Jake opened the door, he couldn't believe his eyes. His living room was full of balloons, and all his friends were standing there shouting 'Happy birthday!'\nJake had thought everyone had forgotten. That morning nobody had said anything, not even his parents. He had felt quite sad all day.\nHis sister had organised everything while he was at football practice. There was a huge chocolate cake and a pile of presents on the table.\nThey played games and danced until midnight. Although he was tired, Jake decided it was the best birthday he had ever had." }
+      ]
+    },
+    {
+      id: "pet-ls-1", title: "PET Listening: Đề 1", paper: "Listening", skill: "listening", min: 30,
+      parts: [
+        { title: "Part 1", type: "mcq", instr: "Nghe từng đoạn ngắn và chọn câu trả lời đúng.",
+          qs: [
+            { q: "Where did the woman leave her umbrella?", o: ["at the bus stop", "in the bookshop", "in the bank"], a: 1,
+              audio: [["W","I can't find my umbrella. I definitely had it at the bus stop."],["M","Did you take it into the bank with you?"],["W","No, I didn't. Oh, I remember! I put it down when I was paying in the bookshop."]] },
+            { q: "What will the boy have for lunch?", o: ["soup", "a burger", "pasta"], a: 0,
+              audio: [["B","I really fancy a burger."],["W","Sorry, the burgers are sold out. There's soup or pasta."],["B","I had pasta yesterday, so I'll have the soup, please."]] },
+            { q: "What time will the train to Oxford leave?", o: ["10.15", "10.35", "10.20"], a: 1,
+              audio: [["W","Attention please. The ten fifteen train to Oxford has been delayed by twenty minutes and will now depart at ten thirty-five from platform four."]] },
+            { q: "Which sport does the girl do now?", o: ["gymnastics", "tennis", "volleyball"], a: 2,
+              audio: [["G","I used to do gymnastics when I was younger, then I tried tennis for a while, but now I'm really into volleyball. I train twice a week."]] },
+            { q: "What will the man buy for his sister?", o: ["a book", "a plant", "a necklace"], a: 1,
+              audio: [["M","I need a present for my sister. She's got plenty of books, and she never wears jewellery."],["W","What about a plant?"],["M","Perfect. She loves her garden."]] }
+          ] },
+        { title: "Part 2", type: "mcq", instr: "Nghe các đoạn hội thoại và chọn câu trả lời đúng.",
+          qs: [
+            { q: "You hear two friends talking about a new café. What does the girl think?", o: ["The food is good value.", "It's too expensive.", "The service is slow."], a: 1,
+              audio: [["B","The new café is great, isn't it?"],["G","The cakes are lovely, but I think it's a bit overpriced for what you get."]] },
+            { q: "You hear two students talking about a test. How does the boy feel?", o: ["disappointed", "confused", "relieved"], a: 2,
+              audio: [["G","How did the test go?"],["B","Better than I expected, actually. I thought the last part would be really hard, but I knew most of the answers. What a relief!"]] },
+            { q: "You hear a woman telling a friend about a holiday. What was the problem?", o: ["the journey home", "the weather", "the hotel"], a: 0,
+              audio: [["M","How was Spain?"],["W","Lovely weather and a great hotel, but our flight home was delayed for six hours!"]] },
+            { q: "You hear two friends discussing a TV series. They agree that", o: ["the acting was poor.", "the ending was disappointing.", "it was too long."], a: 1,
+              audio: [["B","The acting was brilliant."],["G","True, but the ending was disappointing."],["B","Yeah, I expected more from the last episode."]] }
+          ] },
+        { title: "Part 3", type: "gap", instr: "Nghe thông báo về lễ hội âm nhạc. Điền 1 từ hoặc 1 số vào mỗi chỗ trống.",
+          audio: [["W","Hello and welcome. This summer, the Riverside Youth Music Festival returns for its tenth year. It runs from Friday the third to Sunday the fifth of August in Riverside Park. This year there will be more than forty bands, and all the musicians are under the age of twenty-one. As well as concerts, there will be free workshops where you can learn to play the drums. They're very popular, so book early. Tickets cost twenty-five pounds for the whole weekend, and children under twelve go free. If you're thinking of coming by car, please note that parking is limited, so we recommend taking the train. The station is only a ten-minute walk from the park. For more information, visit our website."]],
+          qs: [
+            { q: "This is the festival's ______ year.", a: ["tenth", "10th"] },
+            { q: "Number of bands: more than ______", a: ["40", "forty"] },
+            { q: "In the free workshops you can learn to play the ______.", a: ["drums"] },
+            { q: "Weekend ticket: £ ______", a: ["25", "twenty-five", "twenty five"] },
+            { q: "Recommended way to travel: by ______", a: ["train"] },
+            { q: "The station is a ______-minute walk from the park.", a: ["10", "ten"] }
+          ] },
+        { title: "Part 4", type: "mcq", instr: "Nghe cuộc phỏng vấn với đầu bếp trẻ Jack Lewis. Chọn câu trả lời đúng.",
+          audio: [["W","Today I'm talking to Jack Lewis, who at nineteen has just opened his own restaurant. Jack, when did you first get interested in cooking?"],["M","When I was about twelve. My parents both worked late, so I started making dinner for my younger brothers. I wasn't very good at first!"],["W","Did you go to cooking school?"],["M","I went for a year, but I found I learned much more by working in real kitchens, so I left and got a job in a hotel restaurant."],["W","What was the hardest thing about that job?"],["M","The hours. I often worked until midnight, and I hardly saw my friends. But the head chef taught me so much."],["W","And now you have your own restaurant. What kind of food do you serve?"],["M","Simple, fresh food made with vegetables from local farms. I change the menu every week, depending on what's available."],["W","What advice would you give young people who want to become chefs?"],["M","Be prepared to work hard, and don't be afraid of making mistakes. That's how you learn."]],
+          qs: [
+            { q: "Jack started cooking because", o: ["he wanted to become a chef.", "he had to cook for his family.", "his parents taught him."], a: 1 },
+            { q: "Why did Jack leave cooking school?", o: ["He preferred learning in real kitchens.", "It was too expensive.", "He failed his exams."], a: 0 },
+            { q: "What did Jack find hardest about the hotel job?", o: ["working with the head chef", "the low pay", "the long hours"], a: 2 },
+            { q: "The menu in Jack's restaurant", o: ["is the same all year.", "changes every week.", "only has meat dishes."], a: 1 },
+            { q: "Jack advises young people who want to be chefs to", o: ["go to cooking school first.", "not worry about making mistakes.", "work in a hotel."], a: 1 }
+          ] }
+      ]
+    }
+  ]
+});
+
+</script>
+<script>
+/* Luyện thi Cambridge: Flyers, KET, PET. App tĩnh, chạy offline, không cần server.
+   Dữ liệu lưu trong trình duyệt (localStorage). Nội dung lấy từ window.PACKS và các gói người dùng nhập. */
+{
+const APP_VERSION = "1.0.0";
+const FORMAT_CHECKED = "12/2026";
+const LEVELS = {
+  movers: { name: "Movers", full: "A1 Movers", cefr: "A1 (YLE)", age: "8 đến 11 tuổi", color: "var(--movers)" },
+  flyers: { name: "Flyers", full: "A2 Flyers", cefr: "A2 (YLE)", age: "9 đến 12 tuổi", color: "var(--flyers)" },
+  ket: { name: "KET", full: "A2 Key", cefr: "A2", age: "từ 11 tuổi", color: "var(--ket)" },
+  pet: { name: "PET", full: "B1 Preliminary", cefr: "B1", age: "từ 12 tuổi", color: "var(--pet)" }
+};
+
+/* ---------- lưu trữ ---------- */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("lt_" + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("lt_" + k, JSON.stringify(v)); } catch {} }
+};
+const S = {
+  level: store.get("level", "ket"),
+  xp: store.get("xp", 0),
+  streak: store.get("streak", { n: 0, last: "" }),
+  history: store.get("history", []),
+  words: store.get("words", {}),
+  packs: store.get("packs", []),
+  known: store.get("known", {})
+};
+const save = k => store.set(k, S[k]);
+
+/* ---------- tiện ích ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = (a, n) => shuffle(a).slice(0, n);
+const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const fmtDate = t => new Date(t).toLocaleString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+const L = "ABCDEFGH";
+const norm = s => String(s ?? "").toLowerCase().replace(/[’‘`]/g, "'").replace(/:/g, ".").replace(/[^a-z0-9'. -]/g, " ").replace(/\s+/g, " ").trim().replace(/\.$/, "").replace(/^(a|an|the) (?=\S)/, "");
+const words = s => (String(s).trim().match(/[A-Za-zÀ-ỹ0-9']+/g) || []).length;
+function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), 2600); }
+
+function addXP(n) {
+  S.xp += n; save("xp");
+  const d = today();
+  if (S.streak.last !== d) {
+    const y = new Date(); y.setDate(y.getDate() - 1);
+    const yd = y.getFullYear() + "-" + String(y.getMonth() + 1).padStart(2, "0") + "-" + String(y.getDate()).padStart(2, "0");
+    S.streak = { n: S.streak.last === yd ? S.streak.n + 1 : 1, last: d }; save("streak");
+  }
+}
+function markWord(w, ok) {
+  const k = S.level + ":" + w; const r = S.words[k] || { ok: 0, bad: 0 };
+  ok ? r.ok++ : r.bad++; r.t = Date.now(); S.words[k] = r; save("words");
+}
+
+/* ---------- gói nội dung ---------- */
+function allPacks() {
+  const map = new Map();
+  for (const p of (window.PACKS || [])) map.set(p.id, { ...p, builtin: true });
+  for (const p of S.packs) {
+    const old = map.get(p.id);
+    if (!old || String(p.version) >= String(old.version)) map.set(p.id, { ...p, builtin: false });
+  }
+  return [...map.values()];
+}
+function content(level = S.level) {
+  const ps = allPacks().filter(p => p.level === level);
+  const c = { format: null, grammar: [], tips: [], quiz: [], vocab: [], tests: [] };
+  const seen = new Set();
+  for (const p of ps) {
+    if (p.format) c.format = p.format;
+    c.grammar.push(...(p.grammar || [])); c.tips.push(...(p.tips || [])); c.quiz.push(...(p.quiz || []));
+    for (const v of (p.vocab || [])) { const w = Array.isArray(v) ? v : [v.w, v.vi, v.t, v.ex]; if (!seen.has(w[0])) { seen.add(w[0]); c.vocab.push(w); } }
+    for (const t of (p.tests || [])) c.tests.push({ ...t, pack: p.id });
+  }
+  return c;
+}
+
+/* ---------- đọc bằng giọng máy (Listening) ---------- */
+const TTS = {
+  ok: "speechSynthesis" in window,
+  rate: store.get("rate", 0.9),
+  voices() { return this.ok ? speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)) : []; },
+  voiceFor(sp) {
+    const vs = this.voices(); if (!vs.length) return null;
+    const gb = vs.filter(v => /GB|UK/i.test(v.lang + v.name)); const pool = gb.length ? gb : vs;
+    const male = /^(M|B)$/.test(sp);
+    const byName = pool.find(v => male ? /male|daniel|george|arthur|ryan|guy|david|mark|james|oliver/i.test(v.name) && !/female/i.test(v.name) : /female|serena|kate|libby|sonia|susan|hazel|martha|emma|amy|samantha|zira/i.test(v.name));
+    return byName || pool[male ? Math.min(1, pool.length - 1) : 0];
+  },
+  play(lines, onend) {
+    if (!this.ok) { toast("Trình duyệt này không hỗ trợ đọc tiếng Anh. Hãy mở bằng Chrome, Edge hoặc Safari."); return; }
+    speechSynthesis.cancel();
+    lines.forEach(([sp, text], i) => {
+      const u = new SpeechSynthesisUtterance(text);
+      const v = this.voiceFor(sp); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "en-GB";
+      u.rate = this.rate; u.pitch = sp === "G" || sp === "B" ? 1.35 : sp === "M" ? 0.9 : 1.05;
+      if (i === lines.length - 1 && onend) u.onend = onend;
+      speechSynthesis.speak(u);
+    });
+  },
+  say(w) { this.play([["W", w]]); },
+  stop() { if (this.ok) speechSynthesis.cancel(); }
+};
+if (TTS.ok) speechSynthesis.onvoiceschanged = () => {};
+
+/* ---------- thang điểm ---------- */
+const SCALE = {
+  ket: { anchors: [[0, 82], [45, 100], [67, 120], [77, 133], [87, 140], [100, 150]],
+    grade: s => s >= 140 ? "Grade A (B1)" : s >= 133 ? "Grade B (A2)" : s >= 120 ? "Grade C (A2)" : s >= 100 ? "Chứng nhận A1" : "Chưa đạt A1" },
+  pet: { anchors: [[0, 102], [47, 120], [72, 140], [84, 153], [91, 160], [100, 170]],
+    grade: s => s >= 160 ? "Grade A (B2)" : s >= 153 ? "Grade B (B1)" : s >= 140 ? "Grade C (B1)" : s >= 120 ? "Chứng nhận A2" : "Chưa đạt A2" }
+};
+function toScale(level, pct) {
+  const sc = SCALE[level]; if (!sc) return null;
+  const a = sc.anchors; for (let i = 1; i < a.length; i++) if (pct <= a[i][0]) {
+    const [x0, y0] = a[i - 1], [x1, y1] = a[i]; return Math.round(y0 + (y1 - y0) * (pct - x0) / (x1 - x0));
+  }
+  return a[a.length - 1][1];
+}
+const shields = pct => pct >= 90 ? 5 : pct >= 75 ? 4 : pct >= 55 ? 3 : pct >= 35 ? 2 : 1;
+const shieldSvg = on => `<svg class="shield" viewBox="0 0 26 30" aria-hidden="true"><path d="M13 1 25 5v9c0 8-6 13-12 15C7 27 1 22 1 14V5z" fill="${on ? "var(--sun)" : "var(--line)"}" stroke="${on ? "#c98a00" : "none"}"/></svg>`;
+function levelResult(level, pct) {
+  if (level === "flyers" || level === "movers") { const n = shields(pct); return { label: n + "/5 khiên", html: `<div class="shields" title="${n} khiên">${[1, 2, 3, 4, 5].map(i => shieldSvg(i <= n)).join("")}</div>` }; }
+  const s = toScale(level, pct); return { label: s + " điểm, " + SCALE[level].grade(s), html: `<b style="font-size:28px">${s}</b> <span class="mute">/ ${level === "ket" ? 150 : 170}</span><div>${SCALE[level].grade(s)}</div>` };
+}
+
+/* ---------- router ---------- */
+const VIEWS = { home: viewHome, learn: viewLearn, tests: viewTests, games: viewGames, report: viewReport, update: viewUpdate };
+let current = null, cleanup = null;
+function route() {
+  const h = location.hash.slice(1) || "home";
+  const v = VIEWS[h] ? h : "home";
+  if (cleanup) { cleanup(); cleanup = null; }
+  TTS.stop();
+  if (RUN && v !== "tests") RUN = null;
+  if (GAME && v !== "games") { clearInterval(GAME.timer); GAME = null; }
+  current = v;
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + v));
+  document.documentElement.style.setProperty("--lv", LEVELS[S.level].color);
+  document.querySelectorAll(".lvpick button").forEach(b => b.classList.toggle("on", b.dataset.lv === S.level));
+  VIEWS[v]();
+  window.scrollTo(0, 0);
+}
+function setLevel(lv) { S.level = lv; save("level"); RUN = null; route(); }
+const main = () => $("#main");
+
+/* ---------- Trang chủ ---------- */
+function viewHome() {
+  const c = content(); const lv = LEVELS[S.level];
+  const hist = S.history.filter(h => h.level === S.level);
+  const avg = hist.length ? Math.round(hist.reduce((a, h) => a + h.pct, 0) / hist.length) : null;
+  const mastered = Object.entries(S.words).filter(([k, r]) => k.startsWith(S.level + ":") && r.ok >= 2 && r.ok > r.bad).length;
+  const deco = { movers: `<svg width="140" height="140" viewBox="0 0 100 100"><circle cx="30" cy="75" r="14" fill="#fff"/><circle cx="75" cy="75" r="14" fill="#fff"/><path d="M30 75 50 40h20l5 35M45 40h-10" stroke="#fff" stroke-width="8" fill="none"/></svg>`,
+    flyers: `<svg width="140" height="140" viewBox="0 0 100 100"><path d="M10 60 90 20 60 90 50 60z" fill="#fff"/></svg>`,
+    ket: `<svg width="140" height="140" viewBox="0 0 100 100"><circle cx="35" cy="50" r="22" fill="none" stroke="#fff" stroke-width="10"/><path d="M55 50h40M80 50v18M92 50v12" stroke="#fff" stroke-width="10"/></svg>`,
+    pet: `<svg width="140" height="140" viewBox="0 0 100 100"><path d="M50 10 95 30 50 50 5 30z" fill="#fff"/><path d="M25 40v25c15 12 35 12 50 0V40" fill="#fff"/></svg>` };
+  main().innerHTML = `
+  <section class="band"><div class="wrap">
+    <h1>Luyện thi Cambridge cho học sinh</h1>
+    <p>Chọn cấp độ, làm đề theo đúng định dạng thi, chơi game từ vựng và xem báo cáo điểm sau mỗi bài. App chạy ngay trên máy, không cần mạng.</p>
+    <div class="levels">${Object.entries(LEVELS).map(([k, l]) => `
+      <button class="lvcard ${k === S.level ? "sel" : ""}" data-lv="${k}" style="background:${l.color}">
+        ${deco[k]}
+        <span><b>${l.name}</b><br>${l.full}</span>
+        <span>Trình độ ${l.cefr}<br>${l.age}</span>
+      </button>`).join("")}</div>
+  </div></section>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><span class="mute small">Chuỗi ngày học</span><b>${S.streak.n}</b></div>
+      <div class="stat"><span class="mute small">Điểm kinh nghiệm (XP)</span><b>${S.xp}</b></div>
+      <div class="stat"><span class="mute small">Bài đã làm (${lv.name})</span><b>${hist.length}</b></div>
+      <div class="stat"><span class="mute small">Điểm trung bình</span><b>${avg == null ? "–" : avg + "%"}</b></div>
+      <div class="stat"><span class="mute small">Từ đã thuộc</span><b>${mastered}/${c.vocab.length}</b></div>
+    </div>
+    <h2>Hôm nay học gì?</h2>
+    <div class="grid">
+      <div class="card"><h3>Làm đề thi thử</h3><p class="mute">${c.tests.length} đề ${lv.name} theo đúng cấu trúc Cambridge, có giờ làm bài và chấm điểm tự động.</p><a class="btn" href="#tests">Vào phòng thi</a></div>
+      <div class="card"><h3>Chơi game từ vựng</h3><p class="mute">5 trò chơi với ${c.vocab.length} từ vựng ${lv.name}: lật thẻ, đánh vần, xếp chữ, đua 60 giây, giải cứu bóng bay.</p><a class="btn sun" href="#games">Chơi ngay</a></div>
+      <div class="card"><h3>Ôn kiến thức</h3><p class="mute">Cấu trúc đề, ${c.grammar.length} chủ điểm ngữ pháp, mẹo làm bài và lộ trình 8 tuần.</p><a class="btn alt" href="#learn">Xem kiến thức</a></div>
+      <div class="card"><h3>Báo cáo kết quả</h3><p class="mute">Điểm từng kỹ năng, quy đổi thang điểm Cambridge, biểu đồ tiến bộ và các từ cần ôn.</p><a class="btn alt" href="#report">Xem báo cáo</a></div>
+    </div>
+  </div>`;
+  main().querySelectorAll(".lvcard").forEach(b => b.onclick = () => setLevel(b.dataset.lv));
+}
+
+/* ---------- Kiến thức ---------- */
+let learnTab = "format", vocabTopic = "", vocabQ = "";
+function viewLearn() {
+  const c = content(); const lv = LEVELS[S.level];
+  const tabs = [["format", "Cấu trúc đề"], ["grammar", "Ngữ pháp"], ["vocab", "Từ vựng"], ["tips", "Mẹo làm bài"], ["plan", "Lộ trình 8 tuần"]];
+  let body = "";
+  if (learnTab === "format" && c.format) {
+    const f = c.format;
+    body = `<p><b>${esc(f.name)}</b> · Trình độ ${esc(f.cefr)} · ${esc(f.age)}</p>
+    <div class="grid">${f.papers.map(p => `<div class="card"><h3>${esc(p.name)}</h3><p class="mute">${esc(p.time)} · ${esc(p.detail)}</p><ol>${p.parts.map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>`).join("")}</div>
+    <div class="card" style="margin-top:14px"><h3>Cách tính điểm</h3><p>${esc(f.scoring)}</p><p class="small mute">Định dạng đề đã đối chiếu với trang chính thức cambridgeenglish.org, tháng ${FORMAT_CHECKED}.</p></div>`;
+  } else if (learnTab === "grammar") {
+    body = `<div class="grid">${c.grammar.map(g => `<div class="card"><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p><ul>${g.ex.map(e => `<li><i>${esc(e)}</i></li>`).join("")}</ul></div>`).join("")}</div>
+    <p style="margin-top:16px"><button class="btn" id="qz">Làm 10 câu ngữ pháp ngẫu nhiên</button></p>`;
+  } else if (learnTab === "vocab") {
+    const topics = [...new Set(c.vocab.map(v => v[2]))];
+    const list = c.vocab.filter(v => (!vocabTopic || v[2] === vocabTopic) && (!vocabQ || (v[0] + " " + v[1]).toLowerCase().includes(vocabQ.toLowerCase())));
+    body = `<div class="row"><input type="search" id="vq" placeholder="Tìm từ (Anh hoặc Việt)" value="${esc(vocabQ)}" style="max-width:320px"><span class="mute small">${list.length} từ</span></div>
+    <div class="chips"><button data-t="" class="${!vocabTopic ? "on" : ""}">Tất cả</button>${topics.map(t => `<button data-t="${esc(t)}" class="${vocabTopic === t ? "on" : ""}">${esc(t)}</button>`).join("")}</div>
+    <div class="vocab">${list.map(v => { const k = S.level + ":" + v[0]; return `<div class="vc"><div class="row" style="justify-content:space-between"><b>${esc(v[0])}</b><span class="row"><button class="btn sm alt" data-say="${esc(v[0])}" aria-label="Nghe phát âm ${esc(v[0])}">Nghe</button><button class="btn sm ${S.known[k] ? "" : "alt"}" data-known="${esc(v[0])}">${S.known[k] ? "Đã thuộc" : "Đánh dấu thuộc"}</button></span></div><div>${esc(v[1])}</div><div class="mute small"><i>${esc(v[3] || "")}</i></div></div>`; }).join("")}</div>`;
+  } else if (learnTab === "tips") {
+    body = `<div class="grid">${c.tips.map((t, i) => `<div class="card"><span class="qn">${i + 1}</span>${esc(t)}</div>`).join("")}</div>`;
+  } else if (learnTab === "plan") {
+    const plan = [["Tuần 1", "Làm 1 đề thử để biết điểm xuất phát. Đọc kỹ cấu trúc đề. Học 10 từ mỗi ngày."],
+      ["Tuần 2", "Ôn ngữ pháp nền tảng (các thì, so sánh). Luyện Reading Part 1 và Part 2. Chơi game Lật thẻ mỗi ngày."],
+      ["Tuần 3", "Luyện Listening: nghe 2 lần, ghi chú từ khóa. Chơi game Đánh vần để quen chính tả."],
+      ["Tuần 4", "Luyện Writing: viết 2 bài mỗi tuần, tự chấm theo tiêu chí, so với bài mẫu."],
+      ["Tuần 5", "Làm đề đầy đủ có bấm giờ. Xem báo cáo, chọn phần yếu nhất để luyện thêm."],
+      ["Tuần 6", "Ôn lại các từ sai trong báo cáo. Luyện open cloze (điền 1 từ): giới từ, mạo từ, trợ động từ."],
+      ["Tuần 7", "Thi thử lần 2 với điều kiện như thi thật. Luyện nói: tự giới thiệu, tả tranh, nêu ý kiến."],
+      ["Tuần 8", "Ôn nhẹ, xem lại mẹo làm bài, ngủ đủ. Làm lại các câu từng sai."]];
+    body = `<p class="mute">Lộ trình tham khảo, kết hợp các cách học phổ biến ở trung tâm: học theo chủ đề, luyện kỹ năng riêng, thi thử có bấm giờ và ôn lại lỗi sai.</p>
+    <div class="bars">${plan.map(([w, d], i) => `<div class="card" style="margin:8px 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center"><span class="qn" style="height:44px;min-width:70px">${w}</span><span>${d}</span></div>`).join("")}</div>`;
+  }
+  main().innerHTML = `<div class="wrap"><h1>Kiến thức ${lv.name}</h1><div class="tabs">${tabs.map(([k, n]) => `<button data-tab="${k}" class="${learnTab === k ? "on" : ""}">${n}</button>`).join("")}</div>${body}</div>`;
+  main().querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { learnTab = b.dataset.tab; viewLearn(); });
+  main().querySelectorAll("[data-t]").forEach(b => b.onclick = () => { vocabTopic = b.dataset.t; viewLearn(); });
+  main().querySelectorAll("[data-say]").forEach(b => b.onclick = () => TTS.say(b.dataset.say));
+  main().querySelectorAll("[data-known]").forEach(b => b.onclick = () => { const k = S.level + ":" + b.dataset.known; S.known[k] = !S.known[k]; if (!S.known[k]) delete S.known[k]; save("known"); viewLearn(); });
+  const vq = $("#vq"); if (vq) { vq.oninput = () => { vocabQ = vq.value; const pos = vq.selectionStart; viewLearn(); const n = $("#vq"); n.focus(); n.setSelectionRange(pos, pos); }; }
+  const qz = $("#qz"); if (qz) qz.onclick = () => startTest(quickGrammar());
+}
+
+/* ---------- Đề thi ---------- */
+let RUN = null; // {test, ans:{}, start, part, plays:{}, done, result}
+function quickGrammar() {
+  const c = content();
+  return { id: "quick-grammar-" + S.level, title: "Luyện nhanh: 10 câu ngữ pháp", paper: "Ngữ pháp", skill: "grammar", min: 10, quick: true,
+    parts: [{ title: "Ngữ pháp", type: "mcq", instr: "Chọn đáp án đúng.", qs: pick(c.quiz, 10) }] };
+}
+function quickVocab() {
+  const c = content(); const vs = pick(c.vocab, 10);
+  return { id: "quick-vocab-" + S.level, title: "Luyện nhanh: 10 câu từ vựng", paper: "Từ vựng", skill: "vocab", min: 8, quick: true,
+    parts: [{ title: "Nghĩa của từ", type: "mcq", instr: "Chọn nghĩa tiếng Việt đúng của từ.", qs: vs.map(v => {
+      const o = shuffle([v[1], ...pick(c.vocab.filter(x => x[0] !== v[0] && x[1] !== v[1]), 3).map(x => x[1])]);
+      return { q: v[0], o, a: o.indexOf(v[1]), ex: v[3] || "", word: v[0] };
+    }) }] };
+}
+function viewTests() {
+  if (RUN) return RUN.done ? renderResult() : renderRun();
+  const c = content(); const lv = LEVELS[S.level];
+  const best = id => { const h = S.history.filter(x => x.testId === id); return h.length ? Math.max(...h.map(x => x.pct)) : null; };
+  main().innerHTML = `<div class="wrap"><h1>Phòng thi ${lv.name}</h1>
+    <p class="mute">Mỗi đề có giờ làm bài như thi thật. Phần Listening được đọc bằng giọng máy, mỗi đoạn nghe tối đa 2 lần. Nộp bài để xem điểm, đáp án và giải thích.</p>
+    <div class="grid">${c.tests.map(t => { const b = best(t.id); const n = t.parts.reduce((a, p) => a + (p.type === "writing" ? 1 : p.qs.length), 0); return `
+      <div class="card"><span class="pill">${esc(t.paper)}</span><h3 style="margin-top:8px">${esc(t.title)}</h3>
+      <p class="mute small">${t.parts.length} phần · ${n} câu · ${t.min} phút${b != null ? ` · Điểm cao nhất: <b>${b}%</b>` : ""}</p>
+      <button class="btn" data-start="${esc(t.id)}">Bắt đầu</button></div>`; }).join("")}
+      <div class="card"><span class="pill">Luyện nhanh</span><h3 style="margin-top:8px">10 câu ngữ pháp</h3><p class="mute small">Câu hỏi ngẫu nhiên, mỗi lần một khác.</p><button class="btn sun" id="qg">Bắt đầu</button></div>
+      <div class="card"><span class="pill">Luyện nhanh</span><h3 style="margin-top:8px">10 câu từ vựng</h3><p class="mute small">Chọn nghĩa đúng, tạo từ kho từ vựng ${lv.name}.</p><button class="btn sun" id="qv">Bắt đầu</button></div>
+    </div></div>`;
+  main().querySelectorAll("[data-start]").forEach(b => b.onclick = () => startTest(c.tests.find(t => t.id === b.dataset.start)));
+  $("#qg").onclick = () => startTest(quickGrammar());
+  $("#qv").onclick = () => startTest(quickVocab());
+}
+function startTest(t) {
+  if (!t) return;
+  RUN = { test: t, ans: {}, start: Date.now(), part: 0, plays: {}, done: false };
+  store.set("draft", RUN);
+  if (current !== "tests") location.hash = "tests"; else renderRun();
+}
+const draftSave = () => { if (RUN && !RUN.done) store.set("draft", RUN); };
+let tick = null;
+function renderRun() {
+  const t = RUN.test, p = t.parts[RUN.part], pi = RUN.part;
+  const hasText = !!p.text;
+  const audioBtn = (key, lines, label) => {
+    const used = RUN.plays[key] || 0;
+    return `<div class="audio"><button class="btn sm" data-play="${key}" ${used >= 2 ? "disabled" : ""}>${used >= 2 ? "Đã nghe 2 lần" : used ? "Nghe lần 2" : "Nghe"}</button><button class="btn sm alt" data-stop>Dừng</button><span class="small">${label || "Được nghe 2 lần"}</span></div>`;
+  };
+  const qHtml = (q, qi) => {
+    const k = pi + "-" + qi, v = RUN.ans[k];
+    let inner = "";
+    if (p.type === "mcq") inner = q.o.map((o, oi) => `<label class="opt"><input type="radio" name="q${k}" value="${oi}" ${v === oi ? "checked" : ""} data-k="${k}"><span><b>${L[oi]}</b> ${esc(o)}</span></label>`).join("");
+    else if (p.type === "match") inner = `<select data-k="${k}" aria-label="Câu ${qi + 1}"><option value="">Chọn...</option>${p.options.map(o => `<option value="${esc(o[0])}" ${v === o[0] ? "selected" : ""}>${esc(o[0])}. ${esc(o[1])}</option>`).join("")}</select>`;
+    else if (p.type === "gap") inner = `<input type="text" data-k="${k}" value="${esc(v || "")}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Câu ${qi + 1}">`;
+    return `<div class="q"><div class="qt"><span class="qn">${qi + 1}</span>${esc(q.q)}</div>${q.audio ? audioBtn(pi + "-" + qi, q.audio) : ""}${inner}</div>`;
+  };
+  let body;
+  if (p.type === "writing") {
+    const v = RUN.ans[pi + "-w"] || "";
+    body = `${p.pictures ? `<div class="pics">${p.pictures.map(x => `<div class="pic">${esc(x)}</div>`).join("")}</div>` : ""}
+      ${p.prompt ? `<div class="prompt">${esc(p.prompt)}</div>` : ""}
+      <p><textarea id="wtxt" data-k="${pi}-w" placeholder="Viết bài bằng tiếng Anh ở đây...">${esc(v)}</textarea></p>
+      <p class="small"><b id="wc">${words(v)}</b> từ <span class="mute">(yêu cầu ${p.min === 100 ? "khoảng 100" : "tối thiểu " + p.min} từ)</span></p>`;
+  } else {
+    body = `${p.audio ? audioBtn(pi + "-p", p.audio) : ""}${p.options && p.type === "match" && !hasText ? `<div class="passage" style="margin-bottom:12px">${p.options.map(o => `<div><b>${esc(o[0])}</b> ${esc(o[1])}</div>`).join("")}</div>` : ""}${p.qs.map(qHtml).join("")}`;
+    if (hasText) body = `<div class="split two"><div class="passage">${esc(p.text)}${p.type === "match" ? `<hr>${p.options.map(o => `<div><b>${esc(o[0])}</b> ${esc(o[1])}</div>`).join("")}` : ""}</div><div>${body}</div></div>`;
+  }
+  const answered = (i) => { const pp = t.parts[i]; return pp.type === "writing" ? (RUN.ans[i + "-w"] ? 1 : 0) : pp.qs.filter((_, qi) => RUN.ans[i + "-" + qi] !== undefined && RUN.ans[i + "-" + qi] !== "").length; };
+  const total = i => t.parts[i].type === "writing" ? 1 : t.parts[i].qs.length;
+  main().innerHTML = `<div class="wrap">
+    <div class="runner-top"><div class="row" style="justify-content:space-between">
+      <div><b>${esc(t.title)}</b></div>
+      <div class="row"><span class="timer" id="timer"></span><button class="btn sun" id="submit">Nộp bài</button><button class="btn alt sm" id="quit">Thoát</button></div></div>
+      <div class="tabs" style="margin:8px 0 0">${t.parts.map((pp, i) => `<button data-part="${i}" class="${i === pi ? "on" : ""}">${esc(pp.title)} <span class="small">${answered(i)}/${total(i)}</span></button>`).join("")}</div>
+    </div>
+    <h2>${esc(p.title)}</h2><p>${esc(p.instr)}</p>
+    ${body}
+    <div class="row" style="margin-top:20px;justify-content:space-between">
+      <button class="btn alt" id="prev" ${pi === 0 ? "disabled" : ""}>Phần trước</button>
+      ${pi < t.parts.length - 1 ? `<button class="btn" id="next">Phần tiếp</button>` : `<button class="btn sun" id="submit2">Nộp bài</button>`}
+    </div></div>`;
+  const m = main();
+  m.querySelectorAll("[data-part]").forEach(b => b.onclick = () => { TTS.stop(); RUN.part = +b.dataset.part; draftSave(); renderRun(); });
+  m.querySelectorAll("input[type=radio]").forEach(r => r.onchange = () => { RUN.ans[r.dataset.k] = +r.value; draftSave(); });
+  m.querySelectorAll("select[data-k],input[type=text][data-k]").forEach(el => el.oninput = el.onchange = () => { RUN.ans[el.dataset.k] = el.value; draftSave(); });
+  const w = $("#wtxt"); if (w) w.oninput = () => { RUN.ans[w.dataset.k] = w.value; $("#wc").textContent = words(w.value); draftSave(); };
+  m.querySelectorAll("[data-play]").forEach(b => b.onclick = () => {
+    const key = b.dataset.play; const [a, c] = key.split("-");
+    const lines = c === "p" ? t.parts[+a].audio : t.parts[+a].qs[+c].audio;
+    RUN.plays[key] = (RUN.plays[key] || 0) + 1; draftSave();
+    TTS.play(lines); b.textContent = RUN.plays[key] >= 2 ? "Đã nghe 2 lần" : "Nghe lần 2"; if (RUN.plays[key] >= 2) b.disabled = true;
+  });
+  m.querySelectorAll("[data-stop]").forEach(b => b.onclick = () => TTS.stop());
+  const go = d => { TTS.stop(); RUN.part += d; draftSave(); renderRun(); };
+  $("#prev").onclick = () => go(-1);
+  if ($("#next")) $("#next").onclick = () => go(1);
+  const sub = () => confirmBox(`Nộp bài và xem kết quả?`, finishTest);
+  $("#submit").onclick = sub; if ($("#submit2")) $("#submit2").onclick = sub;
+  $("#quit").onclick = () => confirmBox("Thoát bài thi? Bài làm sẽ không được chấm.", () => { RUN = null; store.set("draft", null); viewTests(); });
+  clearInterval(tick);
+  const upd = () => { const el = $("#timer"); if (!el || !RUN || RUN.done) { clearInterval(tick); return; }
+    const left = RUN.test.min * 60 - Math.floor((Date.now() - RUN.start) / 1000);
+    const a = Math.abs(left); el.textContent = (left < 0 ? "Quá giờ " : "") + Math.floor(a / 60) + ":" + String(a % 60).padStart(2, "0"); el.classList.toggle("late", left < 60); };
+  upd(); tick = setInterval(upd, 1000); cleanup = () => clearInterval(tick);
+}
+function confirmBox(msg, ok) {
+  const d = document.createElement("div"); d.className = "modal";
+  d.innerHTML = `<div role="dialog" aria-modal="true"><p style="font-size:18px">${esc(msg)}</p><div class="row" style="justify-content:flex-end"><button class="btn alt" data-x>Huỷ</button><button class="btn" data-y>Đồng ý</button></div></div>`;
+  document.body.append(d);
+  d.querySelector("[data-x]").onclick = () => d.remove();
+  d.querySelector("[data-y]").onclick = () => { d.remove(); ok(); };
+  d.querySelector("[data-y]").focus();
+}
+
+/* chấm điểm */
+function gradeQ(p, q, v) {
+  if (v === undefined || v === "") return false;
+  if (p.type === "mcq") return v === q.a;
+  if (p.type === "match") return v === q.a;
+  if (p.type === "gap") { const acc = Array.isArray(q.a) ? q.a : String(q.a).split("|"); return acc.some(x => norm(x) === norm(v)); }
+  return false;
+}
+const LINKERS = ["and", "but", "so", "because", "then", "after", "before", "when", "while", "although", "however", "finally", "first", "next", "also", "suddenly", "later"];
+function estimateWriting(p, text) {
+  const wc = words(text), low = " " + text.toLowerCase().replace(/[^a-z' ]/g, " ") + " ";
+  const hits = (p.points || []).map(pt => pt.kw.some(k => low.includes(" " + k.toLowerCase())));
+  const ratio = hits.length ? hits.filter(Boolean).length / hits.length : 0;
+  const lenOk = Math.min(1, wc / p.min);
+  const linkers = LINKERS.filter(l => low.includes(" " + l + " ")).length;
+  const uniq = new Set(low.split(" ").filter(Boolean)).size;
+  if (!wc) return { wc, hits, crit: p.rubric === "yle" ? [0] : [0, 0, 0, 0] };
+  if (p.rubric === "yle") return { wc, hits, crit: [Math.round(5 * Math.min(ratio, lenOk))] };
+  const content = Math.round(5 * ratio * lenOk);
+  const comm = Math.round(Math.min(5, 1 + 4 * lenOk * (ratio > .5 ? 1 : .6)));
+  const org = Math.min(5, Math.round(1 + linkers * .8) * (lenOk > .6 ? 1 : 0.6) | 0);
+  const lang = Math.min(5, Math.round((uniq / Math.max(wc, 1)) * 4 + lenOk * 2));
+  const cap = ratio < .5 || lenOk < .6 ? 2 : 5;
+  return { wc, hits, crit: [content, comm, org, lang].map(x => Math.max(0, Math.min(cap, x))) };
+}
+const CRIT = { cambridge: ["Nội dung (Content)", "Hiệu quả giao tiếp (Communicative Achievement)", "Bố cục (Organisation)", "Ngôn ngữ (Language)"], yle: ["Điểm bài viết (0 đến 5)"] };
+
+function computeResult() {
+  const t = RUN.test; const parts = []; const sk = {};
+  t.parts.forEach((p, pi) => {
+    const skill = p.skill || (p.type === "writing" ? "writing" : t.skill);
+    sk[skill] = sk[skill] || { c: 0, t: 0 };
+    if (p.type === "writing") {
+      const text = RUN.ans[pi + "-w"] || "";
+      const est = RUN.wscore?.[pi] ? { ...estimateWriting(p, text), crit: RUN.wscore[pi] } : estimateWriting(p, text);
+      const max = est.crit.length * 5, got = est.crit.reduce((a, b) => a + b, 0);
+      parts.push({ title: p.title, c: got, t: max, writing: true });
+      sk[skill].c += got / max; sk[skill].t += 1;
+    } else {
+      let c = 0; p.qs.forEach((q, qi) => { if (gradeQ(p, q, RUN.ans[pi + "-" + qi])) c++; });
+      parts.push({ title: p.title, c, t: p.qs.length });
+      sk[skill].c += c; sk[skill].t += p.qs.length;
+    }
+  });
+  const skills = {}; for (const [k, v] of Object.entries(sk)) skills[k] = Math.round(100 * v.c / v.t);
+  const vals = Object.values(skills); const pct = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
+  return { parts, skills, pct };
+}
+function finishTest() {
+  TTS.stop(); clearInterval(tick);
+  RUN.done = true; RUN.dur = Math.round((Date.now() - RUN.start) / 1000);
+  const r = computeResult();
+  const t = RUN.test;
+  // ghi nhận từ vựng cho bài luyện từ
+  t.parts.forEach((p, pi) => p.qs?.forEach((q, qi) => { if (q.word) markWord(q.word, gradeQ(p, q, RUN.ans[pi + "-" + qi])); }));
+  const correct = r.parts.filter(x => !x.writing).reduce((a, x) => a + x.c, 0);
+  addXP(10 + correct * 2);
+  RUN.hid = Date.now();
+  S.history.push({ id: RUN.hid, testId: t.id, title: t.title, level: S.level, date: RUN.hid, pct: r.pct, skills: r.skills, parts: r.parts, dur: RUN.dur, quick: !!t.quick,
+    review: t.quick ? null : { ans: RUN.ans, wscore: RUN.wscore || null } });
+  if (S.history.length > 300) S.history = S.history.slice(-300);
+  save("history"); store.set("draft", null);
+  renderResult();
+}
+function updateHistoryEntry() {
+  const r = computeResult(); const h = S.history.find(x => x.id === RUN.hid);
+  if (h) { Object.assign(h, { pct: r.pct, skills: r.skills, parts: r.parts }); if (h.review) h.review.wscore = RUN.wscore; save("history"); }
+  return r;
+}
+const SKILLN = { reading: "Đọc (Reading)", listening: "Nghe (Listening)", writing: "Viết (Writing)", grammar: "Ngữ pháp", vocab: "Từ vựng" };
+function renderResult() {
+  const t = RUN.test; const r = computeResult(); const lr = levelResult(S.level, r.pct);
+  const weakest = r.parts.slice().sort((a, b) => a.c / a.t - b.c / b.t)[0];
+  const advice = r.pct >= 85 ? "Rất tốt! Hãy thử đề khó hơn hoặc luyện thêm phần Speaking." : r.pct >= 65 ? "Khá tốt. Xem lại các câu sai bên dưới và luyện thêm phần yếu nhất." : "Cần ôn thêm. Bắt đầu từ phần yếu nhất, học lại từ vựng trong game và làm lại đề sau vài ngày.";
+  const review = t.parts.map((p, pi) => {
+    if (p.type === "writing") {
+      const text = RUN.ans[pi + "-w"] || ""; const est = estimateWriting(p, text); const crit = RUN.wscore?.[pi] || est.crit;
+      return `<div class="card" style="margin:14px 0"><h3>${esc(p.title)}: bài viết</h3>
+        <p class="small mute">Số từ: <b>${est.wc}</b> (yêu cầu ${p.min === 100 ? "khoảng 100" : "tối thiểu " + p.min})</p>
+        <ul>${(p.points || []).map((pt, i) => `<li class="${est.hits[i] ? "ok" : "bad"}">${est.hits[i] ? "Có" : "Thiếu"}: <span style="color:var(--ink);font-weight:400">${esc(pt.label)}</span></li>`).join("")}</ul>
+        <div class="prompt" style="white-space:pre-wrap">${esc(text) || "<i>Chưa viết</i>"}</div>
+        <h3 style="margin-top:14px">Chấm điểm</h3><p class="small mute">Điểm dưới đây do app ước tính tự động. Hãy so với bài mẫu và kéo thanh để chấm lại (hoặc nhờ thầy cô chấm).</p>
+        ${CRIT[p.rubric || "cambridge"].map((cn, ci) => `<div class="crit"><label for="cr${pi}-${ci}">${cn}</label><span><input type="range" min="0" max="5" step="1" id="cr${pi}-${ci}" data-w="${pi}" data-c="${ci}" value="${crit[ci]}"> <b>${crit[ci]}</b>/5</span></div>`).join("")}
+        <details style="margin-top:10px"><summary><b>Bài mẫu</b></summary><div class="script" style="white-space:pre-wrap">${esc(p.sample || "")}</div></details></div>`;
+    }
+    return `<div class="card" style="margin:14px 0"><h3>${esc(p.title)}</h3>${p.text ? `<details><summary>Xem lại bài đọc</summary><div class="passage" style="margin-top:8px">${esc(p.text)}</div></details>` : ""}
+      ${p.audio ? `<details><summary>Lời thoại (transcript)</summary><div class="script">${p.audio.map(l => `<div><b>${l[0]}:</b> ${esc(l[1])}</div>`).join("")}</div></details>` : ""}
+      ${p.qs.map((q, qi) => { const v = RUN.ans[pi + "-" + qi]; const ok = gradeQ(p, q, v);
+        const right = p.type === "mcq" ? L[q.a] + ". " + q.o[q.a] : p.type === "match" ? q.a + ". " + (p.options.find(o => o[0] === q.a)?.[1] || "") : (Array.isArray(q.a) ? q.a : String(q.a).split("|"))[0];
+        const yours = v === undefined || v === "" ? "(bỏ trống)" : p.type === "mcq" ? L[v] + ". " + q.o[v] : p.type === "match" ? v + ". " + (p.options.find(o => o[0] === v)?.[1] || "") : v;
+        return `<div class="q"><div class="qt"><span class="qn">${qi + 1}</span>${esc(q.q)}</div>
+          <div class="${ok ? "ok" : "bad"}">${ok ? "Đúng" : "Sai"}: ${esc(yours)}</div>
+          ${ok ? "" : `<div class="fb">Đáp án: <b>${esc(right)}</b></div>`}
+          ${q.ex ? `<div class="fb mute">${esc(q.ex)}</div>` : ""}
+          ${q.audio ? `<details><summary class="small">Lời thoại</summary><div class="script">${q.audio.map(l => `<div><b>${l[0]}:</b> ${esc(l[1])}</div>`).join("")}</div></details><button class="btn sm alt" data-replay="${pi}-${qi}">Nghe lại</button>` : ""}
+        </div>`; }).join("")}</div>`;
+  }).join("");
+  main().innerHTML = `<div class="wrap"><h1>Kết quả: ${esc(t.title)}</h1>
+    <div class="score-hero card">
+      <div><div class="big" id="bigpct">${r.pct}%</div><div class="mute">Điểm tổng (trung bình các kỹ năng)</div></div>
+      <div><div class="mute small">Quy đổi ${LEVELS[S.level].full} (ước tính)</div><div id="lres">${lr.html}</div></div>
+      <div><div class="mute small">Thời gian làm bài</div><b style="font-size:28px">${Math.floor(RUN.dur / 60)} phút ${RUN.dur % 60} giây</b></div>
+    </div>
+    <h2 style="margin-top:22px">Điểm từng phần</h2>
+    <div class="bars" id="pbars">${r.parts.map(x => `<div class="r"><span>${esc(x.title)}</span><div class="bar"><i style="width:${Math.round(100 * x.c / x.t)}%"></i></div><b>${x.c}/${x.t}</b></div>`).join("")}</div>
+    <div class="card" style="margin-top:14px"><b>Nhận xét:</b> ${advice} ${weakest && weakest.c / weakest.t < .8 ? `Phần cần luyện nhất: <b>${esc(weakest.title)}</b>.` : ""}</div>
+    <div class="row" style="margin-top:14px"><button class="btn" id="again">Làm lại đề này</button><a class="btn alt" href="#report">Xem báo cáo tổng</a><button class="btn alt" id="back">Danh sách đề</button></div>
+    <h2 style="margin-top:26px">Xem lại đáp án</h2>${review}</div>`;
+  main().querySelectorAll("input[type=range][data-w]").forEach(el => el.oninput = () => {
+    const pi = +el.dataset.w; RUN.wscore = RUN.wscore || {};
+    const p = t.parts[pi]; RUN.wscore[pi] = RUN.wscore[pi] || estimateWriting(p, RUN.ans[pi + "-w"] || "").crit.slice();
+    RUN.wscore[pi][+el.dataset.c] = +el.value; el.nextElementSibling.textContent = el.value;
+    const nr = updateHistoryEntry(); $("#bigpct").textContent = nr.pct + "%"; $("#lres").innerHTML = levelResult(S.level, nr.pct).html;
+    $("#pbars").innerHTML = nr.parts.map(x => `<div class="r"><span>${esc(x.title)}</span><div class="bar"><i style="width:${Math.round(100 * x.c / x.t)}%"></i></div><b>${x.c}/${x.t}</b></div>`).join("");
+  });
+  main().querySelectorAll("[data-replay]").forEach(b => b.onclick = () => { const [a, c] = b.dataset.replay.split("-"); TTS.play(t.parts[+a].qs[+c].audio); });
+  $("#again").onclick = () => startTest(t.quick ? (t.skill === "vocab" ? quickVocab() : quickGrammar()) : t);
+  $("#back").onclick = () => { RUN = null; viewTests(); };
+}
+
+/* ---------- Trò chơi ---------- */
+let GAME = null;
+const GAMES = [
+  ["memory", "Lật thẻ ghép cặp", "Lật hai thẻ, ghép từ tiếng Anh với nghĩa tiếng Việt."],
+  ["spell", "Nghe và đánh vần", "Nghe máy đọc từ, gõ lại cho đúng chính tả."],
+  ["scramble", "Xếp chữ", "Sắp xếp các chữ cái bị xáo trộn thành từ đúng."],
+  ["speed", "Đua 60 giây", "Chọn nghĩa đúng nhanh nhất có thể trong 60 giây."],
+  ["balloon", "Giải cứu bóng bay", "Đoán từng chữ cái trước khi bóng bay vỡ hết."]
+];
+function viewGames() {
+  const c = content();
+  if (c.vocab.length < 8) { main().innerHTML = `<div class="wrap"><p>Chưa đủ từ vựng để chơi.</p></div>`; return; }
+  if (!GAME) {
+    main().innerHTML = `<div class="wrap"><h1>Trò chơi từ vựng ${LEVELS[S.level].name}</h1><p class="mute">Mỗi câu đúng được 5 XP. App ghi nhớ từ bạn hay sai để đưa vào phần "Từ cần ôn" trong báo cáo.</p>
+      <div class="grid">${GAMES.map(([k, n, d]) => `<div class="card"><h3>${n}</h3><p class="mute">${d}</p><button class="btn sun" data-g="${k}">Chơi</button></div>`).join("")}</div>
+      <div class="card" style="margin-top:14px"><label class="row"><input type="checkbox" id="weak" ${store.get("weakOnly", false) ? "checked" : ""} style="width:22px;height:22px"> <span>Ưu tiên các từ hay sai</span></label></div></div>`;
+    main().querySelectorAll("[data-g]").forEach(b => b.onclick = () => { GAME = { kind: b.dataset.g }; viewGames(); });
+    $("#weak").onchange = e => store.set("weakOnly", e.target.checked);
+    return;
+  }
+  const pool = () => {
+    if (store.get("weakOnly", false)) {
+      const weak = c.vocab.filter(v => { const r = S.words[S.level + ":" + v[0]]; return r && r.bad >= r.ok; });
+      if (weak.length >= 6) return shuffle(weak.concat(pick(c.vocab, 6)));
+    }
+    return shuffle(c.vocab);
+  };
+  const head = (title, extra = "") => `<div class="row" style="justify-content:space-between"><h1>${title}</h1><div class="row">${extra}<button class="btn alt" id="gback">Đổi trò chơi</button></div></div>`;
+  const bindBack = () => $("#gback").onclick = () => { clearInterval(GAME.timer); TTS.stop(); GAME = null; viewGames(); };
+  const G = GAME;
+  cleanup = () => clearInterval(G.timer);
+
+  if (G.kind === "memory") {
+    if (!G.cards) { const ws = pool().filter(v => v[0].length <= 16).slice(0, 6); G.cards = shuffle(ws.flatMap((v, i) => [{ id: i, t: v[0], en: 1, w: v[0] }, { id: i, t: v[1], en: 0, w: v[0] }])); G.up = []; G.done = new Set(); G.moves = 0; G.t0 = Date.now(); }
+    main().innerHTML = `<div class="wrap">${head("Lật thẻ ghép cặp", `<span class="pill">Lượt: ${G.moves}</span>`)}<div class="mem">${G.cards.map((c2, i) => `<button data-i="${i}" class="${G.done.has(c2.id) ? "done" : G.up.includes(i) ? "up" : ""}" ${G.done.has(c2.id) ? "disabled" : ""}>${G.done.has(c2.id) || G.up.includes(i) ? esc(c2.t) : "?"}</button>`).join("")}</div>
+      ${G.done.size === 6 ? `<div class="gamebox" style="margin-top:16px"><h2>Hoàn thành!</h2><p>${G.moves} lượt, ${Math.round((Date.now() - G.t0) / 1000)} giây.</p><button class="btn sun" id="again">Chơi ván mới</button></div>` : ""}</div>`;
+    bindBack();
+    main().querySelectorAll("[data-i]").forEach(b => b.onclick = () => {
+      const i = +b.dataset.i; if (G.up.length === 2 || G.up.includes(i)) return;
+      G.up.push(i); if (G.cards[i].en) TTS.say(G.cards[i].t);
+      if (G.up.length === 2) {
+        G.moves++; const [a, b2] = G.up.map(x => G.cards[x]);
+        if (a.id === b2.id) { G.done.add(a.id); G.up = []; markWord(a.w, true); addXP(5); viewGames(); }
+        else { viewGames(); setTimeout(() => { G.up = []; if (GAME === G) viewGames(); }, 900); return; }
+      } else viewGames();
+    });
+    if ($("#again")) $("#again").onclick = () => { GAME = { kind: "memory" }; viewGames(); };
+    return;
+  }
+
+  if (!G.q) { G.q = pool().filter(v => G.kind !== "scramble" && G.kind !== "balloon" || /^[a-z]+$/i.test(v[0])).slice(0, 10); G.i = 0; G.score = 0; }
+  const v = G.q[G.i];
+  const endBox = () => `<div class="gamebox"><h2>Kết thúc!</h2><p style="font-size:20px">Bạn đúng <b>${G.score}/${G.q.length}</b> từ.</p><button class="btn sun" id="again">Chơi lại</button></div>`;
+  const again = () => { if ($("#again")) $("#again").onclick = () => { GAME = { kind: G.kind }; viewGames(); }; };
+  const nextQ = ok => { markWord(v[0], ok); if (ok) { G.score++; addXP(5); } G.i++; G.cur = null; setTimeout(() => GAME === G && viewGames(), ok ? 700 : 1600); };
+
+  if (G.kind === "spell") {
+    if (G.i >= G.q.length) { main().innerHTML = `<div class="wrap">${head("Nghe và đánh vần")}${endBox()}</div>`; bindBack(); again(); return; }
+    const ex = (v[3] || "").replace(new RegExp(v[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "ig"), "_____");
+    main().innerHTML = `<div class="wrap">${head("Nghe và đánh vần", `<span class="pill">Câu ${G.i + 1}/${G.q.length} · Đúng ${G.score}</span>`)}
+      <div class="gamebox"><div class="row"><button class="btn sun" id="say">Nghe từ</button><button class="btn alt sm" id="hint">Gợi ý chữ đầu</button></div>
+      <p style="font-size:18px;margin-top:14px">Nghĩa: <b>${esc(v[1])}</b></p><p class="mute"><i>${esc(ex)}</i></p>
+      <form id="f" class="row"><input type="text" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ từ bạn nghe được" style="max-width:340px"><button class="btn">Kiểm tra</button></form><p id="fbk"></p></div></div>`;
+    bindBack(); setTimeout(() => TTS.say(v[0]), 300);
+    $("#say").onclick = () => TTS.say(v[0]);
+    $("#hint").onclick = () => { $("#ans").value = v[0][0]; $("#ans").focus(); };
+    $("#ans").focus();
+    $("#f").onsubmit = e => { e.preventDefault(); const ok = norm($("#ans").value) === norm(v[0]); $("#fbk").innerHTML = ok ? `<span class="ok">Chính xác!</span>` : `<span class="bad">Chưa đúng.</span> Đáp án: <b>${esc(v[0])}</b>`; $("#f button").disabled = true; nextQ(ok); };
+    return;
+  }
+
+  if (G.kind === "scramble") {
+    if (G.i >= G.q.length) { main().innerHTML = `<div class="wrap">${head("Xếp chữ")}${endBox()}</div>`; bindBack(); again(); return; }
+    if (!G.cur) { let s; do { s = shuffle(v[0].split("")); } while (s.join("") === v[0] && v[0].length > 1); G.cur = { letters: s, used: [] }; }
+    const cur = G.cur; const built = cur.used.map(i => cur.letters[i]).join("");
+    main().innerHTML = `<div class="wrap">${head("Xếp chữ", `<span class="pill">Câu ${G.i + 1}/${G.q.length} · Đúng ${G.score}</span>`)}
+      <div class="gamebox"><p style="font-size:18px">Nghĩa: <b>${esc(v[1])}</b></p><div class="slot">${esc(built) || "&nbsp;"}</div>
+      <div class="tiles">${cur.letters.map((ch, i) => `<button class="tile" data-i="${i}" ${cur.used.includes(i) ? "disabled" : ""}>${esc(ch)}</button>`).join("")}</div>
+      <div class="row"><button class="btn alt" id="undo">Xoá chữ cuối</button><button class="btn alt" id="skip">Bỏ qua</button></div><p id="fbk"></p></div></div>`;
+    bindBack();
+    main().querySelectorAll(".tile").forEach(b => b.onclick = () => {
+      cur.used.push(+b.dataset.i); const w = cur.used.map(i => cur.letters[i]).join("");
+      if (w.length === v[0].length) { const ok = w.toLowerCase() === v[0].toLowerCase(); viewGames(); $("#fbk").innerHTML = ok ? `<span class="ok">Chính xác! ${esc(v[0])}</span>` : `<span class="bad">Chưa đúng.</span> Đáp án: <b>${esc(v[0])}</b>`; if (ok) TTS.say(v[0]); main().querySelectorAll(".tile,#undo,#skip").forEach(x => x.disabled = true); nextQ(ok); }
+      else viewGames();
+    });
+    $("#undo").onclick = () => { cur.used.pop(); viewGames(); };
+    $("#skip").onclick = () => { $("#fbk").innerHTML = `Đáp án: <b>${esc(v[0])}</b>`; nextQ(false); };
+    return;
+  }
+
+  if (G.kind === "speed") {
+    if (!G.t0) { G.t0 = Date.now(); G.q = pool(); G.combo = 0; G.best = 0; }
+    const left = 60 - Math.floor((Date.now() - G.t0) / 1000);
+    if (left <= 0 || G.i >= G.q.length) {
+      clearInterval(G.timer); const best = store.get("speedBest_" + S.level, 0); if (G.score > best) store.set("speedBest_" + S.level, G.score);
+      main().innerHTML = `<div class="wrap">${head("Đua 60 giây")}<div class="gamebox"><h2>Hết giờ!</h2><p style="font-size:20px">Bạn trả lời đúng <b>${G.score}</b> từ. Chuỗi đúng dài nhất: <b>${G.best}</b>.</p><p class="mute">Kỷ lục ${LEVELS[S.level].name}: ${Math.max(best, G.score)}</p><button class="btn sun" id="again">Chơi lại</button></div></div>`;
+      bindBack(); again(); return;
+    }
+    if (!G.cur) { const o = shuffle([v[1], ...pick(c.vocab.filter(x => x[0] !== v[0] && x[1] !== v[1]), 3).map(x => x[1])]); G.cur = { o }; }
+    main().innerHTML = `<div class="wrap">${head("Đua 60 giây", `<span class="pill" id="left">${left} giây</span><span class="pill">Đúng ${G.score} · Chuỗi ${G.combo}</span>`)}
+      <div class="gamebox"><div class="word" style="letter-spacing:1px">${esc(v[0])}</div><p class="mute">Chọn nghĩa đúng</p>
+      <div class="choices">${G.cur.o.map((o, i) => `<button data-i="${i}">${esc(o)}</button>`).join("")}</div></div></div>`;
+    bindBack();
+    clearInterval(G.timer); G.timer = setInterval(() => { const l = 60 - Math.floor((Date.now() - G.t0) / 1000); const el = $("#left"); if (el) el.textContent = l + " giây"; if (l <= 0) { clearInterval(G.timer); if (GAME === G) viewGames(); } }, 250);
+    main().querySelectorAll(".choices button").forEach(b => b.onclick = () => {
+      const ok = G.cur.o[+b.dataset.i] === v[1]; b.classList.add(ok ? "right" : "wrong");
+      if (!ok) main().querySelectorAll(".choices button").forEach(x => { if (G.cur.o[+x.dataset.i] === v[1]) x.classList.add("right"); });
+      main().querySelectorAll(".choices button").forEach(x => x.disabled = true);
+      markWord(v[0], ok); if (ok) { G.score++; G.combo++; G.best = Math.max(G.best, G.combo); addXP(5); } else G.combo = 0;
+      G.i++; G.cur = null; setTimeout(() => GAME === G && viewGames(), ok ? 250 : 900);
+    });
+    return;
+  }
+
+  if (G.kind === "balloon") {
+    if (G.i >= G.q.length) { main().innerHTML = `<div class="wrap">${head("Giải cứu bóng bay")}${endBox()}</div>`; bindBack(); again(); return; }
+    if (!G.cur) G.cur = { got: new Set(), miss: 0 };
+    const cur = G.cur, w = v[0].toLowerCase();
+    const shown = w.split("").map(ch => cur.got.has(ch) ? ch : "_").join("");
+    const lives = 6 - cur.miss; const win = !shown.includes("_"), lose = lives <= 0;
+    const balloon = (i, on) => `<svg width="34" height="52" viewBox="0 0 34 52" aria-hidden="true">${on ? `<ellipse cx="17" cy="17" rx="14" ry="16" fill="${["#ff5d5d", "#ffc93c", "#2a3fd6", "#13a36b", "#ff8fd0", "#8a5cff"][i]}"/><path d="M17 33 15 37h4zM17 37q-4 7 0 15" stroke="var(--mute)" fill="none"/>` : `<path d="M8 14 26 20M10 22 24 10" stroke="var(--mute)" stroke-width="2"/>`}</svg>`;
+    main().innerHTML = `<div class="wrap">${head("Giải cứu bóng bay", `<span class="pill">Câu ${G.i + 1}/${G.q.length} · Đúng ${G.score}</span>`)}
+      <div class="gamebox"><div class="balloons">${[0, 1, 2, 3, 4, 5].map(i => balloon(i, i < lives)).join("")}</div>
+      <p>Gợi ý: <b>${esc(v[1])}</b> · ${w.length} chữ cái</p><div class="word">${esc(shown)}</div>
+      <div class="keys" style="margin-top:12px">${"abcdefghijklmnopqrstuvwxyz".split("").map(ch => `<button data-ch="${ch}" ${cur.got.has(ch) || cur.tried?.has(ch) || win || lose ? "disabled" : ""}>${ch}</button>`).join("")}</div>
+      <p id="fbk">${win ? `<span class="ok">Giải cứu thành công: ${esc(v[0])}!</span>` : lose ? `<span class="bad">Bóng bay vỡ hết.</span> Từ đúng: <b>${esc(v[0])}</b>` : ""}</p></div></div>`;
+    bindBack();
+    main().querySelectorAll("[data-ch]").forEach(b => b.onclick = () => {
+      const ch = b.dataset.ch; cur.tried = cur.tried || new Set(); cur.tried.add(ch);
+      if (w.includes(ch)) cur.got.add(ch); else cur.miss++;
+      const s2 = w.split("").every(x => cur.got.has(x)), l2 = 6 - cur.miss <= 0;
+      viewGames(); if (s2 || l2) { if (s2) TTS.say(v[0]); nextQ(s2); }
+    });
+    return;
+  }
+}
+
+/* ---------- Báo cáo ---------- */
+function viewReport() {
+  const lv = LEVELS[S.level]; const hist = S.history.filter(h => h.level === S.level);
+  const full = hist.filter(h => !h.quick);
+  const skillAvg = {};
+  for (const h of hist.slice(-10)) for (const [k, v] of Object.entries(h.skills || {})) (skillAvg[k] = skillAvg[k] || []).push(v);
+  const avg = a => Math.round(a.reduce((x, y) => x + y, 0) / a.length);
+  const lastFull = full.length ? full[full.length - 1] : null;
+  const weak = Object.entries(S.words).filter(([k, r]) => k.startsWith(S.level + ":") && r.bad > 0 && r.bad >= r.ok).sort((a, b) => (b[1].bad - b[1].ok) - (a[1].bad - a[1].ok)).slice(0, 30);
+  const vmap = Object.fromEntries(content().vocab.map(v => [v[0], v[1]]));
+  main().innerHTML = `<div class="wrap"><h1>Báo cáo kết quả ${lv.name}</h1>
+    ${hist.length ? "" : `<div class="card"><p>Chưa có bài làm nào ở cấp độ ${lv.name}. <a href="#tests">Làm đề đầu tiên</a> để xem báo cáo.</p></div>`}
+    ${hist.length ? `
+    <div class="stats">
+      <div class="stat"><span class="mute small">Số bài đã làm</span><b>${hist.length}</b></div>
+      <div class="stat"><span class="mute small">Điểm trung bình</span><b>${avg(hist.map(h => h.pct))}%</b></div>
+      <div class="stat"><span class="mute small">Điểm cao nhất</span><b>${Math.max(...hist.map(h => h.pct))}%</b></div>
+      <div class="stat"><span class="mute small">Đề thi thử gần nhất</span><b style="font-size:20px">${lastFull ? esc(levelResult(S.level, lastFull.pct).label) : "–"}</b></div>
+    </div>
+    <h2>Điểm trung bình theo kỹ năng</h2><p class="mute small">Tính trên 10 bài gần nhất.</p>
+    <div class="bars">${Object.entries(skillAvg).map(([k, a]) => `<div class="r"><span>${SKILLN[k] || esc(k)}</span><div class="bar"><i style="width:${avg(a)}%"></i></div><b>${avg(a)}%</b></div>`).join("")}</div>
+    <h2 style="margin-top:22px">Tiến bộ qua các bài</h2><svg id="chart" width="100%" height="220" role="img" aria-label="Biểu đồ điểm qua các bài"></svg>
+    <h2 style="margin-top:22px">Lịch sử làm bài</h2>
+    <div class="scroll"><table class="stack"><thead><tr><th>Ngày</th><th>Bài</th><th>Điểm</th><th>Quy đổi</th><th></th></tr></thead><tbody>
+    ${hist.slice().reverse().map(h => `<tr><td>${fmtDate(h.date)}</td><td>${esc(h.title)}</td><td><b>${h.pct}%</b></td><td>${h.quick ? "–" : esc(levelResult(S.level, h.pct).label)}</td><td>${h.review ? `<button class="btn sm alt" data-rev="${h.id}">Xem lại</button>` : ""}</td></tr>`).join("")}
+    </tbody></table></div>` : ""}
+    <h2 style="margin-top:22px">Từ cần ôn</h2>
+    ${weak.length ? `<div class="vocab">${weak.map(([k, r]) => { const w = k.split(":").slice(1).join(":"); return `<div class="vc"><b>${esc(w)}</b> <span class="mute">${esc(vmap[w] || "")}</span><div class="small mute">Sai ${r.bad} lần, đúng ${r.ok} lần</div></div>`; }).join("")}</div><p><a class="btn sun" href="#games" id="practiceweak">Ôn các từ này trong game</a></p>` : `<p class="mute">Chưa có từ nào cần ôn. Chơi game từ vựng để app theo dõi.</p>`}
+    <h2 style="margin-top:22px">Sao lưu tiến độ</h2>
+    <div class="card"><p class="small">Dữ liệu được lưu trong trình duyệt của máy này. Sao chép mã sao lưu để chuyển sang máy khác hoặc gửi cho thầy cô.</p>
+    <div class="row"><button class="btn alt" id="copyb">Sao chép mã sao lưu</button><button class="btn alt" id="showb">Dán mã để khôi phục</button></div>
+    <div id="bk"></div></div></div>`;
+  const svg = $("#chart");
+  if (svg) {
+    const draw = () => { const W = svg.clientWidth || 600, H = 220, pad = 34; const pts = hist.slice(-20);
+      if (!pts.length) return; const x = i => pad + (pts.length === 1 ? (W - 2 * pad) / 2 : i * (W - 2 * pad) / (pts.length - 1)); const y = v => H - pad - v * (H - 2 * pad) / 100;
+      svg.innerHTML = [0, 50, 100].map(v => `<line x1="${pad}" x2="${W - 10}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="4" y="${y(v) + 4}" font-size="12" fill="var(--mute)">${v}%</text>`).join("")
+        + `<polyline fill="none" stroke="var(--lv)" stroke-width="3" points="${pts.map((h, i) => x(i) + "," + y(h.pct)).join(" ")}"/>`
+        + pts.map((h, i) => `<circle cx="${x(i)}" cy="${y(h.pct)}" r="5" fill="var(--lv)"><title>${esc(h.title)}: ${h.pct}%</title></circle>`).join(""); };
+    const ro = new ResizeObserver(draw); ro.observe(svg); cleanup = () => ro.disconnect();
+  }
+  main().querySelectorAll("[data-rev]").forEach(b => b.onclick = () => {
+    const h = S.history.find(x => x.id === +b.dataset.rev); const t = allPacks().flatMap(p => p.tests || []).find(t => t.id === h.testId);
+    if (!t) return toast("Không tìm thấy đề này (gói nội dung đã bị xoá).");
+    RUN = { test: t, ans: h.review.ans, wscore: h.review.wscore, done: true, dur: h.dur, hid: h.id, plays: {} }; location.hash = "tests";
+  });
+  if ($("#practiceweak")) $("#practiceweak").onclick = () => store.set("weakOnly", true);
+  $("#copyb").onclick = async () => {
+    const data = JSON.stringify({ app: "luyen-thi", v: 1, level: S.level, xp: S.xp, streak: S.streak, history: S.history, words: S.words, known: S.known });
+    try { await navigator.clipboard.writeText(data); toast("Đã sao chép mã sao lưu."); }
+    catch { $("#bk").innerHTML = `<p class="small">Không sao chép tự động được. Hãy chọn và sao chép đoạn dưới đây:</p><textarea readonly style="min-height:120px">${esc(data)}</textarea>`; }
+  };
+  $("#showb").onclick = () => {
+    $("#bk").innerHTML = `<p><textarea id="bkin" style="min-height:120px" placeholder="Dán mã sao lưu vào đây"></textarea></p><button class="btn" id="restore">Khôi phục</button>`;
+    $("#restore").onclick = () => { try { const d = JSON.parse($("#bkin").value); if (d.app !== "luyen-thi") throw 0;
+      confirmBox("Ghép dữ liệu sao lưu vào tiến độ hiện tại?", () => {
+        const ids = new Set(S.history.map(h => h.id)); S.history = S.history.concat((d.history || []).filter(h => !ids.has(h.id))).sort((a, b) => a.date - b.date);
+        S.xp = Math.max(S.xp, d.xp || 0); Object.assign(S.words, d.words || {}); Object.assign(S.known, d.known || {});
+        ["history", "xp", "words", "known"].forEach(save); toast("Đã khôi phục."); viewReport(); });
+    } catch { toast("Mã sao lưu không hợp lệ."); } };
+  };
+}
+
+/* ---------- Cập nhật nội dung ---------- */
+const TEMPLATE = {
+  id: "my-pack-2027-01", version: "2027.01", level: "ket", title: "Đề mới tháng 1/2027",
+  vocab: [["volunteer", "tình nguyện viên", "Work", "She works as a volunteer."]],
+  grammar: [{ t: "Tên chủ điểm", d: "Giải thích ngắn", ex: ["Câu ví dụ"] }],
+  tips: ["Mẹo làm bài mới"],
+  quiz: [{ q: "I ___ here since 2020.", o: ["live", "have lived", "lived"], a: 1, ex: "since → hiện tại hoàn thành" }],
+  tests: [{ id: "my-ket-rw-2", title: "KET Reading: Đề 2", paper: "Reading & Writing", skill: "reading", min: 60, parts: [
+    { title: "Part 1", type: "mcq", instr: "Chọn câu đúng.", qs: [{ q: "Nội dung thông báo...", o: ["A...", "B...", "C..."], a: 0, ex: "Giải thích" }] },
+    { title: "Part 5", type: "gap", instr: "Điền 1 từ.", text: "Thanks (1) ______ your email.", qs: [{ q: "(1)", a: ["for"] }] },
+    { title: "Part 2", type: "match", instr: "Nối.", options: [["A", "Lucas"], ["B", "Hana"]], qs: [{ q: "Who ...?", a: "A" }] },
+    { title: "Listening Part 1", type: "mcq", skill: "listening", instr: "Nghe và chọn.", qs: [{ q: "What time...?", o: ["9", "10", "11"], a: 1, audio: [["W", "Let's meet at ten."], ["M", "OK."]] }] },
+    { title: "Part 6", type: "writing", skill: "writing", rubric: "cambridge", min: 25, instr: "Viết email.", prompt: "Write an email...", points: [{ label: "Ý 1", kw: ["film"] }], sample: "Bài mẫu" }
+  ] }]
+};
+function validatePack(p) {
+  if (!p || typeof p !== "object") return "Không phải đối tượng JSON.";
+  if (!p.id || !p.version || !LEVELS[p.level]) return "Thiếu id, version hoặc level (flyers, ket, pet).";
+  for (const t of (p.tests || [])) {
+    if (!t.id || !t.title || !Array.isArray(t.parts)) return "Đề thiếu id, title hoặc parts.";
+    for (const pt of t.parts) {
+      if (!["mcq", "match", "gap", "writing"].includes(pt.type)) return `Loại phần không hợp lệ: ${pt.type}`;
+      if (pt.type !== "writing" && !Array.isArray(pt.qs)) return "Phần thiếu danh sách câu hỏi qs.";
+    }
+  }
+  return null;
+}
+function viewUpdate() {
+  const packs = allPacks();
+  main().innerHTML = `<div class="wrap"><h1>Cập nhật nội dung</h1>
+    <p>App chạy độc lập, không cần máy chủ. Nội dung mới (đề thi, từ vựng, ngữ pháp, mẹo) được đóng thành <b>gói nội dung</b> dạng JSON. Khi có gói mới, nhập vào đây là dùng được ngay, kể cả khi không có mạng.</p>
+    <div class="card"><b>Phiên bản app:</b> ${APP_VERSION} · <b>Định dạng đề kiểm tra lần cuối:</b> tháng ${FORMAT_CHECKED} với trang chính thức của Cambridge English (A2 Key và B1 Preliminary theo bản sửa đổi 2020, A2 Flyers theo bản 2018).</div>
+    <h2 style="margin-top:22px">Gói đang cài</h2>
+    <div class="scroll"><table class="stack"><thead><tr><th>Gói</th><th>Cấp độ</th><th>Phiên bản</th><th>Nội dung</th><th></th></tr></thead><tbody>
+    ${packs.map(p => `<tr><td>${esc(p.title || p.id)}</td><td>${esc(LEVELS[p.level]?.name || p.level)}</td><td>${esc(p.version)}</td><td>${(p.tests || []).length} đề, ${(p.vocab || []).length} từ, ${(p.quiz || []).length} câu ngữ pháp</td><td>${p.builtin ? `<span class="pill">Có sẵn</span>` : `<button class="btn sm alt" data-del="${esc(p.id)}">Gỡ</button>`}</td></tr>`).join("")}
+    </tbody></table></div>
+    <h2 style="margin-top:22px">Nhập gói mới</h2>
+    <div class="card"><p><label class="btn alt" for="pf" style="cursor:pointer">Chọn tệp .json</label> <input type="file" id="pf" accept=".json,application/json" style="display:none"></p>
+    <p class="small mute">Hoặc dán nội dung JSON:</p><textarea id="pj" style="min-height:140px" placeholder='{"id": "...", "version": "...", "level": "ket", ...}'></textarea>
+    <p><button class="btn" id="pimp">Cài gói</button></p></div>
+    <h2 style="margin-top:22px">Mẫu gói nội dung</h2>
+    <p class="mute">Giáo viên hoặc phụ huynh có thể tự soạn đề theo mẫu này, hoặc nhờ Claude trong dự án soạn gói đề mới mỗi tháng. Các loại phần: <b>mcq</b> (trắc nghiệm, a là số thứ tự đáp án từ 0), <b>match</b> (nối, a là chữ cái), <b>gap</b> (điền từ, a là danh sách đáp án chấp nhận), <b>writing</b> (bài viết). Thêm <b>audio</b> là danh sách [người nói, lời thoại] để tạo bài nghe; người nói: M (đàn ông), W (phụ nữ), B (bé trai), G (bé gái).</p>
+    <div class="row"><button class="btn alt" id="cpt">Sao chép mẫu</button></div>
+    <pre class="card small" style="max-height:360px">${esc(JSON.stringify(TEMPLATE, null, 2))}</pre></div>`;
+  main().querySelectorAll("[data-del]").forEach(b => b.onclick = () => confirmBox("Gỡ gói này? Lịch sử làm bài vẫn được giữ.", () => { S.packs = S.packs.filter(p => p.id !== b.dataset.del); save("packs"); viewUpdate(); }));
+  const install = txt => {
+    let p; try { p = JSON.parse(txt); } catch { return toast("JSON không hợp lệ."); }
+    const list = Array.isArray(p) ? p : [p];
+    for (const x of list) { const err = validatePack(x); if (err) return toast("Gói không hợp lệ: " + err); }
+    for (const x of list) { S.packs = S.packs.filter(q => q.id !== x.id); S.packs.push(x); }
+    save("packs"); toast(`Đã cài ${list.length} gói.`); viewUpdate();
+  };
+  $("#pf").onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(install); };
+  $("#pimp").onclick = () => install($("#pj").value);
+  $("#cpt").onclick = async () => { try { await navigator.clipboard.writeText(JSON.stringify(TEMPLATE, null, 2)); toast("Đã sao chép mẫu."); } catch { toast("Hãy chọn và sao chép đoạn mẫu bên dưới."); } };
+}
+
+/* ---------- khởi động ---------- */
+document.querySelectorAll(".lvpick button").forEach(b => b.onclick = () => setLevel(b.dataset.lv));
+const draft = store.get("draft", null);
+if (draft && draft.test && !draft.done) {
+  setTimeout(() => confirmBox(`Bạn đang làm dở "${draft.test.title}". Làm tiếp?`, () => { RUN = draft; location.hash === "#tests" ? route() : (location.hash = "tests"); }), 300);
+}
+document.querySelectorAll("nav a").forEach(a => a.addEventListener("click", () => {
+  if (a.getAttribute("href") === (location.hash || "#home")) { if (RUN?.done) RUN = null; if (GAME) { clearInterval(GAME.timer); GAME = null; } route(); }
+}));
+addEventListener("hashchange", route);
+route();
+$("#year").textContent = new Date().getFullYear();
+}
+
+</script>
+</body>
+</html>
